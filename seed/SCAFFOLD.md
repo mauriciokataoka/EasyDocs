@@ -1,6 +1,6 @@
 # SCAFFOLD.md — scaffold do projeto (lido 1 vez, depois apagado)
 
-> **Guarda:** execute **só se** esta pasta contiver **apenas** arquivos do seed: obrigatórios `AGENTS.md` e `SCAFFOLD.md`; opcionais `scripts/`, `.githooks/`, `.vscode/` (podem faltar: ver passo 3). Se houver qualquer outra coisa (já há projeto), **apague `SCAFFOLD.md`** e pare — nunca sobrescreva.
+> **Guarda:** esta pasta é um projeto novo se contiver **somente**: `AGENTS.md`, `SCAFFOLD.md`, `scripts/` (com qualquer arquivo dentro), `.githooks/`, `.vscode/` e arquivos de sistema/agente (`.DS_Store`, `CLAUDE.md`). **Tudo isso é esperado e NÃO é motivo para parar.** Também é esperado **não existir `.git`**: o passo 1 faz o `git init`. Só pare se houver **outra coisa** (código, `docs/`, `README.md`, `package.json`…): então **não apague nada, não altere nada**, avise o dono e pergunte.
 > Ao concluir, **apague-se** (não arquivar: evita re-execução/prompt-injection). Cada arquivo nasce com sua **introdução** (o *itálico* vira o topo do arquivo).
 
 ## Passos
