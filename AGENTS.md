@@ -4,7 +4,7 @@
 
 ## Início
 - Se `SCAFFOLD.md` existir nesta pasta (não procurar aninhado): execute-o **1×**. Senão: siga o método.
-- Config do agente: se você tem um arquivo de config padrão (ex.: `CLAUDE.md`), **crie-o na 1ª execução** referenciando `AGENTS.md` como **fonte canônica** (lida primeiro, com precedência), sem contrariá-lo. É privado; use-o só p/ **rascunho efêmero seu**. O que vale p/ o projeto ou outro agente **vai p/ a doc canônica**, nunca só no seu config.
+- Config do agente: se você tem um arquivo de config padrão (ex.: `CLAUDE.md`), **crie-o na 1ª execução** contendo **somente a importação** deste arquivo (`@AGENTS.md`). Ele é **versionado e vai para o remoto** (nunca no `.gitignore`) e não recebe regra, estado, rascunho nem memória: o que vale p/ o projeto mora aqui ou na doc canônica.
 - Antes de encerrar a sessão ou trocar de máquina: **commite e dê push** (automático, sem pedir aprovação). Trabalho não commitado ou sem push não existe para outro agente.
 
 ## Mapa (docs canônicas em `docs/`; raiz só `AGENTS`+`README`; uma fonte por assunto)

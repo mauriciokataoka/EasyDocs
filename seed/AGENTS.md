@@ -14,11 +14,11 @@
 ## Início (o que fazer ao abrir este projeto)
 1. SE existir `SCAFFOLD.md` nesta pasta: execute-o uma única vez e depois apague-o.
 2. SENÃO: siga o Método abaixo.
-3. Na primeira execução, SE você (agente) usa um arquivo de configuração próprio (ex.: `CLAUDE.md`), crie-o referenciando este `AGENTS.md` como fonte canônica. Esse arquivo é privado, não entra nas docs do projeto, e serve apenas ao seu rascunho efêmero. O que vale para o projeto DEVE ir para a doc canônica.
+3. Na primeira execução, SE você (agente) usa um arquivo de configuração próprio (ex.: `CLAUDE.md`), crie-o contendo SOMENTE a importação deste arquivo (no `CLAUDE.md`, a linha `@AGENTS.md`). Esse arquivo DEVE ser versionado e enviado ao remoto: nunca o coloque no `.gitignore`. NÃO escreva nele regras, estado, rascunhos nem memória: tudo o que vale para o projeto mora no `AGENTS.md` ou na doc canônica.
 4. Antes de encerrar a sessão ou trocar de máquina, DEVE fazer commit de tudo e push, de forma automática, sem pedir aprovação. Trabalho não commitado ou sem push não existe para outro agente.
 
 ## Mapa de documentos (onde ler o quê)
-A raiz contém apenas `AGENTS.md` e `README.md`. As docs canônicas ficam em `docs/`. Cada assunto tem uma única fonte; as outras docs apontam para ela com link, sem copiar o texto.
+A raiz contém apenas `AGENTS.md` e `README.md` (além do arquivo de configuração de agente que só importa o `AGENTS.md`). As docs canônicas ficam em `docs/`. Cada assunto tem uma única fonte; as outras docs apontam para ela com link, sem copiar o texto.
 
 | Documento | Quando ler |
 |---|---|
