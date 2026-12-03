@@ -1,5 +1,7 @@
 # Nome do projeto
 
+Projeto recém-copiado ou recém-clonado: rode `node scripts/init.mjs`.
+
 Visão geral para humano. As regras para agentes estão em [AGENTS.md](AGENTS.md) e a documentação em `docs/`:
 
 - [PRD](docs/PRD.md): o que o produto é hoje (gerado das ADRs)

@@ -15,6 +15,8 @@ delete process.env.GIT_CONFIG_PARAMETERS;
 delete process.env.GIT_CONFIG_COUNT;
 const env = { ...process.env, GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@t", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@t" };
 const semente = fileURLToPath(new URL("..", import.meta.url));
+// num projeto já iniciado a pasta acima não é mais a semente: não há o que copiar
+const opcao = { skip: fs.existsSync(path.join(semente, ".git")) && "só roda na semente ainda não iniciada" };
 const git = (cwd, ...a) => execFileSync("git", a, { cwd, encoding: "utf8", env, stdio: ["ignore", "pipe", "pipe"] }).trim();
 const roda = (dir, script, ...a) => spawnSync(process.execPath, [path.join(dir, "scripts", script), ...a], { cwd: dir, encoding: "utf8", env });
 function copia(t, nome = "meu-projeto") {
@@ -25,14 +27,14 @@ function copia(t, nome = "meu-projeto") {
   return { base, dir };
 }
 
-test("semente copiada: os documentos já vêm gerados e em dia", (t) => {
+test("semente copiada: os documentos já vêm gerados e em dia", opcao, (t) => {
   const { dir } = copia(t);
   const r = roda(dir, "views.mjs", "--check");
   assert.equal(r.status, 0, r.stderr);
   assert.equal(fs.existsSync(path.join(dir, "SCAFFOLD.md")), false);
 });
 
-test("init: repositório, hooks, nome, CLAUDE.md, primeiro commit; check passa; rodar de novo não muda nada", (t) => {
+test("init: repositório, hooks, nome, CLAUDE.md, primeiro commit; check passa; rodar de novo não muda nada", opcao, (t) => {
   const { dir } = copia(t);
   const r = roda(dir, "init.mjs");
   assert.equal(r.status, 0, r.stdout + r.stderr);
@@ -53,7 +55,7 @@ test("init: repositório, hooks, nome, CLAUDE.md, primeiro commit; check passa; 
   assert.equal(git(dir, "status", "--porcelain"), "");
 });
 
-test("init: o projeto iniciado reserva o próximo número depois dos que a semente traz", (t) => {
+test("init: o projeto iniciado reserva o próximo número depois dos que a semente traz", opcao, (t) => {
   const { dir } = copia(t);
   assert.equal(roda(dir, "init.mjs").status, 0);
   const r = roda(dir, "new.mjs", "item", "Outro");
@@ -61,7 +63,7 @@ test("init: o projeto iniciado reserva o próximo número depois dos que a semen
   assert.equal(fs.existsSync(path.join(dir, "docs/roadmap/R-005-outro.md")), true);
 });
 
-test("init: conteúdo que não veio da semente faz parar sem alterar nada", (t) => {
+test("init: conteúdo que não veio da semente faz parar sem alterar nada", opcao, (t) => {
   const { dir } = copia(t);
   fs.writeFileSync(path.join(dir, "segredo.txt"), "x");
   const r = roda(dir, "init.mjs");
@@ -71,7 +73,7 @@ test("init: conteúdo que não veio da semente faz parar sem alterar nada", (t) 
   assert.equal(fs.existsSync(path.join(dir, "CLAUDE.md")), false);
 });
 
-test("init: dentro de outro repositório recusa e não toca nele", (t) => {
+test("init: dentro de outro repositório recusa e não toca nele", opcao, (t) => {
   const base = fs.mkdtempSync(path.join(os.tmpdir(), "init-"));
   t.after(() => fs.rmSync(base, { recursive: true, force: true }));
   git(base, "init", "-q", "-b", "main");
@@ -84,7 +86,7 @@ test("init: dentro de outro repositório recusa e não toca nele", (t) => {
   assert.equal(fs.existsSync(path.join(dir, ".git")), false);
 });
 
-test("init: GIT_DIR herdado de outro repositório não o desvia", (t) => {
+test("init: GIT_DIR herdado de outro repositório não o desvia", opcao, (t) => {
   const { base, dir } = copia(t);
   const alvo = path.join(base, "alvo");
   git(base, "init", "-q", "-b", "main", alvo);
@@ -92,4 +94,84 @@ test("init: GIT_DIR herdado de outro repositório não o desvia", (t) => {
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.equal(spawnSync("git", ["rev-parse", "-q", "--verify", "HEAD"], { cwd: alvo, env }).status, 1);
   assert.equal(git(dir, "log", "--format=%s"), "docs: inicia o projeto");
+});
+
+// cada preparo põe a cópia numa situação em que o init tem de parar antes de mexer em qualquer coisa
+const paradas = [
+  ["conteúdo extra dentro das pastas da semente", /não veio da semente: .*assets\/chave\.txt/, (d) => { for (const f of ["assets/chave.txt", "docs/senha.txt", ".vscode/extra.json"]) fs.writeFileSync(path.join(d, f), "x"); }],
+  ["cópia sem um arquivo oculto", /cópia incompleta.*\.gitignore/, (d) => fs.rmSync(path.join(d, ".gitignore"))],
+  ["cópia sem os hooks", /cópia incompleta.*pre-commit/, (d) => fs.rmSync(path.join(d, ".githooks"), { recursive: true })],
+  ["CLAUDE.md com regras próprias", /CLAUDE\.md desta pasta tem conteúdo próprio/, (d) => fs.writeFileSync(path.join(d, "CLAUDE.md"), "regra minha\n")],
+];
+for (const [nome, motivo, preparar] of paradas) test(`init para sem alterar: ${nome}`, opcao, (t) => {
+  const { dir } = copia(t);
+  preparar(dir);
+  const r = roda(dir, "init.mjs");
+  assert.equal(r.status, 1, r.stdout);
+  assert.match(r.stderr, motivo);
+  assert.equal(fs.existsSync(path.join(dir, ".git")), false);
+  assert.match(fs.readFileSync(path.join(dir, "README.md"), "utf8"), /^# Nome do projeto$/m);
+});
+
+test("init para sem alterar: pasta ainda chamada seed", opcao, (t) => {
+  const { dir } = copia(t, "seed");
+  assert.match(roda(dir, "init.mjs").stderr, /renomeie/);
+  assert.equal(fs.existsSync(path.join(dir, ".git")), false);
+});
+
+test("init para sem alterar: repositório com commits que não nasceu da semente", opcao, (t) => {
+  const { dir } = copia(t);
+  git(dir, "init", "-q", "-b", "main");
+  fs.writeFileSync(path.join(dir, "LICENSE"), "x");
+  git(dir, "add", "LICENSE");
+  git(dir, "commit", "-qm", "chore: base");
+  git(dir, "config", "core.hooksPath", ".husky");
+  const r = roda(dir, "init.mjs");
+  assert.equal(r.status, 1, r.stdout);
+  assert.match(r.stderr, /já tem commits/);
+  assert.equal(git(dir, "config", "core.hooksPath"), ".husky");
+  assert.equal(git(dir, "log", "--format=%s"), "chore: base");
+});
+
+test("init: git init feito à mão em outra branch, com algo no stage, nasce em main só com a semente", opcao, (t) => {
+  const { dir } = copia(t);
+  git(dir, "init", "-q", "-b", "master");
+  fs.writeFileSync(path.join(dir, "velho.txt"), "x");
+  git(dir, "add", "velho.txt");
+  fs.rmSync(path.join(dir, "velho.txt"));
+  const r = roda(dir, "init.mjs");
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.equal(git(dir, "branch", "--show-current"), "main");
+  assert.doesNotMatch(git(dir, "ls-files"), /velho/);
+});
+
+test("init: LICENSE entra; arquivos do sistema e de ferramenta local ficam fora", opcao, (t) => {
+  const { dir } = copia(t);
+  fs.mkdirSync(path.join(dir, ".claude"));
+  for (const f of ["LICENSE", "Thumbs.db", "desktop.ini", ".claude/settings.local.json"]) fs.writeFileSync(path.join(dir, f), "x");
+  const r = roda(dir, "init.mjs");
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  const arquivos = git(dir, "ls-files");
+  assert.match(arquivos, /^LICENSE$/m);
+  assert.doesNotMatch(arquivos, /Thumbs|desktop\.ini|settings\.local/);
+  assert.equal(git(dir, "status", "--porcelain"), "");
+});
+
+test("init: .git vazio dentro de outro repositório não mexe no de cima", opcao, (t) => {
+  const { base, dir } = copia(t);
+  git(base, "init", "-q", "-b", "main");
+  fs.mkdirSync(path.join(dir, ".git"));
+  const r = roda(dir, "init.mjs");
+  assert.equal(r.status, 1, r.stdout);
+  assert.equal(spawnSync("git", ["config", "--local", "core.hooksPath"], { cwd: base, env }).status, 1);
+});
+
+test("init.test no projeto já iniciado é pulado, não falha", opcao, (t) => {
+  const { dir } = copia(t);
+  assert.equal(roda(dir, "init.mjs").status, 0);
+  const limpo = { ...env };
+  delete limpo.NODE_TEST_CONTEXT;
+  const r = spawnSync(process.execPath, ["--test", "scripts/init.test.mjs"], { cwd: dir, encoding: "utf8", env: limpo });
+  assert.equal(r.status, 0, r.stdout);
+  assert.match(r.stdout, /fail 0/);
 });

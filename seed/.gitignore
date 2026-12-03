@@ -2,3 +2,6 @@
 .env
 var/
 .maestri/
+.claude/settings.local.json
+Thumbs.db
+desktop.ini

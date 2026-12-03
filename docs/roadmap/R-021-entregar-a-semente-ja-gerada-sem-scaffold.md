@@ -19,3 +19,12 @@ A branch `feat/semente-gerada` parte de `feat/melhorias-seed` (R-020): só entra
 ## Validação
 
 Teste que copia `seed/` para uma pasta vazia, roda o `init` e o `check`; execução em Windows, macOS e nuvem; revisão independente.
+
+## Percurso
+
+- 2026-12-03 · feat/semente-gerada@c393d6c · agente independente (Claude Sonnet 5.5) · 4 P2, 5 P3; ADR-0022: diverge · [nota](../field-notes/2026-12-03-revisao-semente-gerada.md)
+
+## Riscos
+
+- Não executado: macOS, nuvem, agente real seguindo o `AGENTS.md` (`docs/CONFORMANCE.md`), git anterior ao 2.28.
+- O commit `c393d6c` concluiu o merge de `main` com mensagem `feat` em vez de `chore(merge)`; já enviado, não foi reescrito.

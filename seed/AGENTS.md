@@ -10,7 +10,7 @@
 - **DEVE** — regra obrigatória. **DEVERIA** — orientação recomendada, não obrigatória.
 
 ## Início (o que fazer ao abrir este projeto)
-1. SE esta pasta ainda não é um repositório git com commit (projeto recém-copiado): rode `node scripts/init.mjs`, que cria o repositório, ativa os hooks e faz o primeiro commit; se ele parar, relate o motivo ao dono e não contorne. Depois pergunte ao dono qual item do ROADMAP fazer primeiro.
+1. SE esta pasta ainda não é um repositório git com o `AGENTS.md` commitado (projeto recém-copiado): rode `node scripts/init.mjs`, que cria o repositório, ativa os hooks e faz o primeiro commit; se ele parar, relate o motivo ao dono e não contorne. Depois pergunte ao dono qual item do ROADMAP fazer primeiro.
 2. Siga o Método abaixo. Em todo clone ou ambiente novo (Windows, macOS ou nuvem), ative os hooks: `git config core.hooksPath .githooks`.
 3. Na primeira execução, SE você (agente) usa um arquivo de configuração próprio (ex.: `CLAUDE.md`), crie-o contendo SOMENTE a importação deste arquivo (no `CLAUDE.md`, a linha `@AGENTS.md`). Esse arquivo DEVE ser versionado e enviado ao remoto: nunca o coloque no `.gitignore`. NÃO escreva nele regras, estado, rascunhos nem memória: tudo o que vale para o projeto mora no `AGENTS.md` ou na doc canônica.
 4. Antes de encerrar a sessão ou trocar de máquina, DEVE fazer commit de tudo e push, de forma automática, sem pedir aprovação. Trabalho não commitado ou sem push não existe para outro agente.

@@ -17,35 +17,56 @@ const git = (...a) => execFileSync("git", a, { cwd: root, encoding: "utf8", stdi
 const tenta = (...a) => { try { return git(...a); } catch { return null; } };
 const node = (script) => execFileSync(process.execPath, [path.join("scripts", script)], { cwd: root, stdio: "inherit" });
 const HOOKS = [".githooks/pre-commit", ".githooks/pre-push"];
-// o que a semente traz na raiz, mais o que o sistema ou o dono costumam acrescentar antes de começar
-const ESPERADOS = new Set([".editorconfig", ".git", ".gitattributes", ".githooks", ".gitignore", ".vscode",
-  "AGENTS.md", "CLAUDE.md", "LICENSE", "README.md", "assets", "docs", "scripts",
-  ".DS_Store", "Thumbs.db", "desktop.ini", ".claude", ".maestri"]);
+// tudo o que a semente entrega: é o que precisa estar na cópia e o que entra no primeiro commit
+const ENTREGUES = [".editorconfig", ".gitattributes", ".gitignore", ...HOOKS,
+  ".vscode/extensions.json", ".vscode/settings.json", ".vscode/snippets.code-snippets",
+  "AGENTS.md", "README.md", "assets/.gitkeep",
+  "docs/CHANGELOG.md", "docs/PRD.md", "docs/ROADMAP.md", "docs/adr/0000-template.md", "docs/adr/0001-objetivo-do-projeto.md",
+  "docs/adr/INDEX.md", "docs/field-notes/INDEX.md", "docs/history/roadmap/INDEX.md",
+  "docs/roadmap/R-001-confirmar-o-nome-do-projeto.md", "docs/roadmap/R-002-definir-o-remote.md",
+  "docs/roadmap/R-003-decidir-o-objetivo-do-projeto.md", "docs/roadmap/R-004-e-software.md",
+  ...["check", "init", "lib", "new", "release", "tags", "views"].map((n) => `scripts/${n}.mjs`),
+  ...["check", "init", "release", "tags", "views"].map((n) => `scripts/${n}.test.mjs`)];
+const OPCIONAIS = ["CLAUDE.md", "LICENSE"]; // o dono pode acrescentar antes de iniciar; entram no commit
+// do sistema ou de ferramenta local: podem estar na pasta e nunca entram no commit
+const LOCAIS = new Set([".git", ".claude", ".maestri", ".DS_Store", "Thumbs.db", "desktop.ini"]);
+const existe = (f) => fs.existsSync(path.join(root, f));
+const listar = (dir = "") => fs.readdirSync(path.join(root, dir), { withFileTypes: true }).filter((e) => !LOCAIS.has(e.name))
+  .flatMap((e) => (e.isDirectory() ? listar(`${dir}${e.name}/`) : [dir + e.name]));
+const real = (p) => fs.realpathSync.native(p);
 
-if (!fs.existsSync(path.join(root, ".git"))) {
-  const fora = tenta("rev-parse", "--show-toplevel");
-  if (fora !== null) die(`esta pasta está dentro de outro repositório git (${fora}): copie a semente para fora dele. Nada foi alterado.`);
-}
-const iniciado = tenta("rev-parse", "-q", "--verify", "HEAD") !== null && fs.existsSync(path.join(root, ".git"));
+// nada é alterado antes de todas as conferências
+const topo = tenta("rev-parse", "--show-toplevel");
+if (topo !== null && real(topo) !== real(root)) die(`esta pasta está dentro de outro repositório git (${topo}): copie a semente para fora dele. Nada foi alterado.`);
+const temCommit = topo !== null && tenta("rev-parse", "-q", "--verify", "HEAD") !== null;
+const iniciado = temCommit && tenta("cat-file", "-e", "HEAD:AGENTS.md") !== null && tenta("cat-file", "-e", "HEAD:scripts/init.mjs") !== null;
 if (!iniciado) {
-  const estranhos = fs.readdirSync(root).filter((n) => !ESPERADOS.has(n));
-  if (estranhos.length) die(`há conteúdo que não veio da semente: ${estranhos.join(", ")}. Nada foi alterado: confira com o dono antes.`);
-  if (!fs.existsSync(path.join(root, ".git"))) git("init", "-q", "-b", "main");
+  const parar = (m) => die(`${m} Nada foi alterado: confira com o dono antes.`);
+  if (temCommit) parar("este repositório já tem commits e não é um projeto iniciado pela semente.");
+  if (path.basename(root) === "seed") parar("a pasta ainda se chama seed: renomeie com o nome do projeto.");
+  const faltam = ENTREGUES.filter((f) => !existe(f));
+  if (faltam.length) parar(`cópia incompleta (copie a pasta inteira, inclusive os arquivos ocultos): falta ${faltam.join(", ")}.`);
+  const conhecidos = new Set([...ENTREGUES, ...OPCIONAIS]);
+  const estranhos = listar().filter((f) => !conhecidos.has(f));
+  if (estranhos.length) parar(`há conteúdo que não veio da semente: ${estranhos.join(", ")}.`);
+  if (existe("CLAUDE.md") && ler(path.join(root, "CLAUDE.md")).trim() !== "@AGENTS.md") parar("o CLAUDE.md desta pasta tem conteúdo próprio: ele só pode importar o AGENTS.md.");
+  if (!existe(".git")) git("init", "-q");
+  git("symbolic-ref", "HEAD", "refs/heads/main"); // vale também para um git init feito à mão em outra branch
 }
 git("config", "core.hooksPath", ".githooks");
 // no macOS e na nuvem o hook sem permissão de execução é ignorado
 for (const h of HOOKS) fs.chmodSync(path.join(root, h), 0o755);
 
 if (iniciado) {
-  console.log("✔ init: repositório já iniciado; hooks ativados neste clone.");
+  console.log("✔ init: projeto já iniciado; hooks ativados neste clone.");
   process.exit(0);
 }
 const readme = path.join(root, "README.md");
-if (fs.existsSync(readme)) fs.writeFileSync(readme, ler(readme).replace(/^# Nome do projeto$/m, () => `# ${path.basename(root)}`));
-const claude = path.join(root, "CLAUDE.md");
-if (!fs.existsSync(claude)) fs.writeFileSync(claude, "@AGENTS.md\n");
+fs.writeFileSync(readme, ler(readme).replace(/^# Nome do projeto$/m, () => `# ${path.basename(root)}`));
+if (!existe("CLAUDE.md")) fs.writeFileSync(path.join(root, "CLAUDE.md"), "@AGENTS.md\n");
 node("views.mjs");
-git("add", "-A");
+git("read-tree", "--empty"); // nada que alguém tenha posto no stage antes entra junto
+git("add", "-f", "--", ...ENTREGUES, ...OPCIONAIS.filter(existe));
 git("update-index", "--chmod=+x", ...HOOKS);
 node("check.mjs");
 git("commit", "-q", "-m", "docs: inicia o projeto");

@@ -9,7 +9,7 @@ Projeto recém-criado: o objetivo ainda não foi decidido.
 
 ## Decisão
 
-A preencher com o dono: problema, público, não-objetivos e objetivo inicial.
+Escrever o que já se sabe sobre problema, público, não-objetivos e objetivo inicial, e confirmar com o dono.
 
 ## Alternativas
 

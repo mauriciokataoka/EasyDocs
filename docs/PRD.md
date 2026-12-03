@@ -54,7 +54,7 @@ Decisão completa: [ADR-0020](adr/0020-objetivo-do-easydocs.md)
 
 ### ADR-0022 — Semente entregue já gerada, com init.mjs no lugar do SCAFFOLD
 
-A semente é um projeto novo já gerado: copia-se a pasta `seed/`, renomeia-se e roda-se `node scripts/init.mjs`, que cria o repositório git, ativa os hooks, nomeia o `README`, cria o `CLAUDE.md` e faz o primeiro commit; ele para sem alterar nada dentro de outro repositório ou diante de conteúdo estranho. Não há mais `SCAFFOLD.md`.
+A semente é um projeto novo já gerado: copia-se a pasta `seed/`, renomeia-se e roda-se `node scripts/init.mjs`, que garante o git em `main`, ativa os hooks, nomeia o `README`, cria o `CLAUDE.md` e commita só os arquivos da semente. Ele para sem alterar nada diante de outro repositório, commits alheios, cópia incompleta, arquivo estranho, `CLAUDE.md` com conteúdo próprio ou pasta ainda chamada `seed`. Não há mais `SCAFFOLD.md`.
 
 Decisão completa: [ADR-0022](adr/0022-semente-entregue-ja-gerada-com-init-mjs-no-lugar-do-scaffold.md)
 
