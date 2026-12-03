@@ -178,15 +178,15 @@ test("pre-push: num worktree ligado, o check não herda GIT_DIR (senão os teste
     sh(base, "git", "init", "-q", "--bare", "-b", "main", bare);
     sh(base, "git", "init", "-q", "-b", "main", a);
     fs.mkdirSync(path.join(a, "scripts")); fs.mkdirSync(path.join(a, ".githooks"));
-    fs.writeFileSync(path.join(a, "scripts/check.mjs"), `import fs from "node:fs"; fs.writeFileSync(${JSON.stringify(saida)}, String(process.env.GIT_DIR ?? "limpo"));\n`);
+    fs.writeFileSync(path.join(a, "scripts/check.mjs"), `import fs from "node:fs"; fs.writeFileSync(${JSON.stringify(saida)}, String(process.env.GIT_DIR ?? "limpo") + (String(process.env.GIT_CONFIG_PARAMETERS ?? "").includes("a.b") ? "+config" : ""));\n`);
     fs.writeFileSync(path.join(a, "package.json"), '{"scripts":{"check":"node scripts/check.mjs"}}\n');
     fs.copyFileSync(hook, path.join(a, ".githooks/pre-push")); fs.chmodSync(path.join(a, ".githooks/pre-push"), 0o755);
     sh(a, "git", "add", "-A"); sh(a, "git", "update-index", "--chmod=+x", ".githooks/pre-push"); sh(a, "git", "commit", "-qm", "chore: base");
     sh(a, "git", "remote", "add", "origin", bare);
     sh(a, "git", "config", "core.hooksPath", ".githooks");
     sh(a, "git", "worktree", "add", "-q", w, "-b", "docs/z");
-    sh(w, "git", "push", "-q", "origin", "docs/z");
-    assert.equal(fs.readFileSync(saida, "utf8"), "limpo", hook);
+    sh(w, "git", "-c", "a.b=c", "push", "-q", "origin", "docs/z");
+    assert.equal(fs.readFileSync(saida, "utf8"), "limpo+config", hook); // some GIT_DIR, fica a configuração de git -c
     fs.rmSync(base, { recursive: true, force: true });
   }
 });
@@ -325,4 +325,12 @@ test("new: com GIT_DIR herdado de outro repositório, reserva no remoto deste pr
   assert.equal(sh(alvo.bare, "git", "rev-parse", "main"), antes);
   assert.match(sh(meu.bare, "git", "ls-tree", "-r", "--name-only", "main"), /R-001-aqui\.md/);
   fs.rmSync(base, { recursive: true, force: true });
+});
+
+test("views: item encerrado com erro não é arquivado (senão a segunda execução passaria)", () => {
+  const p = projeto();
+  p.put("docs/roadmap/R-001-a.md", "# R-001 — T\n\n- Estado: concluído\n- Versão:\n- Prioridade: alta\n- Assunto: a\n\n## Objetivo\no\n\n## Escopo\ne\n\n## Validação\nv\n");
+  assert.equal(p.run().status, 1);
+  assert.equal(fs.existsSync(path.join(p.dir, "docs/roadmap/R-001-a.md")), true);
+  assert.equal(p.run().status, 1);
 });
