@@ -18,3 +18,4 @@ Cada nota (`AAAA-MM-DD-assunto.md`) registra ambiente, comandos, resultados, lim
 | 2026-12-02 | [Revisão das melhorias do seed e da ADR-0021 (`dceff80`)](2026-12-02-revisao-melhorias-seed.md) | código aprovado (2 P3); ADR-0021: diverge (3 P2, 4 P3) |
 | 2026-12-02 | [Reconferência das melhorias do seed e da ADR-0021 (`e35b233`)](2026-12-02-reconferencia-melhorias-seed.md) | código aprovado (1 P3); ADR-0021: complementa; merge depende do dono |
 | 2026-12-03 | [Revisão da semente gerada e da ADR-0022 (`c393d6c`)](2026-12-03-revisao-semente-gerada.md) | código: 4 P2, 5 P3; ADR-0022: diverge (itens 3 e 4) |
+| 2026-12-03 | [Reconferência da semente gerada (`7264288`)](2026-12-03-reconferencia-semente-gerada.md) | anteriores resolvidos; 1 P2 novo, 2 P3; ADR-0022: ratifica |
