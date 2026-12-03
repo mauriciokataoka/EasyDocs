@@ -52,4 +52,4 @@ Cada caso acima com resultado decidido e testado, ou declarado fora de suporte; 
 
 ## Dependências
 
-R-020 e R-021. O dono quer terminar antes o ciclo de revisões do que já foi feito.
+R-020 e R-021. Ordem definida pelo dono em 2026-12-03: primeiro terminar este ciclo de análise do início do projeto; depois as revisões externas (outros harnesses); o merge vem depois delas.
