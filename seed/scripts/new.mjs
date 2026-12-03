@@ -35,11 +35,11 @@ function criar(dir) {
   if (tipo === "adr") {
     const n = String(maior(lerAdrs(dir)) + 1).padStart(4, "0");
     id = `ADR-${n}`; arq = `docs/adr/${n}-${slug}.md`;
-    texto = `# ${n} — ${titulo}\n\n- Status: proposed\n- Domínio: product\n\n## Contexto\n\n## Decisão\n\n## Alternativas\n\n## Consequências\n\n## Resumo\n`;
+    texto = `# ${n} — ${titulo}\n\n- Status: proposed\n- Domínio: product\n\n## Contexto\n\n## Decisão\n\n## Alternativas\n\n## Consequências\n\n## Revisões\n\n## Resumo\n`;
   } else {
     id = `R-${String(maior([...lerItens(dir, "docs/roadmap"), ...lerItens(dir, "docs/history/roadmap")]) + 1).padStart(3, "0")}`;
     arq = `docs/roadmap/${id}-${slug}.md`;
-    texto = `# ${id} — ${titulo}\n\n- Estado: planejado\n- Versão:\n- Assunto:\n\n## Objetivo\n\n## Escopo\n\n## Validação\n\n## Percurso\n`;
+    texto = `# ${id} — ${titulo}\n\n- Estado: planejado\n- Versão:\n- Prioridade:\n- Assunto:\n\n## Objetivo\n\n## Escopo\n\n## Validação\n\n## Percurso\n`;
   }
   fs.mkdirSync(path.dirname(path.join(dir, arq)), { recursive: true });
   fs.writeFileSync(path.join(dir, arq), texto);

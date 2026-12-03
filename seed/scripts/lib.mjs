@@ -11,10 +11,11 @@ import { execFileSync } from "node:child_process";
 export function semGitHerdado(env = process.env) {
   let nomes = [];
   try { nomes = execFileSync("git", ["rev-parse", "--local-env-vars"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).split(/\s+/); } catch { /* sem git: nada a limpar */ }
-  for (const n of nomes) if (n) delete env[n];
+  // a configuração passada por `git -c` (credencial, url) não aponta repositório: fica
+  for (const n of nomes) if (n && !/^GIT_CONFIG_(COUNT|PARAMETERS)$/.test(n)) delete env[n];
 }
 
-export const STATUS = ["proposed", "accepted", "superseded", "deprecated"];
+export const STATUS = ["proposed", "accepted", "rejected", "superseded", "deprecated"];
 export const DOMINIOS = { product: "Produto", design: "Design", architecture: "Arquitetura" };
 export const ESTADOS = ["planejado", "em implementação", "aguardando validação", "pronto para revisão", "congelado", "concluído", "cancelado", "substituído"];
 export const ENCERRADOS = ["concluído", "cancelado", "substituído"];
@@ -52,6 +53,7 @@ export function lerItens(root, pasta) {
       titulo: (/^# (?:R-\d+\s*[—–-]\s*)?(.+)$/m.exec(t)?.[1] ?? n).trim(),
       estado: campo(t, "Estado").toLowerCase(),
       versao: campo(t, "Versão"),
+      prioridade: campo(t, "Prioridade"),
       data: campo(t, "Data"),
       assunto: campo(t, "Assunto"),
     };

@@ -52,6 +52,12 @@ Decisão completa: [ADR-0019](adr/0019-seed-prd-compilado-roadmap-por-item.md)
 
 Decisão completa: [ADR-0020](adr/0020-objetivo-do-easydocs.md)
 
+### ADR-0021 — Prioridade no ROADMAP, revisão de toda ADR, status rejected e regras de operação
+
+O item do ROADMAP tem prioridade numérica que ordena o índice. Toda ADR escrita passa por revisor independente (ratifica, complementa ou diverge) e pela reanálise do autor, que informa o que não acatou, antes de seguir para aprovação; recusada fica `rejected`. ADR aceita já autoriza implementar. Automação que falha vira aviso e pergunta. Projeto que precisa de preparo na nuvem tem script idempotente. Teste e `check` nunca usam dados reais.
+
+Decisão completa: [ADR-0021](adr/0021-prioridade-revisao-de-adr-e-regras-de-operacao.md)
+
 ## Design
 
 ### ADR-0003 — Camadas de leitura e apresentação
@@ -112,4 +118,4 @@ Decisão completa: [ADR-0012](adr/0012-validacao-automatica-tags.md)
 
 ## Em aberto
 
-- [ADR-0021](adr/0021-prioridade-no-roadmap-revisao-de-toda-adr-status-rejected-e-.md) — Prioridade no ROADMAP, revisão de toda ADR, status rejected e regras de operação (product)
+_Nenhuma ADR aguardando decisão._

@@ -63,6 +63,7 @@ const pAtivos = path.join(docs, "roadmap"), pHist = path.join(docs, "history/roa
 for (const i of lerItens(root, "docs/roadmap")) {
   if (!ESTADOS.includes(i.estado)) { erros.push(`${rel(i.f)}: Estado "${i.estado}" inválido (${ESTADOS.join(" | ")})`); continue; }
   for (const s of ["Objetivo", "Escopo", "Validação"]) if (!new RegExp(`^## ${s}`, "m").test(i.texto)) erros.push(`${rel(i.f)}: falta a seção "## ${s}"`);
+  if (i.prioridade && !/^[1-9]\d*$/.test(i.prioridade)) erros.push(`${rel(i.f)}: Prioridade "${i.prioridade}" inválida (inteiro a partir de 1, ou vazia)`);
   if (!ENCERRADOS.includes(i.estado)) continue;
   if (so) { erros.push(`${rel(i.f)}: item ${i.estado} ainda no ROADMAP — rode: node ${EU}`); continue; }
   const destino = path.join(pHist, i.n);
@@ -86,7 +87,9 @@ for (const id of new Set(todos.map((i) => i.id))) {
 gravar(path.join(docs, "PRD.md"), `# PRD\n\n${aviso("resumos das ADRs aceitas")}\n\n${aceitas}\n## Em aberto\n\n${abertas || "_Nenhuma ADR aguardando decisão._"}\n`);
 gravar(path.join(docs, "adr/INDEX.md"), `# Índice de ADRs\n\n${aviso("cada ADR desta pasta")}\n\n| Nº | Título | Domínio | Status |\n|---|---|---|---|\n${adrs.map((a) => `| [${a.id}](${a.n}) | ${celula(a.titulo)} | ${a.dominio} | ${a.status} |\n`).join("")}`);
 const num = (i) => Number(i.id.slice(2));
-const tabela = (l) => `| ID | Título | Estado | Arquivo |\n|---|---|---|---|\n${l.sort((a, b) => num(a) - num(b)).map((i) => `| ${i.id} | ${celula(i.titulo)} | ${i.estado} | [abrir](roadmap/${i.n}) |\n`).join("")}`;
+// menor número primeiro; sem prioridade vai para o fim, na ordem do ID
+const ordem = (i) => (i.prioridade ? Number(i.prioridade) : Number.MAX_SAFE_INTEGER);
+const tabela = (l) => `| ID | Prioridade | Título | Estado | Arquivo |\n|---|---|---|---|---|\n${l.sort((a, b) => ordem(a) - ordem(b) || num(a) - num(b)).map((i) => `| ${i.id} | ${celula(i.prioridade)} | ${celula(i.titulo)} | ${i.estado} | [abrir](roadmap/${i.n}) |\n`).join("")}`;
 const abertos = ativos.filter((i) => !ENCERRADOS.includes(i.estado));
 const vivos = abertos.filter((i) => i.estado !== "congelado"), gelo = abertos.filter((i) => i.estado === "congelado");
 const versoes = [...new Set(vivos.map((i) => i.versao))].sort((a, b) => (!a) - (!b) || a.localeCompare(b, undefined, { numeric: true }));

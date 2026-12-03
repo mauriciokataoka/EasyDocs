@@ -267,3 +267,62 @@ test("views: rodar por um atalho de pasta (junção/symlink) não acusa gerado d
   fs.rmSync(atalho, { force: true, recursive: false });
   fs.rmSync(base, { recursive: true, force: true });
 });
+
+test("views: prioridade ordena o ROADMAP dentro da versão; valor inválido reprova", () => {
+  const p = projeto();
+  const item = (id, pri) => `# ${id} — T${id}\n\n- Estado: planejado\n- Versão: v0.2.0\n- Prioridade:${pri}\n- Assunto: a\n\n## Objetivo\no\n\n## Escopo\ne\n\n## Validação\nv\n`;
+  p.put("docs/roadmap/R-001-a.md", item("R-001", ""));
+  p.put("docs/roadmap/R-002-b.md", item("R-002", " 10"));
+  p.put("docs/roadmap/R-003-c.md", item("R-003", " 2"));
+  assert.equal(p.run().status, 0);
+  const r = p.get("docs/ROADMAP.md");
+  assert.deepEqual(r.match(/^\| R-\d+/gm), ["| R-003", "| R-002", "| R-001"]);
+  assert.match(r, /\| R-003 \| 2 \|/);
+  for (const ruim of [" alta", " 0", " 1.5"]) {
+    p.put("docs/roadmap/R-001-a.md", item("R-001", ruim));
+    assert.match(p.run().stderr, /Prioridade ".*" inválida/, ruim);
+  }
+});
+
+test("views: ADR rejected é válida, aparece no índice e fica fora do PRD", () => {
+  const p = projeto();
+  p.put("docs/adr/0001-a.md", adr("0001", "rejected", "Nao vale"));
+  assert.equal(p.run().status, 0);
+  assert.match(p.get("docs/adr/INDEX.md"), /rejected/);
+  assert.doesNotMatch(p.get("docs/PRD.md"), /Nao vale|ADR-0001/);
+});
+
+test("new: esqueletos trazem Prioridade no item e Revisões na ADR", () => {
+  const p = projeto();
+  const n = (...a) => spawnSync(process.execPath, [script("new.mjs"), ...a], { cwd: p.dir, encoding: "utf8", env });
+  assert.equal(n("item", "Um").status, 0);
+  assert.equal(n("adr", "Dois").status, 0);
+  assert.match(p.get("docs/roadmap/R-001-um.md"), /^- Prioridade:$/m);
+  assert.match(p.get("docs/adr/0001-dois.md"), /## Revisões[\s\S]*## Resumo/);
+});
+
+test("git herdado: some o que aponta para um repositório; a configuração passada por git -c fica", () => {
+  const e = { GIT_DIR: "x", GIT_WORK_TREE: "y", GIT_INDEX_FILE: "z", GIT_CONFIG_COUNT: "1", GIT_CONFIG_PARAMETERS: "'a.b=c'", GIT_CONFIG_KEY_0: "a.b" };
+  semGitHerdado(e);
+  assert.deepEqual(Object.keys(e).sort(), ["GIT_CONFIG_COUNT", "GIT_CONFIG_KEY_0", "GIT_CONFIG_PARAMETERS"]);
+});
+
+test("new: com GIT_DIR herdado de outro repositório, reserva no remoto deste projeto", () => {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), "sent-r-"));
+  const sh = (cwd, c, ...a) => execFileSync(c, a, { cwd, encoding: "utf8", env, stdio: ["ignore", "pipe", "pipe"] });
+  const monta = (nome) => {
+    const bare = path.join(base, nome + ".git"), dir = path.join(base, nome);
+    sh(base, "git", "init", "-q", "--bare", "-b", "main", bare);
+    sh(base, "git", "init", "-q", "-b", "main", dir);
+    fs.writeFileSync(path.join(dir, "f"), nome); sh(dir, "git", "add", "-A"); sh(dir, "git", "commit", "-qm", "chore: base");
+    sh(dir, "git", "remote", "add", "origin", bare); sh(dir, "git", "push", "-q", "origin", "main");
+    return { bare, dir };
+  };
+  const alvo = monta("sentinela"), meu = monta("meu");
+  const antes = sh(alvo.bare, "git", "rev-parse", "main");
+  const r = spawnSync(process.execPath, [script("new.mjs"), "item", "Aqui"], { cwd: meu.dir, encoding: "utf8", env: { ...env, GIT_DIR: path.join(alvo.dir, ".git") } });
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(sh(alvo.bare, "git", "rev-parse", "main"), antes);
+  assert.match(sh(meu.bare, "git", "ls-tree", "-r", "--name-only", "main"), /R-001-aqui\.md/);
+  fs.rmSync(base, { recursive: true, force: true });
+});

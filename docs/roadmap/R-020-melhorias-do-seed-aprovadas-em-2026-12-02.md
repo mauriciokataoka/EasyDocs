@@ -2,6 +2,7 @@
 
 - Estado: em implementação
 - Versão: v1.1.0
+- Prioridade: 1
 - Assunto: prioridade, revisão de ADR, rejected, automação, nuvem, testes
 
 ## Objetivo
@@ -25,4 +26,4 @@ Squash por PR e `release-please`; workflow de CI; preferências de resposta no a
 
 ## Validação
 
-`npm run check`; teste para cada comportamento novo dos scripts; revisão independente do código e da ADR-0021.
+`npm run check`; teste para cada comportamento novo dos scripts; revisão independente do código e da [ADR-0021](../adr/0021-prioridade-revisao-de-adr-e-regras-de-operacao.md).
