@@ -14,6 +14,7 @@
 | ID | Título | Estado | Arquivo |
 |---|---|---|---|
 | R-020 | Melhorias do seed aprovadas em 2026-12-02 | planejado | [abrir](roadmap/R-020-melhorias-do-seed-aprovadas-em-2026-12-02.md) |
+| R-021 | Entregar a semente já gerada, sem SCAFFOLD | planejado | [abrir](roadmap/R-021-entregar-a-semente-ja-gerada-sem-scaffold.md) |
 
 ## Congelado
 
