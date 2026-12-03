@@ -14,3 +14,4 @@
 | R-014 | Atualizar o seed: itens já decididos pelo dono | concluído | 2026-12-02 | seed, revisão independente, CLAUDE.md, percurso, publicação | [abrir](R-014-seed-decisoes-do-dono.md) |
 | R-016 | PRD compilado das ADRs | concluído | 2026-12-02 | PRD, resumo, ADR, views, domínios | [abrir](R-016-prd-compilado-das-adrs.md) |
 | R-017 | ROADMAP em um arquivo por item e reserva de números | concluído | 2026-12-02 | roadmap, arquivamento, índice, new.mjs | [abrir](R-017-roadmap-por-item.md) |
+| R-018 | Migrar o próprio EasyDocs para o formato novo do seed | concluído | 2026-12-02 | migração, formato, PRD, roadmap, AGENTS | [abrir](R-018-migrar-easydocs-para-o-formato-do-seed.md) |

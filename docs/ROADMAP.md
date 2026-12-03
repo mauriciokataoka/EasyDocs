@@ -7,7 +7,6 @@
 | ID | Título | Estado | Arquivo |
 |---|---|---|---|
 | R-015 | Seed multiambiente (Windows, macOS, nuvem Linux) | aguardando validação | [abrir](roadmap/R-015-seed-multiambiente.md) |
-| R-018 | Migrar o próprio EasyDocs para o formato novo do seed | em implementação | [abrir](roadmap/R-018-migrar-easydocs-para-o-formato-do-seed.md) |
 | R-019 | Ressalvas P3 da revisão do seed | planejado | [abrir](roadmap/R-019-ressalvas-p3-da-revisao-do-seed.md) |
 
 ## Congelado
