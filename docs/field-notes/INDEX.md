@@ -25,3 +25,4 @@ Cada nota (`AAAA-MM-DD-assunto.md`) registra ambiente, comandos, resultados, lim
 | 2026-12-03 | [Reconferência do início simplificado (`0866c8e`)](2026-12-03-reconferencia-inicio-simplificado.md) | 2 P2 corrigidos; 3 P3; ADR-0022 e ADR-0020: ratifica |
 | 2026-12-03 | [Última checagem do início simplificado (`e5a7131`)](2026-12-03-ultima-checagem-inicio-simplificado.md) | aprovado para merge; ADR-0022 e ADR-0020: ratifica |
 | 2026-12-03 | [Revisão geral — Codex Desktop / GPT-6](2026-12-03-revisao-geral-codex-desktop-gpt-6.md) | 2 P2, 1 P3; check passou; sessão nova bloqueada pelo harness; parecer de todas as ADRs |
+| 2026-12-03 | [Revisão geral — OpenCode / Muse Wonder](2026-12-03-revisao-geral-opencode-muse-wonder.md) | sem P1; 2 P2 confirmados, 3 P3; check e build passaram; sessão nova iniciou e perguntou R-001; parecer de todas as ADRs |
