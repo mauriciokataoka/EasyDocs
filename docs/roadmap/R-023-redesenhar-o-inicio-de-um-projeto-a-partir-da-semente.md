@@ -29,7 +29,7 @@ Recomendação do autor (não decidida):
 
 Sobre as perguntas do início:
 
-- Perguntar "é software?": o dono questionou em 2026-12-03 se faz sentido. Recomendação (não decidida): retirar o item inicial `R-004 — O projeto é software?`. A resposta só leva a decidir a stack e criar `src/` com testes; a stack pode sair da decisão do objetivo (R-003 da semente) e o `check` já exige `scripts/test.mjs` quando há código em `src/`. A pergunta só voltaria a ter efeito se existir um perfil sem software (R-024).
+- Perguntar "é software?": **decidido pelo dono em 2026-12-03: retirar.** Sai o item inicial `R-004 — O projeto é software?`; o item do objetivo passa a dizer "se envolver código, decidir a stack numa ADR `architecture`". O `check` continua exigindo `scripts/test.mjs` quando há código em `src/`. Implementa-se junto com o novo início, e entra na ADR dele.
 
 Como está hoje (R-021, não mesclado): `scripts/init.mjs` permanece no projeto; rodado de novo num projeto iniciado, ele repõe `core.hooksPath=.githooks`, mesmo que o dono tenha trocado. Os demais scripts permanecem por desenho: `views.mjs` reescreve os documentos gerados, inclusive se alguém passar a editá-los à mão sem retirar o hook.
 
