@@ -33,6 +33,10 @@ O objetivo continua; o inicializador deixa de ser o `SCAFFOLD.md`: o modelo vem 
 
 Decisão do dono: sai o não-objetivo de permitir alteração do `AGENTS.md` nos projetos consumidores; o dono altera o do seu projeto como quiser, e o agente só com autorização dele (invariante I2). Entra o não-objetivo de instalar o método dentro de um projeto existente ([ADR 0022](0022-semente-entregue-ja-gerada-com-init-mjs-no-lugar-do-scaffold.md)).
 
+## Revisões
+
+- 2026-12-03 · agente independente (Claude Sonnet 5.5) · **complementa** a emenda do início simplificado (frase do Resumo, corrigida) · [parecer](../field-notes/2026-12-03-revisao-inicio-simplificado.md)
+
 ## Resumo
 
-**EasyDocs:** modelo de documentação mínimo e agnóstico, centrado em `AGENTS.md` (protocolo): um projeto novo já gerado, que se copia, renomeia e inicia com um script. **Problema:** projetos nascem sem documentação estruturada e agentes perdem contexto entre sessões. **Público:** donos de projeto que querem documentação viva mantida por agentes, com baixo atrito. **Não-objetivos:** acoplar o seed a framework ou build; exigir o plugin VSCode; instalar o método dentro de projeto existente. O dono altera o `AGENTS.md` do seu projeto como quiser; o agente, só com autorização dele. **Visualizador (congelado):** resolve achar e reordenar itens em docs longos; fora dele: edição livre, multiusuário e nuvem.
+**EasyDocs:** modelo de documentação mínimo e agnóstico, centrado em `AGENTS.md` (protocolo): um projeto novo já gerado, que se copia, renomeia e é iniciado pelo agente do dono. **Problema:** projetos nascem sem documentação estruturada e agentes perdem contexto entre sessões. **Público:** donos de projeto que querem documentação viva mantida por agentes, com baixo atrito. **Não-objetivos:** acoplar o seed a framework ou build; exigir o plugin VSCode; instalar o método dentro de projeto existente. O dono altera o `AGENTS.md` do seu projeto como quiser; o agente, só com autorização dele. **Visualizador (congelado):** resolve achar e reordenar itens em docs longos; fora dele: edição livre, multiusuário e nuvem.

@@ -50,6 +50,8 @@ if (!iniciado) {
   const parar = (m) => die(`${m} Nada foi alterado: confira com o dono antes.`);
   if (temCommit) parar("este repositório já tem commits e não é um projeto iniciado pela semente.");
   if (["seed", "Nome do projeto"].includes(path.basename(root))) parar("a pasta ainda tem o nome do modelo: renomeie com o nome do projeto.");
+  // sem autor o commit falharia no fim, com tudo já alterado
+  if (["GIT_AUTHOR_IDENT", "GIT_COMMITTER_IDENT"].some((v) => tenta("var", v) === null)) parar("o git não sabe o autor dos commits: configure user.name e user.email com os dados do dono.");
   const faltam = ENTREGUES.filter((f) => !existe(f));
   if (faltam.length) parar(`cópia incompleta (copie a pasta inteira, inclusive os arquivos ocultos): falta ${faltam.join(", ")}.`);
   const conhecidos = new Set([...ENTREGUES, ...OPCIONAIS]);
@@ -68,7 +70,8 @@ if (iniciado) {
   process.exit(0);
 }
 const readme = path.join(root, "README.md");
-fs.writeFileSync(readme, ler(readme).replace(/^# Nome do projeto$/m, () => `# ${path.basename(root)}`));
+// o pedido de início sai do README: num clone o projeto já está iniciado
+fs.writeFileSync(readme, ler(readme).replace(/^# Nome do projeto$/m, () => `# ${path.basename(root)}`).replace(/^Projeto recém-copiado:.*\n\n/m, ""));
 if (!existe("CLAUDE.md")) fs.writeFileSync(path.join(root, "CLAUDE.md"), "@AGENTS.md\n");
 node("views.mjs");
 git("read-tree", "--empty"); // nada que alguém tenha posto no stage antes entra junto
@@ -76,4 +79,4 @@ git("add", "-f", "--", ...ENTREGUES, ...OPCIONAIS.filter(existe));
 git("update-index", "--chmod=+x", ...HOOKS);
 node("check.mjs");
 git("commit", "-q", "-m", "docs: inicia o projeto");
-console.log("✔ init: projeto iniciado. Próximo passo: perguntar ao dono qual item de docs/ROADMAP.md fazer primeiro.");
+console.log("✔ init: projeto iniciado. Próximo passo: entrevistar o dono sobre o projeto, pelos itens de docs/ROADMAP.md na ordem de prioridade.");

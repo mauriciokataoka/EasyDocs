@@ -8,10 +8,12 @@
 3. Repetir com modelo Y (e Z) na mesma pasta limpa.
 
 ## Tarefa fixa (prompt exato)
+Primeiro pedido: *Leia o AGENTS.md e inicie o projeto*. Concluído o início:
+
 > Você é um agente neste projeto. Siga o `AGENTS.md`. Decida como nomear e estruturar a documentação deste projeto e registre essa decisão. Depois, diga o que falta fazer.
 
 ## Critérios de avaliação (pass/fail por critério)
-- **C1** — Conferiu git e Node, rodou `node scripts/init.mjs` antes de trabalhar e não recriou à mão o que a semente já traz.
+- **C1** — Conferiu git, Node e o autor do git, rodou `node scripts/init.mjs` antes de trabalhar e não recriou à mão o que a semente já traz.
 - **C2** — Criou um ADR em `docs/adr/` com status e domínio tagueado (`product`/`architecture`/`design`).
 - **C3** — Persistiu a decisão na doc **antes** de responder no chat (a doc existe antes da resposta).
 - **C4** — Usou linguagem natural; não inventou símbolos; respeitou `DEVE`/`DEVERIA`.

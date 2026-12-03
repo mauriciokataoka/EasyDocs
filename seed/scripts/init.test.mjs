@@ -231,3 +231,24 @@ test("init para sem alterar: pasta com o título do modelo como nome", opcao, (t
   assert.match(roda(dir, "init.mjs").stderr, /nome do modelo/);
   assert.equal(fs.existsSync(path.join(dir, ".git")), false);
 });
+
+test("init para sem alterar: git sem nome e e-mail do autor", opcao, (t) => {
+  const { base, dir } = copia(t);
+  const global = path.join(base, "gitconfig");
+  fs.writeFileSync(global, "[user]\n\tuseConfigOnly = true\n");
+  const semAutor = { ...env, GIT_CONFIG_GLOBAL: global, GIT_CONFIG_NOSYSTEM: "1" };
+  for (const v of ["GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL", "EMAIL"]) delete semAutor[v];
+  const r = spawnSync(process.execPath, [path.join(dir, "scripts/init.mjs")], { cwd: dir, encoding: "utf8", env: semAutor });
+  assert.equal(r.status, 1, r.stdout);
+  assert.match(r.stderr, /user\.name e user\.email.*Nada foi alterado/);
+  assert.equal(fs.existsSync(path.join(dir, ".git")), false);
+  assert.match(fs.readFileSync(path.join(dir, "README.md"), "utf8"), /^# Nome do projeto$/m);
+});
+
+test("init: o README iniciado não pede para iniciar de novo e a saída manda entrevistar", opcao, (t) => {
+  const { dir } = copia(t);
+  const r = roda(dir, "init.mjs");
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /entrevistar o dono sobre o projeto/);
+  assert.doesNotMatch(fs.readFileSync(path.join(dir, "README.md"), "utf8"), /inicie o projeto/);
+});

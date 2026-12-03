@@ -35,7 +35,7 @@ Não executado: nenhum caso real sem software.
 
 Suprimir a pergunta "é software?" (confirmado). Se o usuário disser, ao descrever o projeto, que é outra coisa (um livro, por exemplo), o agente pode propor ajustes na documentação. Isso toma o lugar de um perfil separado e dos ajustes fixos recomendados acima, que passam a ser exemplos do que o agente proporia.
 
-Ponto a decidir: a ADR 0020 tem como não-objetivo permitir alterar o `AGENTS.md` nos projetos consumidores; a ideia exige mudar isso. Recomendação do autor: o texto base fica intacto e as adaptações aprovadas pelo dono vão numa seção própria do `AGENTS.md`, que prevalece sobre a base.
+Ponto que estava a decidir (resolvido na emenda de 2026-12-03 da ADR 0020): a ADR 0020 tem como não-objetivo permitir alterar o `AGENTS.md` nos projetos consumidores; a ideia exige mudar isso. Recomendação do autor: o texto base fica intacto e as adaptações aprovadas pelo dono vão numa seção própria do `AGENTS.md`, que prevalece sobre a base.
 
 ## Proposta final do dono em 2026-12-03
 

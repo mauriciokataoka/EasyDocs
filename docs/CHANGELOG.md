@@ -7,8 +7,8 @@ Todas as versões significativas documentadas aqui. O formato segue [Keep a Chan
 ## [Unreleased]
 
 ### Changed
-- Seed já gerada: copiar a pasta, renomear e rodar `node scripts/init.mjs`; o `SCAFFOLD.md` deixa de existir ([ADR 0022](adr/0022-semente-entregue-ja-gerada-com-init-mjs-no-lugar-do-scaffold.md)).
-- Início feito pelo agente, a partir do pedido *Leia o AGENTS.md e inicie o projeto*: confere git e Node e entrevista só sobre o projeto; sai o item "O projeto é software?"; o método não prevê instalação em projeto existente.
+- Seed já gerada: copiar a pasta e renomear; o `SCAFFOLD.md` deixa de existir ([ADR 0022](adr/0022-semente-entregue-ja-gerada-com-init-mjs-no-lugar-do-scaffold.md)).
+- Início feito pelo agente, a partir do pedido *Leia o AGENTS.md e inicie o projeto*: confere git, Node e o autor do git, roda `scripts/init.mjs` e entrevista só sobre o projeto; sai o item "O projeto é software?"; o método não prevê instalação em projeto existente.
 
 ### Fixed
 - A página inicial (`index.html`) mandava rodar `npx easydocs init`, um pacote que este projeto não publica.

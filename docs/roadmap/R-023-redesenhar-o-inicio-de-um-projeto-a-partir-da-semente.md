@@ -34,3 +34,7 @@ Consequências aceitas: `scripts/init.mjs` fica no projeto (rodado de novo num p
 ## Dependências
 
 R-020 e R-021. Ordem definida pelo dono em 2026-12-03: terminar a análise do início; depois as revisões externas (outros harnesses); o merge vem depois delas.
+
+## Percurso
+
+- 2026-12-03 · feat/semente-gerada@80ff5a5 · agente independente (Claude Sonnet 5.5) · 2 P2, 5 P3; ADR-0022: diverge; ADR-0020: complementa · [nota](../field-notes/2026-12-03-revisao-inicio-simplificado.md)

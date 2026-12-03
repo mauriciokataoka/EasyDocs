@@ -1,6 +1,6 @@
 # Nome do projeto
 
-Projeto recém-copiado ou recém-clonado: peça ao seu agente: *Leia o AGENTS.md e inicie o projeto*.
+Projeto recém-copiado: peça ao seu agente: *Leia o AGENTS.md e inicie o projeto*.
 
 Visão geral para humano. As regras para agentes estão em [AGENTS.md](AGENTS.md) e a documentação em `docs/`:
 

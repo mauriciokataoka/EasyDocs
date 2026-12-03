@@ -48,13 +48,13 @@ Decisão completa: [ADR-0019](adr/0019-seed-prd-compilado-roadmap-por-item.md)
 
 ### ADR-0020 — Objetivo, público e não-objetivos do EasyDocs
 
-**EasyDocs:** modelo de documentação mínimo e agnóstico, centrado em `AGENTS.md` (protocolo): um projeto novo já gerado, que se copia, renomeia e inicia com um script. **Problema:** projetos nascem sem documentação estruturada e agentes perdem contexto entre sessões. **Público:** donos de projeto que querem documentação viva mantida por agentes, com baixo atrito. **Não-objetivos:** acoplar o seed a framework ou build; exigir o plugin VSCode; instalar o método dentro de projeto existente. O dono altera o `AGENTS.md` do seu projeto como quiser; o agente, só com autorização dele. **Visualizador (congelado):** resolve achar e reordenar itens em docs longos; fora dele: edição livre, multiusuário e nuvem.
+**EasyDocs:** modelo de documentação mínimo e agnóstico, centrado em `AGENTS.md` (protocolo): um projeto novo já gerado, que se copia, renomeia e é iniciado pelo agente do dono. **Problema:** projetos nascem sem documentação estruturada e agentes perdem contexto entre sessões. **Público:** donos de projeto que querem documentação viva mantida por agentes, com baixo atrito. **Não-objetivos:** acoplar o seed a framework ou build; exigir o plugin VSCode; instalar o método dentro de projeto existente. O dono altera o `AGENTS.md` do seu projeto como quiser; o agente, só com autorização dele. **Visualizador (congelado):** resolve achar e reordenar itens em docs longos; fora dele: edição livre, multiusuário e nuvem.
 
 Decisão completa: [ADR-0020](adr/0020-objetivo-do-easydocs.md)
 
 ### ADR-0022 — Semente entregue já gerada, com init.mjs no lugar do SCAFFOLD
 
-A semente é um projeto novo já gerado: copia-se a pasta `seed/`, renomeia-se e pede-se ao agente *Leia o AGENTS.md e inicie o projeto*. Ele confere git e Node (pede permissão para instalar; sem isso, para), roda `scripts/init.mjs` e entrevista o dono só sobre o projeto. O script garante o git em `main`, ativa os hooks, nomeia o `README`, cria o `CLAUDE.md` e commita só os arquivos da semente; para sem alterar nada diante de qualquer coisa alheia. Não há instalação dentro de projeto existente.
+A semente é um projeto novo já gerado: copia-se a pasta `seed/`, renomeia-se e pede-se ao agente *Leia o AGENTS.md e inicie o projeto*. Ele confere git, Node e o autor dos commits (pede permissão para instalar ou configurar; sem isso, para), roda `scripts/init.mjs` e entrevista o dono só sobre o projeto. O script garante o git em `main`, ativa os hooks, nomeia o `README`, cria o `CLAUDE.md` e commita só os arquivos da semente; para sem alterar nada diante de qualquer coisa alheia. Não há instalação dentro de projeto existente.
 
 Decisão completa: [ADR-0022](adr/0022-semente-entregue-ja-gerada-com-init-mjs-no-lugar-do-scaffold.md)
 
