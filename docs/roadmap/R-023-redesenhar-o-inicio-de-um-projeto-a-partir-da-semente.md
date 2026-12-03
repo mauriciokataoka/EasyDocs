@@ -27,6 +27,10 @@ Recomendação do autor (não decidida):
 - Script gera os arquivos (em vez de entregá-los prontos), nunca sobrescreve e é apagado junto com seu teste ao terminar. Ativar hooks num clone novo continua sendo o comando de git do `AGENTS.md`.
 - Projeto existente: trazer o método para dentro do repositório, numa branch, com proposta aprovada antes de escrever. Mover o projeto para uma pasta nova arrisca histórico, remoto, branches abertas, deploy, caminhos e arquivos fora do git.
 
+Sobre as perguntas do início:
+
+- Perguntar "é software?": o dono questionou em 2026-12-03 se faz sentido. Recomendação (não decidida): retirar o item inicial `R-004 — O projeto é software?`. A resposta só leva a decidir a stack e criar `src/` com testes; a stack pode sair da decisão do objetivo (R-003 da semente) e o `check` já exige `scripts/test.mjs` quando há código em `src/`. A pergunta só voltaria a ter efeito se existir um perfil sem software (R-024).
+
 Como está hoje (R-021, não mesclado): `scripts/init.mjs` permanece no projeto; rodado de novo num projeto iniciado, ele repõe `core.hooksPath=.githooks`, mesmo que o dono tenha trocado. Os demais scripts permanecem por desenho: `views.mjs` reescreve os documentos gerados, inclusive se alguém passar a editá-los à mão sem retirar o hook.
 
 Casos a estressar: `CLAUDE.md`, `AGENTS.md` ou `README.md` existentes; `docs/` com outro formato; `scripts/` com nomes iguais (`check.mjs`); hooks próprios (husky); `package.json` com `check`; `.gitignore` e fim de linha; branch principal diferente de `main`; `main` protegida (a reserva de números envia direto); tags de versão em outro esquema; monorepo ou subpasta; árvore suja; sem git; outros agentes trabalhando; segredos no disco; Node ausente ou antigo; agente sem permissão para instalar; pasta não renomeada; início interrompido no meio.
