@@ -6,6 +6,15 @@ Todas as versões significativas documentadas aqui. O formato segue [Keep a Chan
 
 ## [Unreleased]
 
+### Changed
+- **Seed (ADR 0019), com quebra de formato para projetos novos:** `docs/PRD.md` gerado dos resumos das ADRs; um arquivo por item do ROADMAP com índice e arquivamento automáticos; saem `ARCHITECTURE.md`, `DESIGN.md` e o domínio `protocol`; `CLAUDE.md` versionado só importa o `AGENTS.md`; regras de revisão independente e de publicação.
+
+### Added
+- `new.mjs` (reserva de números), hook `pre-commit`, `.gitattributes`, `scripts/test.mjs` obrigatório quando há código.
+
+### Fixed
+- Seed no Windows (fim de linha, testes, `npm` no release); títulos de seção com sufixo; release com tag recusada, clone raso, remoto adiantado ou ausente.
+
 ## [0.4.0] - 2026-10-15
 
 ## [0.3.3] - 2026-10-15

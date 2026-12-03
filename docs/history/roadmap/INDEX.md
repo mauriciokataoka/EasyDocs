@@ -14,5 +14,8 @@ Procure pela coluna **Assunto** (palavras-chave) ou pelo ID; abra só o arquivo 
 | R-001 | Release da metodologia (v0.3.0) e tags faltantes | concluído | 2026-10-15 | release, tags, semver, v0.3.0, push | [R-001-release-metodologia.md](R-001-release-metodologia.md) |
 | R-012 | Nota de segredos no AGENTS.md (spec agents.md) | concluído | 2026-10-15 | segredos, credenciais, agents.md, i2 | [R-012-nota-segredos-agents.md](R-012-nota-segredos-agents.md) |
 | R-009 | Ratificar ou rejeitar o estilo verboso do seed | concluído | 2026-10-15 | adr 0007, estilo, seed, agents | [R-009-ratificar-estilo-verboso.md](R-009-ratificar-estilo-verboso.md) |
+| R-014 | Atualizar o seed: itens já decididos pelo dono | concluído | 2026-12-02 | seed, revisão independente, CLAUDE.md, percurso, publicação | [R-014-seed-decisoes-do-dono.md](R-014-seed-decisoes-do-dono.md) |
+| R-016 | PRD compilado das ADRs | concluído | 2026-12-02 | PRD, resumo, ADR, views, domínios | [R-016-prd-compilado-das-adrs.md](R-016-prd-compilado-das-adrs.md) |
+| R-017 | ROADMAP em um arquivo por item e reserva de números | concluído | 2026-12-02 | roadmap, arquivamento, índice, new.mjs | [R-017-roadmap-por-item.md](R-017-roadmap-por-item.md) |
 
 > Ao concluir um item: mover o texto **íntegro** para `R-NNN-titulo.md` aqui, acrescentar data, resultado, evidências e limitações, e registrar a linha acima **com palavras-chave**. O ID **nunca** volta a ser usado.
