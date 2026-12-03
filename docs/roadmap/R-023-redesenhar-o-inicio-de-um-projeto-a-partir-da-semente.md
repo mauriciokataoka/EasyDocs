@@ -49,6 +49,10 @@ Entrevista inicial (proposta do dono em 2026-12-03, ver R-024): instrução simp
 
 Hipótese do dono em 2026-12-03: entrevistar primeiro e só depois rodar o script, gerando apenas o que foi acordado. Opinião do autor: melhor que gerar tudo e retirar; o script e o `SCAFFOLD.md` voltam a ser apagados juntos. Condições: poucos módulos de ligar e desligar (decisões com PRD; ROADMAP; field-notes; versões e release), com testes de todas as combinações; ajustes finos de texto ficam com o agente depois de gerar; o combinado é gravado num arquivo temporário antes do script, para não se perder se a sessão cair. Exige trabalho nos scripts, que hoje supõem o conjunto inteiro (a verificar).
 
+**Decidido pelo dono em 2026-12-03:** adotar a ordem entrevista primeiro: conferir git e Node; perguntar se é novo ou existente (existente só é lido); entrevistar sobre o objetivo, confirmar o nome e rever o que faz sentido; resumir o combinado e obter o aceite; rodar o script, que gera só as partes escolhidas (decisões com PRD; ROADMAP; field-notes; versões e release; `AGENTS.md` e CHANGELOG sempre) e apaga a si mesmo e o `SCAFFOLD.md`. O combinado fica num arquivo temporário até o script. Substitui o apagamento do `SCAFFOLD.md` pelo agente depois de gerar.
+
+Risco levantado pelo dono: na importação, um `AGENTS.md` na subpasta `easydocs/` concorreria com as regras do projeto (no formato agents.md vale o arquivo mais próximo) e pareceria prompt injection. Proposta do autor: a semente não traz arquivo chamado `AGENTS.md` nem `CLAUDE.md` (o modelo tem outro nome e o script gera o definitivo); o pedido do usuário passa a ser "leia o `SCAFFOLD.md` e siga", igual para projeto novo ou existente; o `SCAFFOLD.md` declara que as regras do projeto continuam valendo até o aceite, que conflito vira pergunta e que ele não autoriza nada por si.
+
 ## Importar um projeto existente (detalhe do que foi decidido acima)
 
 O dono perguntou em 2026-12-03 como instruir a portar a documentação e aprovou o caminho; o detalhamento abaixo é do autor. A pasta da semente é copiada para dentro do projeto (ex.: `easydocs/`), sem sobrescrever nada, e o agente segue uma instrução descartável:
