@@ -27,3 +27,4 @@ Cada nota (`AAAA-MM-DD-assunto.md`) registra ambiente, comandos, resultados, lim
 | 2026-12-03 | [Revisão geral — Codex Desktop / GPT-6](2026-12-03-revisao-geral-codex-desktop-gpt-6.md) | 2 P2, 1 P3; check passou; sessão nova bloqueada pelo harness; parecer de todas as ADRs |
 | 2026-12-03 | [Revisão geral — OpenCode / Muse Wonder](2026-12-03-revisao-geral-opencode-muse-wonder.md) | sem P1; 2 P2 confirmados, 3 P3; check e build passaram; sessão nova iniciou e perguntou R-001; parecer de todas as ADRs |
 | 2026-12-03 | [Reconferência das correções dos achados externos (`5d2f7ef`)](2026-12-03-reconferencia-achados-externos.md) | P2 externos corrigidos; 1 P2 novo, 3 P3; ADRs 0006, 0008 e 0010: ratifica |
+| 2026-12-03 | [Última checagem das correções dos achados externos (`c9fc8ba`)](2026-12-03-ultima-checagem-achados-externos.md) | aprovado para merge; só P3 residuais |
