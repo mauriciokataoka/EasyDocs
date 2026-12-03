@@ -24,3 +24,4 @@
 | [0018](0018-views-geradas-por-script.md) | ARCHITECTURE e DESIGN geradas por script a partir das ADRs | architecture | superseded |
 | [0019](0019-seed-prd-compilado-roadmap-por-item.md) | Seed: PRD compilado das ADRs, um arquivo por item do ROADMAP, reserva de números | product | accepted |
 | [0020](0020-objetivo-do-easydocs.md) | Objetivo, público e não-objetivos do EasyDocs | product | accepted |
+| [0021](0021-prioridade-no-roadmap-revisao-de-toda-adr-status-rejected-e-.md) | Prioridade no ROADMAP, revisão de toda ADR, status rejected e regras de operação | product | proposed |

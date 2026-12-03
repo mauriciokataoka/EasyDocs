@@ -112,4 +112,4 @@ Decisão completa: [ADR-0012](adr/0012-validacao-automatica-tags.md)
 
 ## Em aberto
 
-_Nenhuma ADR aguardando decisão._
+- [ADR-0021](adr/0021-prioridade-no-roadmap-revisao-de-toda-adr-status-rejected-e-.md) — Prioridade no ROADMAP, revisão de toda ADR, status rejected e regras de operação (product)
