@@ -1,25 +1,20 @@
 # 0021 — Prioridade no ROADMAP, revisão de toda ADR, status rejected e regras de operação
 
-- Status: proposed
+- Status: accepted
 - Domínio: product
 
 ## Contexto
 Comparação do seed com outros projetos do dono, em 2026-12-02. Com um arquivo por item ([ADR 0019](0019-seed-prd-compilado-roadmap-por-item.md)), a ordem de prioridade, antes dada pela posição, sumiu do índice. Faltavam regras para ADR recusada, falha de automação, preparo do ambiente na nuvem e uso de dados reais em teste; e a revisão independente só valia para o trabalho, não para a decisão escrita.
 
 ## Decisão
-Para o seed e para o EasyDocs. Os sete itens foram aprovados pelo dono em 2026-12-02; os limites e acréscimos descritos abaixo e em Revisões aguardam a aprovação dele:
-1. Item do ROADMAP tem `Prioridade` (inteiro a partir de 1, ou vazio); o índice ordena por ela dentro da versão.
-2. ADR `accepted` já autoriza implementar o que ela exige.
-3. Automação que falha vira aviso e pergunta; o passo não é feito à mão sem avisar.
-4. Status `rejected` para ADR recusada pelo dono, fora do PRD.
-5. Projeto que precisa de preparo na nuvem declara um script idempotente executado no início da sessão.
+Para o seed e para o EasyDocs. Os sete itens foram aprovados pelo dono em 2026-12-02; os limites e acréscimos incorporados abaixo, em 2026-12-03.
+1. Item do ROADMAP tem `Prioridade` (inteiro a partir de 1, ou vazio); o índice ordena por ela dentro da versão, e o motivo da ordem fica no texto do item.
+2. ADR `accepted`, ou ordem explícita do dono, já autoriza implementar o que ela exige, inclusive documentos e reorganização. Não alcança item congelado nem trabalho adiado; mudança no `AGENTS.md` ou novidade estrutural só quando o texto aprovado a descreve; publicação continua com autorização própria.
+3. Automação que falha (release, publicação, deploy) é sempre relatada, com o motivo. O agente pergunta quando não der para corrigir a causa ou quando o caminho for fazer o passo à mão ou contornar. Hook reprovado por erro do próprio agente é só corrigido; falha de hook que não é erro dele cai na regra.
+4. Status `rejected` para ADR recusada pelo dono, com o motivo, fora do PRD.
+5. Projeto que precisa de preparo na nuvem declara um script idempotente executado no início da sessão, que não faz nada fora da nuvem; segredos de desenvolvimento são gerados localmente e ficam fora do git.
 6. Teste e `check` nunca usam dados reais.
-7. Toda ADR escrita é revisada por ao menos um revisor independente, que ratifica, complementa ou diverge; o autor reanalisa e registra o que discordou e não modificou; só então a ADR segue para aprovação. Pedido do dono: funciona como a revisão de código.
-
-### Limites propostos após a revisão (aguardam o dono)
-- Item 2 não alcança item congelado nem trabalho adiado; mudança no `AGENTS.md` ou novidade estrutural só quando o texto aprovado a descreve.
-- Item 3: sempre relatar; perguntar quando não der para corrigir a causa ou quando o caminho for fazer à mão ou contornar. Hook reprovado por erro do próprio agente é só corrigir; falha de hook que não é erro dele cai na regra.
-- Item 7: ordem registrar, revisar, reanalisar, perguntar. Decisão vinda do dono pode nascer aceita, com revisão antes do merge ou da conclusão. Sem revisor disponível, registra-se `revisão não executada` e o dono decide. Nova rodada só se a decisão mudar além do proposto pelo revisor. O revisor commita a própria nota; se não puder, o autor commita sem editar.
+7. Toda ADR escrita, ou com a decisão alterada, é revisada por ao menos um revisor independente, que ratifica, complementa ou diverge; complemento que muda comportamento, contrato, escopo ou critério de pronto é divergência. Ordem: registrar, revisar, reanalisar (registrando o que se discordou e não modificou) e só então perguntar; a dúvida para formular a decisão pode ser perguntada antes. Decisão vinda do dono pode nascer aceita, com revisão antes do merge ou da conclusão. Sem revisor disponível, registra-se `revisão não executada` e o dono decide. Nova rodada só se a decisão mudar além do proposto pelo revisor. O revisor commita a própria nota; se não puder, o autor commita sem editar.
 
 ## Alternativas
 - Ordem escrita à mão num trecho do ROADMAP: o índice é gerado e a lista envelheceria. Rejeitada.
@@ -37,7 +32,8 @@ Cada decisão custa ao menos uma rodada de revisão. A prioridade precisa ser ma
 - 2026-12-03 · revisor externo (Codex Desktop, GPT-6) · **ratifica** · [parecer](../field-notes/2026-12-03-revisao-geral-codex-desktop-gpt-6.md)
 - 2026-12-03 · revisor externo (OpenCode, Muse Wonder) · **complementa** · [parecer](../field-notes/2026-12-03-revisao-geral-opencode-muse-wonder.md)
 - Reanálise do autor: o complemento só lembra que os acréscimos dependem do dono.
+- 2026-12-03 · dono do projeto · **aprovou** a decisão com os limites e acréscimos, inclusive os mantidos pelo autor.
 
 ## Resumo
 
-O item do ROADMAP tem prioridade numérica que ordena o índice. Toda ADR escrita passa por revisor independente (ratifica, complementa ou diverge) e pela reanálise do autor, que informa o que não acatou, antes de seguir para aprovação; recusada fica `rejected`. ADR aceita já autoriza implementar. Automação que falha vira aviso e pergunta. Projeto que precisa de preparo na nuvem tem script idempotente. Teste e `check` nunca usam dados reais.
+O item do ROADMAP tem prioridade numérica que ordena o índice. Toda ADR escrita passa por revisor independente (ratifica, complementa ou diverge) e pela reanálise do autor, que informa o que não acatou, antes de seguir para aprovação; decisão vinda do dono pode nascer aceita, com revisão antes do merge. Recusada fica `rejected`. ADR aceita autoriza implementar, sem alcançar o congelado ou adiado. Automação que falha é relatada; contornar exige perguntar. Preparo para a nuvem é script idempotente. Teste e `check` nunca usam dados reais.

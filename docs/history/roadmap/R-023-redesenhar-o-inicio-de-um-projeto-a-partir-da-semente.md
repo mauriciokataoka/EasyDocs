@@ -1,6 +1,7 @@
 # R-023 — Redesenhar o início de um projeto a partir da semente
 
-- Estado: pronto para revisão
+- Estado: concluído
+- Data: 2026-12-03
 - Versão: v1.1.0
 - Prioridade: 2
 - Assunto: seed, init, simplificação, entrevista, Node
@@ -39,12 +40,16 @@ Plano implementado na branch `feat/semente-gerada` e aprovado pela revisão inde
 
 R-020 e R-021. Ordem definida pelo dono em 2026-12-03: terminar a análise do início; depois as revisões externas (outros harnesses); o merge vem depois delas.
 
+## Resultado
+
+Em 2026-12-03 o dono aprovou a ADR-0021, o merge e o release; o início simplificado entra na `main`. Continuam sem execução, como limitações: entrevista completa por agente real, instalação de git ou Node ausentes, Node 18, macOS e nuvem.
+
 ## Percurso
 
-- 2026-12-03 · feat/semente-gerada@80ff5a5 · agente independente (Claude Sonnet 5.5) · 2 P2, 5 P3; ADR-0022: diverge; ADR-0020: complementa · [nota](../field-notes/2026-12-03-revisao-inicio-simplificado.md)
-- 2026-12-03 · feat/semente-gerada@0866c8e · mesmo revisor · aprovado, 3 P3; ADRs 0022 e 0020: ratifica · [nota](../field-notes/2026-12-03-reconferencia-inicio-simplificado.md)
-- 2026-12-03 · feat/semente-gerada@e5a7131 · mesmo revisor · aprovado para merge; ADRs 0022 e 0020: ratifica · [nota](../field-notes/2026-12-03-ultima-checagem-inicio-simplificado.md)
-- 2026-12-03 · feat/semente-gerada@63c1753 · Codex Desktop (GPT-6) · sem P1; 2 P2, 1 P3 · [nota](../field-notes/2026-12-03-revisao-geral-codex-desktop-gpt-6.md)
-- 2026-12-03 · feat/semente-gerada@63c1753 · OpenCode (Muse Wonder) · sem P1; 2 P2, 3 P3 · [nota](../field-notes/2026-12-03-revisao-geral-opencode-muse-wonder.md)
-- 2026-12-03 · feat/semente-gerada@5d2f7ef · agente independente (Claude Sonnet 5.5) · P2 externos corrigidos; 1 P2 novo · [nota](../field-notes/2026-12-03-reconferencia-achados-externos.md)
-- 2026-12-03 · feat/semente-gerada@c9fc8ba · mesmo revisor · aprovado para merge, sem P1 ou P2 · [nota](../field-notes/2026-12-03-ultima-checagem-achados-externos.md)
+- 2026-12-03 · feat/semente-gerada@80ff5a5 · agente independente (Claude Sonnet 5.5) · 2 P2, 5 P3; ADR-0022: diverge; ADR-0020: complementa · [nota](../../field-notes/2026-12-03-revisao-inicio-simplificado.md)
+- 2026-12-03 · feat/semente-gerada@0866c8e · mesmo revisor · aprovado, 3 P3; ADRs 0022 e 0020: ratifica · [nota](../../field-notes/2026-12-03-reconferencia-inicio-simplificado.md)
+- 2026-12-03 · feat/semente-gerada@e5a7131 · mesmo revisor · aprovado para merge; ADRs 0022 e 0020: ratifica · [nota](../../field-notes/2026-12-03-ultima-checagem-inicio-simplificado.md)
+- 2026-12-03 · feat/semente-gerada@63c1753 · Codex Desktop (GPT-6) · sem P1; 2 P2, 1 P3 · [nota](../../field-notes/2026-12-03-revisao-geral-codex-desktop-gpt-6.md)
+- 2026-12-03 · feat/semente-gerada@63c1753 · OpenCode (Muse Wonder) · sem P1; 2 P2, 3 P3 · [nota](../../field-notes/2026-12-03-revisao-geral-opencode-muse-wonder.md)
+- 2026-12-03 · feat/semente-gerada@5d2f7ef · agente independente (Claude Sonnet 5.5) · P2 externos corrigidos; 1 P2 novo · [nota](../../field-notes/2026-12-03-reconferencia-achados-externos.md)
+- 2026-12-03 · feat/semente-gerada@c9fc8ba · mesmo revisor · aprovado para merge, sem P1 ou P2 · [nota](../../field-notes/2026-12-03-ultima-checagem-achados-externos.md)

@@ -1,6 +1,6 @@
 # R-021 — Entregar a semente já gerada, sem SCAFFOLD
 
-- Estado: pronto para revisão
+- Estado: aguardando validação
 - Versão: v1.2.0
 - Assunto: seed, scaffold, init, determinismo
 
@@ -18,9 +18,7 @@ Windows 11, Node 24, commit `b27dbd3`: `npm run check` aprovado (testes do seed 
 
 O dono quer terminar o ciclo de revisões antes do merge; em 2026-12-03 pediu um prompt para revisores de outros harnesses e levantou os pontos do R-023.
 
-## Dependências
-
-A branch `feat/semente-gerada` parte de `feat/melhorias-seed` (R-020): só entra na `main` junto ou depois dela, e ela aguarda a aprovação da ADR-0021 pelo dono.
+Em 2026-12-03 o dono aprovou o merge e o release. Um agente novo (OpenCode, na revisão externa) iniciou uma cópia até a primeira pergunta. O item fica aberto só pelo que a Validação pede e não foi executado: macOS e nuvem.
 
 ## Validação
 

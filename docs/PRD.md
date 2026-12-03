@@ -52,6 +52,12 @@ Decisão completa: [ADR-0019](adr/0019-seed-prd-compilado-roadmap-por-item.md)
 
 Decisão completa: [ADR-0020](adr/0020-objetivo-do-easydocs.md)
 
+### ADR-0021 — Prioridade no ROADMAP, revisão de toda ADR, status rejected e regras de operação
+
+O item do ROADMAP tem prioridade numérica que ordena o índice. Toda ADR escrita passa por revisor independente (ratifica, complementa ou diverge) e pela reanálise do autor, que informa o que não acatou, antes de seguir para aprovação; decisão vinda do dono pode nascer aceita, com revisão antes do merge. Recusada fica `rejected`. ADR aceita autoriza implementar, sem alcançar o congelado ou adiado. Automação que falha é relatada; contornar exige perguntar. Preparo para a nuvem é script idempotente. Teste e `check` nunca usam dados reais.
+
+Decisão completa: [ADR-0021](adr/0021-prioridade-revisao-de-adr-e-regras-de-operacao.md)
+
 ### ADR-0022 — Semente entregue já gerada, com init.mjs no lugar do SCAFFOLD
 
 A semente é um projeto novo já gerado: copia-se a pasta `seed/`, renomeia-se e pede-se ao agente *Leia o AGENTS.md e inicie o projeto*. Ele confere git, Node e o autor dos commits (pede permissão para instalar ou configurar; sem isso, para), roda `scripts/init.mjs` e entrevista o dono só sobre o projeto. O script garante o git em `main`, ativa os hooks, nomeia o `README`, cria o `CLAUDE.md` e commita só os arquivos da semente; para sem alterar nada diante de qualquer coisa alheia. Não há instalação dentro de projeto existente.
@@ -118,4 +124,4 @@ Decisão completa: [ADR-0012](adr/0012-validacao-automatica-tags.md)
 
 ## Em aberto
 
-- [ADR-0021](adr/0021-prioridade-revisao-de-adr-e-regras-de-operacao.md) — Prioridade no ROADMAP, revisão de toda ADR, status rejected e regras de operação (product)
+_Nenhuma ADR aguardando decisão._
