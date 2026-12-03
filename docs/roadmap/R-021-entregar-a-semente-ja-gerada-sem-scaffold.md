@@ -16,6 +16,8 @@ Aprovado pelo dono em 2026-12-03 ([ADR 0022](../adr/0022-semente-entregue-ja-ger
 
 Windows 11, Node 24, commit `b27dbd3`: `npm run check` aprovado (testes do seed 44/44; visualizador 1 aprovado e 6 não executados por falta de fixture). `init` demonstrado numa cópia descartável de `seed/`. macOS, nuvem e agente real: não executados.
 
+O dono quer terminar o ciclo de revisões antes do merge; em 2026-12-03 pediu um prompt para revisores de outros harnesses e levantou os pontos do R-023.
+
 ## Dependências
 
 A branch `feat/semente-gerada` parte de `feat/melhorias-seed` (R-020): só entra na `main` junto ou depois dela, e ela aguarda a aprovação da ADR-0021 pelo dono.

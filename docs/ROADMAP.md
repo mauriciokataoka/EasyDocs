@@ -7,6 +7,7 @@
 | ID | Prioridade | Título | Estado | Arquivo |
 |---|---|---|---|---|
 | R-020 | 1 | Melhorias do seed aprovadas em 2026-12-02 | pronto para revisão | [abrir](roadmap/R-020-melhorias-do-seed-aprovadas-em-2026-12-02.md) |
+| R-023 | 2 | Redesenhar o início de um projeto a partir da semente | planejado | [abrir](roadmap/R-023-redesenhar-o-inicio-de-um-projeto-a-partir-da-semente.md) |
 | R-015 |  | Seed multiambiente (Windows, macOS, nuvem Linux) | aguardando validação | [abrir](roadmap/R-015-seed-multiambiente.md) |
 | R-019 |  | Ressalvas P3 da revisão do seed | planejado | [abrir](roadmap/R-019-ressalvas-p3-da-revisao-do-seed.md) |
 
@@ -15,13 +16,7 @@
 | ID | Prioridade | Título | Estado | Arquivo |
 |---|---|---|---|---|
 | R-021 |  | Entregar a semente já gerada, sem SCAFFOLD | pronto para revisão | [abrir](roadmap/R-021-entregar-a-semente-ja-gerada-sem-scaffold.md) |
-
-## Sem versão
-
-| ID | Título | Estado | Arquivo |
-|---|---|---|---|
-| R-023 | Redesenhar o início de um projeto a partir da semente | planejado | [abrir](roadmap/R-023-redesenhar-o-inicio-de-um-projeto-a-partir-da-semente.md) |
-| R-024 | Avaliar o uso do EasyDocs fora de desenvolvimento de software | planejado | [abrir](roadmap/R-024-avaliar-o-uso-do-easydocs-fora-de-desenvolvimento-de-softwar.md) |
+| R-024 |  | Avaliar o uso do EasyDocs fora de desenvolvimento de software | planejado | [abrir](roadmap/R-024-avaliar-o-uso-do-easydocs-fora-de-desenvolvimento-de-softwar.md) |
 
 ## Congelado
 
