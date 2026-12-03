@@ -60,7 +60,7 @@ test("init: o projeto iniciado reserva o próximo número depois dos que a semen
   assert.equal(roda(dir, "init.mjs").status, 0);
   const r = roda(dir, "new.mjs", "item", "Outro");
   assert.equal(r.status, 0, r.stderr);
-  assert.equal(fs.existsSync(path.join(dir, "docs/roadmap/R-005-outro.md")), true);
+  assert.equal(fs.existsSync(path.join(dir, "docs/roadmap/R-004-outro.md")), true);
 });
 
 test("init: conteúdo que não veio da semente faz parar sem alterar nada", opcao, (t) => {

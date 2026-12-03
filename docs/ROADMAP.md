@@ -7,7 +7,7 @@
 | ID | Prioridade | Título | Estado | Arquivo |
 |---|---|---|---|---|
 | R-020 | 1 | Melhorias do seed aprovadas em 2026-12-02 | pronto para revisão | [abrir](roadmap/R-020-melhorias-do-seed-aprovadas-em-2026-12-02.md) |
-| R-023 | 2 | Redesenhar o início de um projeto a partir da semente | planejado | [abrir](roadmap/R-023-redesenhar-o-inicio-de-um-projeto-a-partir-da-semente.md) |
+| R-023 | 2 | Redesenhar o início de um projeto a partir da semente | em implementação | [abrir](roadmap/R-023-redesenhar-o-inicio-de-um-projeto-a-partir-da-semente.md) |
 | R-015 |  | Seed multiambiente (Windows, macOS, nuvem Linux) | aguardando validação | [abrir](roadmap/R-015-seed-multiambiente.md) |
 | R-019 |  | Ressalvas P3 da revisão do seed | planejado | [abrir](roadmap/R-019-ressalvas-p3-da-revisao-do-seed.md) |
 

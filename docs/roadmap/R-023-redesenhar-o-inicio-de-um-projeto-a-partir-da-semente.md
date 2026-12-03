@@ -1,6 +1,6 @@
 # R-023 — Redesenhar o início de um projeto a partir da semente
 
-- Estado: planejado
+- Estado: em implementação
 - Versão: v1.1.0
 - Prioridade: 2
 - Assunto: seed, init, simplificação, entrevista, Node
@@ -13,7 +13,7 @@ Qualquer pessoa, em qualquer agente, inicia um projeto sem rodar comandos, do mo
 
 **Decidido pelo dono em 2026-12-03 (simplificação):** a pasta é sempre inicializada do modo padrão e a entrevista é só sobre o projeto. O método não prevê instalação dentro de um projeto existente: quem quiser trazer um projeto em andamento pede ao próprio agente que avalie e adapte, e resolve com ele. A análise anterior (importação, módulos, geração por script) está no histórico do git deste arquivo.
 
-**Plano proposto pelo autor (aguarda aprovação do dono):**
+**Plano aprovado pelo dono em 2026-12-03:**
 
 1. Manter a semente como está na R-021 (já gerada, com `scripts/init.mjs`, revisada).
 2. Regra de início do `seed/AGENTS.md`: o agente confere git e Node (18 ou mais novo); se faltar, pede permissão para instalar e, sem ela, para e explica; roda o `init`; entrevista o dono sobre o projeto (itens iniciais de nome, objetivo e remoto).
@@ -21,9 +21,9 @@ Qualquer pessoa, em qualquer agente, inicia um projeto sem rodar comandos, do mo
 4. Retirar o item inicial "O projeto é software?" (já decidido); o item do objetivo passa a dizer "se envolver código, decidir a stack numa ADR `architecture`". Ajustar a lista de arquivos do `init` e os testes.
 5. Emendar a ADR 0022 e a ADR 0020: sem instalação em projeto existente; o não-objetivo sobre alterar o `AGENTS.md` passa a "o dono altera o que quiser; o agente, só com autorização dele".
 
-**Sai do escopo com o plano**, inclusive decisões anteriores do mesmo dia, que a aprovação revoga: importação para dentro do projeto e subpasta `easydocs/`; `SCAFFOLD.md` e semente sem `AGENTS.md`; script que gera os arquivos e apaga a si mesmo; módulos opcionais; revisão das regras padrão na entrevista; pasta `scripts/docs/`.
+**Saiu do escopo com o plano**, inclusive decisões anteriores do mesmo dia, revogadas pela aprovação: importação para dentro do projeto e subpasta `easydocs/`; `SCAFFOLD.md` e semente sem `AGENTS.md`; script que gera os arquivos e apaga a si mesmo; módulos opcionais; revisão das regras padrão na entrevista; pasta `scripts/docs/`.
 
-Consequências aceitas se aprovado: `scripts/init.mjs` fica no projeto (rodado de novo num projeto iniciado, só reativa os hooks, repondo `core.hooksPath=.githooks`); a semente copiada para dentro de outro repositório não inicia (o `init` para sem alterar nada); trazer um projeto existente fica sem roteiro e sem garantia do método.
+Consequências aceitas: `scripts/init.mjs` fica no projeto (rodado de novo num projeto iniciado, só reativa os hooks, repondo `core.hooksPath=.githooks`); a semente copiada para dentro de outro repositório não inicia (o `init` para sem alterar nada); trazer um projeto existente fica sem roteiro e sem garantia do método.
 
 **Para encerrar:** implementar em branch; uma revisão independente; revisões externas do dono; merge (que depende da aprovação da ADR 0021, R-020); release.
 

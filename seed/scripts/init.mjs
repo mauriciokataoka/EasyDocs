@@ -24,7 +24,7 @@ const ENTREGUES = [".editorconfig", ".gitattributes", ".gitignore", ...HOOKS,
   "docs/CHANGELOG.md", "docs/PRD.md", "docs/ROADMAP.md", "docs/adr/0000-template.md", "docs/adr/0001-objetivo-do-projeto.md",
   "docs/adr/INDEX.md", "docs/field-notes/INDEX.md", "docs/history/roadmap/INDEX.md",
   "docs/roadmap/R-001-confirmar-o-nome-do-projeto.md", "docs/roadmap/R-002-definir-o-remote.md",
-  "docs/roadmap/R-003-decidir-o-objetivo-do-projeto.md", "docs/roadmap/R-004-e-software.md",
+  "docs/roadmap/R-003-decidir-o-objetivo-do-projeto.md",
   ...["check", "init", "lib", "new", "release", "tags", "views"].map((n) => `scripts/${n}.mjs`),
   ...["check", "init", "release", "tags", "views"].map((n) => `scripts/${n}.test.mjs`)];
 const OPCIONAIS = ["CLAUDE.md", "LICENSE"]; // o dono pode acrescentar antes de iniciar; entram no commit
