@@ -10,7 +10,7 @@ O EasyDocs passa a usar o mesmo formato que o seed entrega ([ADR 0019](../adr/00
 
 ## Escopo
 
-Resumo nas ADRs vigentes; ADRs `protocol` passam a `product`; objetivo vira a ADR-0020; um arquivo por item; saem ARCHITECTURE, DESIGN, o modelo e o README de ADR e a cópia antiga em `scripts/`; hooks e `package.json` usam `seed/scripts/`; `AGENTS.md` da raiz reescrito a partir do seed; documentos gerados citam o caminho real do script.
+Resumo nas ADRs vigentes; ADRs `protocol` passam a `product`; objetivo vira a ADR-0020; um arquivo por item; saem ARCHITECTURE, DESIGN, o README de ADR e a cópia antiga em `scripts/`; o modelo de ADR é atualizado; hooks e `package.json` usam `seed/scripts/`; `AGENTS.md` da raiz reescrito a partir do seed; documentos gerados citam o caminho real do script.
 
 ## Validação
 

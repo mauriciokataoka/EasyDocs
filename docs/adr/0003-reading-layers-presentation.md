@@ -20,4 +20,4 @@ A documentação serve a três leitores diferentes (humano, agente, decisor) ePr
 
 ## Resumo
 
-Três camadas de leitura: README para humano, sem jargão; `docs/` densas para o agente, ligadas por links Markdown relativos; ADRs para o porquê das decisões. `docs/history/` fica fora da leitura padrão. O chat recebe o essencial; o que muda doc é registrado antes da resposta.
+Três camadas de leitura: README para humano, sem jargão; `docs/` densas para o agente, ligadas por links Markdown relativos; ADRs para o porquê das decisões. Doc de agente abre com uma introdução em itálico (nos escritos à mão); nomes em kebab-case; `docs/history/` fica fora da leitura padrão. O chat recebe o essencial; o que muda doc é registrado antes da resposta.

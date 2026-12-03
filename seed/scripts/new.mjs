@@ -21,7 +21,13 @@ const tenta = (cwd, ...a) => { try { return git(cwd, ...a); } catch { return nul
 const slug = titulo.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "sem-titulo";
 const views = fileURLToPath(new URL("views.mjs", import.meta.url));
 
+// caminho dos scripts visto da raiz; na reserva roda-se a cópia do worktree temporário, para os gerados citarem esse caminho
+const relViews = path.relative(fs.realpathSync(root), views);
+const dentro = !relViews.startsWith("..") && !path.isAbsolute(relViews);
+const comando = `node ${dentro ? relViews.split(path.sep).join("/") : "scripts/views.mjs"}`;
+
 function criar(dir) {
+  const proprio = dentro && fs.existsSync(path.join(dir, relViews)) ? path.join(dir, relViews) : views;
   const maior = (l) => Math.max(0, ...l.map((x) => Number(x.id.replace(/\D/g, ""))));
   let id, arq, texto;
   if (tipo === "adr") {
@@ -35,7 +41,7 @@ function criar(dir) {
   }
   fs.mkdirSync(path.dirname(path.join(dir, arq)), { recursive: true });
   fs.writeFileSync(path.join(dir, arq), texto);
-  try { execFileSync(process.execPath, [views], { cwd: dir, stdio: "pipe" }); }
+  try { execFileSync(process.execPath, [proprio], { cwd: fs.realpathSync(dir), stdio: "pipe" }); }
   catch (e) { throw new Error(`os documentos têm erro; corrija antes de reservar:\n${e.stderr}`); }
   return { id, arq };
 }
@@ -74,10 +80,10 @@ for (let i = 1; i <= TENTATIVAS; i++) {
   }
   if (feito) {
     git(root, "fetch", "-q", "origin", "main");
-    let como = '\n  traga para a sua branch: git merge origin/main -m "chore(merge): main" (conflito em arquivo gerado: resolva as fontes, rode node scripts/views.mjs e git add)';
+    let como = `\n  traga para a sua branch: git merge origin/main -m "chore(merge): main" (conflito em arquivo gerado: resolva as fontes, rode ${comando} e git add)`;
     if (git(root, "branch", "--show-current") === "main") {
       como = tenta(root, "merge", "-q", "--ff-only", "origin/main") !== null ? ""
-        : "\n  a sua main não avançou (mudanças locais ou commits próprios): commite o que é seu e rode git pull --rebase (conflito em arquivo gerado: resolva as fontes, rode node scripts/views.mjs e git add)";
+        : `\n  a sua main não avançou (mudanças locais ou commits próprios): commite o que é seu e rode git pull --rebase (conflito em arquivo gerado: resolva as fontes, rode ${comando} e git add)`;
     }
     console.log(`✔ ${feito.id} reservado em origin/main: ${feito.arq}${como}`);
     process.exit(0);

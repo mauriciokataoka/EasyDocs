@@ -19,6 +19,10 @@ O EasyDocs nasceu como gerador de documentação orientada a agente; o projeto P
 - `docs(example)/` (fixture dos testes do core) é mantido em `packages/vscode/` para os testes automatizados.
 - Encerra os itens I0 de fusão do ROADMAP.
 
+## Emenda de 2026-12-02
+
+O `AGENTS.md` do pacote não tem regras próprias ([ADR 0016](0016-agents-fonte-unica-field-notes-status-adr.md)): a precedência citada na Decisão não é usada.
+
 ## Resumo
 
-O visualizador vive em `packages/vscode/`, no mesmo repositório do gerador, com versão única para o produto e histórico de versões em um só CHANGELOG.
+O visualizador vive em `packages/vscode/`, no mesmo repositório do gerador, com versão única para o produto e histórico de versões em um só CHANGELOG. O `AGENTS.md` do pacote só marca o escopo e aponta para o da raiz.

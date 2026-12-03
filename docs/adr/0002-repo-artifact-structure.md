@@ -28,6 +28,10 @@ Convenções: ADR Nygard (adr.github.io), Keep a Changelog + SemVer, Conventiona
 - `seed/` desacoplado permite reuso como template.
 - `docs/history/` fora do grafo evita poluição de navegação.
 
+## Emenda de 2026-12-02
+
+A estrutura vigente é a do Resumo: `AGENTS.md` e `SCAFFOLD.md` do gerador vivem em `seed/` (não há `SCAFFOLD.md` na raiz); o `AGENTS.md` da raiz é adaptado ao EasyDocs, não uma cópia; o PRD é gerado ([ADR 0019](0019-seed-prd-compilado-roadmap-por-item.md)).
+
 ## Resumo
 
 O repositório é o próprio gerador: `seed/` é o entregável que se copia para um projeto novo (não se executa aqui); a raiz usa o mesmo método, com os scripts de `seed/scripts/`. Docs canônicas em `docs/` (PRD e índices gerados, ADRs, um arquivo por item do ROADMAP, CHANGELOG, field-notes, history).

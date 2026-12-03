@@ -17,13 +17,13 @@ Vale para o `seed/` (projetos novos):
 O próprio EasyDocs continua no formato anterior, com cópia dos scripts antigos em `scripts/`, até decisão do dono (R-018). Substitui para o seed as ADRs 0014 (formato do ROADMAP) e 0018 (views).
 
 ## Emenda de 2026-12-02: o EasyDocs migrou
-Aprovado pelo dono em 2026-12-02: o EasyDocs passa a usar o mesmo formato, rodando os scripts direto de `seed/scripts/`. O domínio `protocol` deixa de existir também aqui; como o produto do EasyDocs é a metodologia entregue pelo seed, as decisões sobre ela passaram a `product`. A versão anterior do último parágrafo da Decisão fica sem efeito.
+Aprovado pelo dono em 2026-12-02: o EasyDocs passa a usar o mesmo formato, rodando os scripts direto de `seed/scripts/`. O domínio `protocol` deixa de existir também aqui; como o produto do EasyDocs é a metodologia entregue pelo seed, as decisões sobre ela passaram a `product`. Fica sem efeito só a primeira frase do último parágrafo da Decisão (o EasyDocs no formato anterior); a substituição das ADRs 0014 (formato do ROADMAP) e 0018 (views) vale para o seed e para o EasyDocs.
 
 ## Alternativas
 Copiar o script do projeto derivado (resume cortando o início da Decisão). Manter ARCHITECTURE/DESIGN (três arquivos para a mesma informação). Scripts que aceitam os dois formatos (mais código e ambiguidade).
 
 ## Consequências
-O visualizador congelado ([ADR 0017](0017-congelar-viewer.md)) ainda lê um ROADMAP único; no formato novo ele mostra só o índice gerado. Se for reativado, precisa ler `docs/roadmap/`.
+O visualizador congelado ([ADR 0017](0017-congelar-viewer.md)) ainda lê um ROADMAP único; sobre o índice gerado o parser dele não encontra nenhum item. Se for reativado, precisa ler `docs/roadmap/`.
 
 Projetos existentes não migram sozinhos. A versão deixa de vir da posição do card e passa a ser o campo `Versão` do item.
 

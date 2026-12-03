@@ -2,4 +2,6 @@
 # Portão local (ADR 0015). Ativar: git config core.hooksPath .githooks
 # RESERVA_DOCS: scripts/new.mjs envia um commit só de docs, já validado em worktree próprio.
 [ "$RESERVA_DOCS" = "1" ] && exit 0
+# num worktree ligado o git exporta GIT_DIR ao hook; sem limpar, testes que usam git escrevem no repositório real
+unset $(git rev-parse --local-env-vars)
 exec node "$(git rev-parse --show-toplevel)/scripts/check.mjs"

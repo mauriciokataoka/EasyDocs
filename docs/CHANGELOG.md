@@ -9,6 +9,10 @@ Todas as versões significativas documentadas aqui. O formato segue [Keep a Chan
 ### Changed
 - O próprio EasyDocs usa o formato do seed (R-018): PRD gerado das ADRs, um arquivo por item do ROADMAP, scripts rodados de `seed/scripts/`; os documentos gerados citam o caminho real do script.
 
+### Fixed
+- `git push` a partir de um worktree ligado, com os hooks ativos, fazia os testes escreverem no repositório real (variáveis `GIT_DIR` herdadas pelo `pre-push`).
+- `new.mjs` sem hooks ativos enviava documentos gerados com o caminho errado do script quando ele não está em `scripts/`.
+
 ## [1.0.0] - 2026-12-02
 
 ### Changed

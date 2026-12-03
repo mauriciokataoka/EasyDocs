@@ -30,6 +30,10 @@ O ROADMAP do EasyDocs era um checklist que acumulava `[x]`, misturando feito e a
 - Custo: disciplina de arquivar a cada conclusão; o arquivo cresce em **muitos arquivos pequenos, indexados** (sem arquivos grandes).
 - O viewer lê o novo ROADMAP sem mudança de código (bullets de topo = cards; linhas indentadas = corpo).
 
+## Emenda de 2026-12-02
+
+O formato do item, o lugar da versão e a compatibilidade com o viewer descritos nos itens 2 e 4 e nas Consequências foram substituídos pela [ADR 0019](0019-seed-prd-compilado-roadmap-por-item.md): um arquivo por item, versão no campo `Versão`, e o viewer congelado não lê esse formato. Continuam valendo o roadmap só aberto, os IDs permanentes e os critérios de pronto e evidência.
+
 ## Resumo
 
 O ROADMAP guarda só trabalho aberto; item encerrado é arquivado íntegro, com resultado e evidências. IDs `R-NNN` são permanentes e nunca reutilizados. Pronto para revisão não é concluído: concluir exige `check`, demonstração e revisão independente por agente, sem o dono como portão. Evidência é honesta: parcial nunca conta como aprovação. O formato atual do item está na [ADR 0019](0019-seed-prd-compilado-roadmap-por-item.md).

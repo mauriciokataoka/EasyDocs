@@ -1,4 +1,3 @@
-
 # AGENTS.md
 
 > Protocolo de instruções para agentes de coding, no formato aberto [agents.md](https://agents.md). Ao iniciar, leia este arquivo e retome o trabalho pelas docs citadas abaixo. Este é o ÚNICO lugar das regras normativas do projeto: não existe outro arquivo de metodologia.
@@ -35,7 +34,7 @@ A raiz contém apenas `AGENTS.md` e `README.md` (além do arquivo de configuraç
 - Cada iteração é um brainstorm: questione, confira a consistência e registre o resultado nas docs. O chat recebe apenas o essencial.
 - Responda o definitivo de forma curta e direta. O que pede uma decisão ou altera uma doc vira um tópico.
 - No chat, dê: a resposta, os títulos dos pendentes, a descrição de UM tópico (o mais importante por abrangência) e UM pedido.
-- Documentar é execução direta, sem pedir permissão. Escreva de forma objetiva: cada tópico tem título e explicação completa, nunca só o título.
+- Documentar é execução direta, sem pedir permissão, inclusive atualizar o conteúdo de README, ROADMAP e ADRs em resposta direta a uma instrução do dono. Decisão sobre o produto que sobrevive à tarefa vira ADR. Escreva de forma objetiva: cada tópico tem título e explicação completa, nunca só o título.
 - Persistência imediata: atualize o item do ROADMAP ou a ADR ANTES de responder no chat. Exemplo: se uma decisão aguarda o dono, registre-a como ADR `proposed` antes de perguntar.
 - A cada iteração, revise `docs/ROADMAP.md` e a seção "Em aberto" do `docs/PRD.md`.
 - O agente cuida de três coisas: ADRs (o que foi decidido), itens do ROADMAP (o que falta) e CHANGELOG (o que foi feito). O PRD se atualiza sozinho.
@@ -66,8 +65,8 @@ A raiz contém apenas `AGENTS.md` e `README.md` (além do arquivo de configuraç
 
 ### Pronto, evidência e testes (tudo conforme aplicável ao escopo e ao risco)
 - Um item está **pronto para revisão** quando: a implementação ficou dentro do escopo; os testes passam; a validação manual prevista foi feita; ADRs afetadas foram atualizadas; limitações e riscos residuais foram registrados; não há regressão conhecida sem decisão explícita.
-- **Pronto para revisão não é concluído.** O item conclui quando: o `check` passou; o funcionamento foi demonstrado (saída de comando, teste ou execução real); e houve revisão independente por agente. O dono não é portão de revisão: ele vê a evidência e pode reabrir. SOMENTE mudança sem comportamento novo, verificável por comandos (release, renomear, formatação), dispensa revisor; registre quando dispensar.
-- Evidência honesta: cada evidência vale para o subitem que prova, com data, ambiente e resultado `aprovado`, `falhou` ou `não executado`. NUNCA apresente verificação parcial como aprovação completa.
+- **Pronto para revisão não é concluído.** O item conclui quando: o `check` passou; o funcionamento foi demonstrado (saída de comando, teste ou execução real); e houve revisão independente por agente. O dono não é portão de revisão: ele vê a evidência e pode reabrir. SOMENTE mudança sem comportamento novo, verificável por comandos (release, renomear, formatação), dispensa revisor; registre quando dispensar. Código novo ou integração externa SEMPRE tem revisor.
+- Evidência honesta: cada evidência vale para o subitem que prova, com data, ambiente, revisão avaliada (commit) e resultado `aprovado`, `falhou` ou `não executado`; registre a causa de falhas e de verificações não feitas. NUNCA apresente verificação parcial como aprovação completa.
 - Testes: projeto com código em `src/` DEVE ter `scripts/test.mjs`, que roda os testes da linguagem do projeto e sai com status diferente de zero na falha; o `check` o executa. Bug corrigido DEVE ter teste de regressão. TDD seletivo: teste antes quando a regra for nova, de risco alto ou isolável; em interface ou integração difícil, validação manual registrada.
 
 ### Revisão independente (em qualquer ambiente)
@@ -92,11 +91,11 @@ A raiz contém apenas `AGENTS.md` e `README.md` (além do arquivo de configuraç
   - **Breaking change:** adicionar `!` após type/scope (ex: `feat!:`) ou footer `BREAKING CHANGE:`
   - **Referência a ADR:** quando aplicável, incluir no footer (ex: `Refs: ADR-0008`)
 - **Verificação:** UM comando, `node scripts/check.mjs` (ou `npm run check`), igual no Windows, no macOS e na nuvem. DEVE passar antes de concluir qualquer mudança. Valida links, documentos gerados, ADRs, itens, IDs, versões, tags no código e roda `scripts/test.mjs`. Hooks em `.githooks/`: `pre-commit` regenera os documentos; `pre-push` roda o `check`. Fim de linha é sempre LF (`.gitattributes`).
-- **CI (GitHub Actions):** NÃO crie workflow para rodar o `check`: todo ambiente, inclusive a nuvem, roda o mesmo comando sem gastar a cota. Workflow só com aprovação do dono, para o que não puder rodar no ambiente do agente.
+- **CI (GitHub Actions):** NÃO crie workflow para rodar o `check`: todo ambiente, inclusive a nuvem, roda o mesmo comando sem gastar a cota. Workflow só com aprovação do dono, para o que não puder rodar no ambiente do agente. Workflow aprovado DEVE ser mínimo: só `pull_request` e `main` (nunca todo push), só `ubuntu-latest`, `concurrency` com `cancel-in-progress`, `timeout-minutes`, `paths-ignore` para docs e `workflow_dispatch`; macOS e Windows só manualmente.
 - **Versão automática (SemVer):** a versão corrente é a tag `vX.Y.Z` (prefixo `v`), espelhada no topo do `CHANGELOG.md`; nasce em `0.1.0`. Ao concluir uma unidade de trabalho com commits `feat`, `fix` ou breaking change, o agente DEVE rodar `node scripts/release.mjs` (ou `npm run release`), sem pedir aprovação (se o script ainda não existir, registre a pendência no ROADMAP). O script calcula o bump pelos commits desde a última tag (`fix`→patch, `feat`→minor, `!` ou `BREAKING CHANGE`→major; commits só de `docs`, `chore`, `test` ou `refactor` não geram release), move `[Unreleased]` para `[X.Y.Z] - data`, espelha os manifestos nativos (ex.: `package.json`), faz o commit `chore(release)`, cria a tag annotated `vX.Y.Z` e dá push da branch e da tag. Onde o push de tag for recusado (nuvem), o script tenta a API do GitHub (`gh api`); se também falhar, avisa e o próximo release numa máquina com permissão publica a tag pendente.
 - **Tags no código**: comentários inline para rastreabilidade código↔docs. Formato: `// @TAG valor`.
   - `@ADR-XXXX` - referência a ADR (ex: `// @ADR-0008`)
-  - `@PRD` - referência ao PRD (ex: `// @PRD objetivo-inicial`)
+  - `@PRD` - referência ao PRD (ex: `// @PRD`)
   - `@ROADMAP` - referência ao ROADMAP (ex: `// @ROADMAP R-004`)
   - `@since X.Y.Z` - desde quando existe (ex: `// @since 0.2.0`)
   - `@deprecated X.Y.Z` - obsoleto desde (ex: `// @deprecated 0.3.0`)

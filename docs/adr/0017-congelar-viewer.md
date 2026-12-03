@@ -23,6 +23,10 @@ O EasyDocs nasceu com dois produtos: o gerador de documentação (`seed/`) e o v
 - O formato do ROADMAP (ADR 0014) continua compatível com o parser do viewer, para uma eventual retomada.
 - Há código sem evolução no repositório; o custo é só o dos seus testes no `check`.
 
+## Emenda de 2026-12-02
+
+A compatibilidade citada nas Consequências deixou de valer com a [ADR 0019](0019-seed-prd-compilado-roadmap-por-item.md): sobre o `docs/ROADMAP.md` gerado, o parser do viewer não encontra nenhum item. Se for reativado, precisa ler `docs/roadmap/`.
+
 ## Resumo
 
 O visualizador (`packages/vscode`) está congelado desde 2026-10-15: o código é mantido e seus testes rodam no `check`, sem desenvolvimento novo até decisão do dono.

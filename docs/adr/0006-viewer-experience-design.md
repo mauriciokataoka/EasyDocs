@@ -25,4 +25,4 @@ A navegação precisa ser rápida (busca, reordenação, visão por versão) sem
 
 ## Resumo
 
-Visualizador (congelado): descobre os docs na pasta, organiza por versão em cards com busca e árvore, e expõe ADRs por status; ROADMAP editável por arraste.
+Visualizador (congelado): descobre os docs na pasta, organiza por versão em cards com busca e árvore, e expõe ADRs por status; ROADMAP editável por arraste. Casca única: plugin VSCode.

@@ -21,3 +21,7 @@ corromper o `.md`; o novo formato de item (bullet `**R-NNN — …**` + linhas i
 ## Validação
 
 testes do core de roundtrip com este ROADMAP como fixture + F5.
+
+## Dependências
+
+Desde 2026-12-02 o ROADMAP é um arquivo por item em `docs/roadmap/` ([ADR 0019](../adr/0019-seed-prd-compilado-roadmap-por-item.md)); o formato em bullet e o "este ROADMAP como fixture" citados acima precisam ser revistos antes de reativar.

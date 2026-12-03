@@ -24,6 +24,10 @@ O dono estourou a cota gratuita de GitHub Actions em 2026-09 por excesso de auto
 - O hook depende de cada clone ativá-lo (`core.hooksPath` é local).
 - Sem CI, ninguém além do dono exercita o `check`; revisitar se surgirem colaboradores.
 
+## Emenda de 2026-12-02
+
+O formato dos documentos mudou ([ADR 0019](0019-seed-prd-compilado-roadmap-por-item.md)): o `check` valida ADRs, itens em um arquivo cada, IDs únicos e documentos gerados em dia. A política de CI do item 3 fica assim: não se cria workflow para rodar o `check`; um workflow só existe com aprovação do dono, para o que não puder rodar no ambiente do agente, e então com os limites do item 3.
+
 ## Resumo
 
-A verificação é local: um comando por projeto, rodado também pelo hook `pre-push`, igual em todos os ambientes. Sem workflow de CI para o `check`; workflow só com aprovação do dono. Versão SemVer calculada pelos commits, com tag e push automáticos, nunca com `--force`.
+A verificação é local: um comando por projeto, rodado também pelo hook `pre-push`, igual em todos os ambientes. Sem workflow de CI para o `check`; workflow só com aprovação do dono, para o que não puder rodar no ambiente do agente, e então mínimo (`pull_request` e `main`, só `ubuntu-latest`, cancelamento do anterior, tempo limite, docs ignoradas, disparo manual; macOS e Windows só manual). Versão SemVer calculada pelos commits, com tag e push automáticos, nunca com `--force`.

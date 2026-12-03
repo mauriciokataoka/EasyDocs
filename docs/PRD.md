@@ -24,7 +24,7 @@ Decisão completa: [ADR-0014](adr/0014-roadmap-aberto-ids-criterios-de-pronto.md
 
 ### ADR-0015 — Verificação local-first, política de CI e fonte única de versão
 
-A verificação é local: um comando por projeto, rodado também pelo hook `pre-push`, igual em todos os ambientes. Sem workflow de CI para o `check`; workflow só com aprovação do dono. Versão SemVer calculada pelos commits, com tag e push automáticos, nunca com `--force`.
+A verificação é local: um comando por projeto, rodado também pelo hook `pre-push`, igual em todos os ambientes. Sem workflow de CI para o `check`; workflow só com aprovação do dono, para o que não puder rodar no ambiente do agente, e então mínimo (`pull_request` e `main`, só `ubuntu-latest`, cancelamento do anterior, tempo limite, docs ignoradas, disparo manual; macOS e Windows só manual). Versão SemVer calculada pelos commits, com tag e push automáticos, nunca com `--force`.
 
 Decisão completa: [ADR-0015](adr/0015-verificacao-local-first-ci-versao.md)
 
@@ -48,7 +48,7 @@ Decisão completa: [ADR-0019](adr/0019-seed-prd-compilado-roadmap-por-item.md)
 
 ### ADR-0020 — Objetivo, público e não-objetivos do EasyDocs
 
-**EasyDocs:** scaffold de documentação mínimo e agnóstico, centrado em `AGENTS.md` (protocolo) e `SCAFFOLD.md` (inicializador), que qualquer projeto copia e executa. **Problema:** projetos nascem sem documentação estruturada e agentes perdem contexto entre sessões. **Público:** donos de projeto que querem documentação viva mantida por agentes, com baixo atrito. **Não-objetivos:** acoplar o seed a framework ou build; exigir o plugin VSCode; deixar o projeto consumidor alterar o protocolo por conta própria.
+**EasyDocs:** scaffold de documentação mínimo e agnóstico, centrado em `AGENTS.md` (protocolo) e `SCAFFOLD.md` (inicializador), que qualquer projeto copia e executa. **Problema:** projetos nascem sem documentação estruturada e agentes perdem contexto entre sessões. **Público:** donos de projeto que querem documentação viva mantida por agentes, com baixo atrito. **Não-objetivos:** acoplar o seed a framework ou build; exigir o plugin VSCode; permitir alteração do `AGENTS.md` nos projetos consumidores. **Visualizador (congelado):** resolve achar e reordenar itens em docs longos; fora dele: edição livre, multiusuário e nuvem.
 
 Decisão completa: [ADR-0020](adr/0020-objetivo-do-easydocs.md)
 
@@ -56,13 +56,13 @@ Decisão completa: [ADR-0020](adr/0020-objetivo-do-easydocs.md)
 
 ### ADR-0003 — Camadas de leitura e apresentação
 
-Três camadas de leitura: README para humano, sem jargão; `docs/` densas para o agente, ligadas por links Markdown relativos; ADRs para o porquê das decisões. `docs/history/` fica fora da leitura padrão. O chat recebe o essencial; o que muda doc é registrado antes da resposta.
+Três camadas de leitura: README para humano, sem jargão; `docs/` densas para o agente, ligadas por links Markdown relativos; ADRs para o porquê das decisões. Doc de agente abre com uma introdução em itálico (nos escritos à mão); nomes em kebab-case; `docs/history/` fica fora da leitura padrão. O chat recebe o essencial; o que muda doc é registrado antes da resposta.
 
 Decisão completa: [ADR-0003](adr/0003-reading-layers-presentation.md)
 
 ### ADR-0006 — Experiência de visualização (design do viewer)
 
-Visualizador (congelado): descobre os docs na pasta, organiza por versão em cards com busca e árvore, e expõe ADRs por status; ROADMAP editável por arraste.
+Visualizador (congelado): descobre os docs na pasta, organiza por versão em cards com busca e árvore, e expõe ADRs por status; ROADMAP editável por arraste. Casca única: plugin VSCode.
 
 Decisão completa: [ADR-0006](adr/0006-viewer-experience-design.md)
 
@@ -94,7 +94,7 @@ Decisão completa: [ADR-0005](adr/0005-viewer-architecture.md)
 
 ### ADR-0009 — Integração do visualizador (Planner) no EasyDocs
 
-O visualizador vive em `packages/vscode/`, no mesmo repositório do gerador, com versão única para o produto e histórico de versões em um só CHANGELOG.
+O visualizador vive em `packages/vscode/`, no mesmo repositório do gerador, com versão única para o produto e histórico de versões em um só CHANGELOG. O `AGENTS.md` do pacote só marca o escopo e aponta para o da raiz.
 
 Decisão completa: [ADR-0009](adr/0009-integration-planner.md)
 

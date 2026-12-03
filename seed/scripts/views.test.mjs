@@ -161,3 +161,45 @@ test("views: o aviso dos gerados cita o caminho real do script", () => {
   assert.equal(r.status, 0, r.stderr);
   assert.match(p.get("docs/PRD.md"), /rode `node ferramentas\/views\.mjs`/);
 });
+
+test("pre-push: num worktree ligado, o check não herda GIT_DIR (senão os testes escrevem no repositório real)", () => {
+  // o hook do seed roda scripts/check.mjs; o da raiz do EasyDocs roda npm run check
+  const hooks = ["../.githooks/pre-push", "../../.githooks/pre-push"].map((h) => fileURLToPath(new URL(h, import.meta.url))).filter((h) => fs.existsSync(h));
+  assert.ok(hooks.length >= 1);
+  const limpo = Object.fromEntries(Object.entries(env).filter(([k]) => !["GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "RESERVA_DOCS"].includes(k)));
+  for (const hook of hooks) {
+    const base = fs.mkdtempSync(path.join(os.tmpdir(), "wt-"));
+    const bare = path.join(base, "r.git"), a = path.join(base, "a"), w = path.join(base, "w"), saida = path.join(base, "env.txt");
+    const sh = (cwd, c, ...x) => execFileSync(c, x, { cwd, encoding: "utf8", env: limpo, stdio: ["ignore", "pipe", "pipe"] });
+    sh(base, "git", "init", "-q", "--bare", "-b", "main", bare);
+    sh(base, "git", "init", "-q", "-b", "main", a);
+    fs.mkdirSync(path.join(a, "scripts")); fs.mkdirSync(path.join(a, ".githooks"));
+    fs.writeFileSync(path.join(a, "scripts/check.mjs"), `import fs from "node:fs"; fs.writeFileSync(${JSON.stringify(saida)}, String(process.env.GIT_DIR ?? "limpo"));\n`);
+    fs.writeFileSync(path.join(a, "package.json"), '{"scripts":{"check":"node scripts/check.mjs"}}\n');
+    fs.copyFileSync(hook, path.join(a, ".githooks/pre-push")); fs.chmodSync(path.join(a, ".githooks/pre-push"), 0o755);
+    sh(a, "git", "add", "-A"); sh(a, "git", "update-index", "--chmod=+x", ".githooks/pre-push"); sh(a, "git", "commit", "-qm", "chore: base");
+    sh(a, "git", "remote", "add", "origin", bare);
+    sh(a, "git", "config", "core.hooksPath", ".githooks");
+    sh(a, "git", "worktree", "add", "-q", w, "-b", "docs/z");
+    sh(w, "git", "push", "-q", "origin", "docs/z");
+    assert.equal(fs.readFileSync(saida, "utf8"), "limpo", hook);
+    fs.rmSync(base, { recursive: true, force: true });
+  }
+});
+
+test("new: sem hooks ativos e com os scripts fora de scripts/, a reserva não deixa a main desatualizada", () => {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), "new-s-"));
+  const sh = (cwd, c, ...a) => execFileSync(c, a, { cwd, encoding: "utf8", env, stdio: ["ignore", "pipe", "pipe"] });
+  const bare = path.join(base, "r.git"), a = path.join(base, "a");
+  sh(base, "git", "init", "-q", "--bare", "-b", "main", bare);
+  sh(base, "git", "init", "-q", "-b", "main", a);
+  sh(a, "git", "remote", "add", "origin", bare);
+  fs.mkdirSync(path.join(a, "ferramentas"));
+  for (const n of ["new.mjs", "views.mjs", "lib.mjs"]) fs.copyFileSync(script(n), path.join(a, "ferramentas", n));
+  sh(a, "git", "add", "-A"); sh(a, "git", "commit", "-qm", "chore: base"); sh(a, "git", "push", "-q", "origin", "main");
+  sh(a, process.execPath, "ferramentas/new.mjs", "item", "Um");
+  assert.match(fs.readFileSync(path.join(a, "docs/ROADMAP.md"), "utf8"), /node ferramentas\/views\.mjs/);
+  const r = spawnSync(process.execPath, ["ferramentas/views.mjs", "--check"], { cwd: a, encoding: "utf8", env });
+  assert.equal(r.status, 0, r.stderr);
+  fs.rmSync(base, { recursive: true, force: true });
+});
