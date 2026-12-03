@@ -256,9 +256,7 @@ test("init: o README iniciado não pede para iniciar de novo e a saída manda en
 test("init para sem alterar: só o e-mail configurado (o nome não é deduzido do sistema)", opcao, (t) => {
   const { base, dir } = copia(t);
   const global = path.join(base, "gitconfig");
-  fs.writeFileSync(global, "[user]
-	email = t@t
-");
+  fs.writeFileSync(global, "[user]\n\temail = t@t\n");
   const semNome = { ...env, GIT_CONFIG_GLOBAL: global, GIT_CONFIG_NOSYSTEM: "1" };
   for (const v of ["GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL", "EMAIL"]) delete semNome[v];
   const r = spawnSync(process.execPath, [path.join(dir, "scripts/init.mjs")], { cwd: dir, encoding: "utf8", env: semNome });
