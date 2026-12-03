@@ -31,6 +31,17 @@ Como está hoje (R-021, não mesclado): `scripts/init.mjs` permanece no projeto;
 
 Casos a estressar: `CLAUDE.md`, `AGENTS.md` ou `README.md` existentes; `docs/` com outro formato; `scripts/` com nomes iguais (`check.mjs`); hooks próprios (husky); `package.json` com `check`; `.gitignore` e fim de linha; branch principal diferente de `main`; `main` protegida (a reserva de números envia direto); tags de versão em outro esquema; monorepo ou subpasta; árvore suja; sem git; outros agentes trabalhando; segredos no disco; Node ausente ou antigo; agente sem permissão para instalar; pasta não renomeada; início interrompido no meio.
 
+## Importar um projeto existente (rascunho do autor, não decidido)
+
+O dono perguntou em 2026-12-03 como instruir a portar a documentação. A pasta da semente é copiada para dentro do projeto (ex.: `easydocs/`), sem sobrescrever nada, e o agente segue uma instrução descartável:
+
+1. Proteger: git com árvore limpa, nenhum outro agente trabalhando, branch própria. Sem git: conferir segredos e fazer um commit inicial antes.
+2. Inventariar sem alterar: arquivos de agente, README, docs, pendências, histórico, tags, hooks, CI, scripts e testes.
+3. Propor, com uma tabela de origem e destino: regra de trabalho para `AGENTS.md`; decisão com porquê para ADR (`accepted` só com confirmação do dono); pendência para item do ROADMAP; histórico para CHANGELOG; evidência para field-notes; o que não encaixa vai intacto para `docs/history/`. Não inventar: lacuna vira pergunta.
+4. `CLAUDE.md` e afins: cada regra classificada como compatível, conflitante (mostrar as duas e recomendar) ou própria da ferramenta; ao fim o arquivo só importa o `AGENTS.md`, se o dono aceitar.
+5. Executar o aprovado, com `git mv`, em commits por etapa, até o `check` passar.
+6. Revisor independente confere que nada se perdeu (cada original tem destino); merge com o dono; apagar a pasta copiada e a instrução.
+
 ## Validação
 
 Cada caso acima com resultado decidido e testado, ou declarado fora de suporte; um início feito por agente real em outro harness, em pasta nova e num projeto existente descartável; revisão independente.
