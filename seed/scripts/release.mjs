@@ -6,7 +6,7 @@
 // do CHANGELOG, espelha os package.json, commita, cria a tag annotated e dá push.
 import fs from "node:fs";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
+import { execFileSync, execSync } from "node:child_process";
 
 const root = process.cwd();
 const arg = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : undefined; };
@@ -19,10 +19,22 @@ if (git("status", "--porcelain")) die("working tree suja — commite antes (o re
 
 const pkg = path.join(root, "package.json");
 const hasNpmCheck = fs.existsSync(pkg) && JSON.parse(fs.readFileSync(pkg, "utf8")).scripts?.check;
-execFileSync(hasNpmCheck ? "npm" : "node", hasNpmCheck ? ["run", "check"] : ["scripts/check.mjs"], { cwd: root, stdio: "inherit" });
+// npm é um .cmd no Windows: precisa do shell
+if (hasNpmCheck) execSync("npm run check", { cwd: root, stdio: "inherit" });
+else execFileSync(process.execPath, ["scripts/check.mjs"], { cwd: root, stdio: "inherit" });
 
-const push = !process.argv.includes("--no-push");
 const tenta = (cmd, args) => { try { return execFileSync(cmd, args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim(); } catch { return null; } };
+let push = !process.argv.includes("--no-push");
+if (push && tenta("git", ["remote", "get-url", "origin"]) === null) { push = false; console.log("sem remoto origin: release só local (sem push)."); }
+const ancestral = (a, b) => tenta("git", ["merge-base", "--is-ancestor", a, b]) !== null;
+const remoto = `origin/${branch}`;
+if (push) {
+  // histórico e tags completos ANTES de calcular qualquer versão
+  const raso = git("rev-parse", "--is-shallow-repository") === "true";
+  if (tenta("git", ["fetch", "-q", "--tags", ...(raso ? ["--unshallow"] : []), "origin"]) === null) die("não consegui buscar o remoto (git fetch --tags origin); nada foi alterado.");
+  if (tenta("git", ["rev-parse", "-q", "--verify", remoto]) !== null && !ancestral(remoto, "HEAD")) die(`a branch está atrás de ${remoto}: atualize (git pull --rebase) e rode de novo.`);
+} else if (git("rev-parse", "--is-shallow-repository") === "true") die("clone raso: rode git fetch --unshallow --tags antes do release.");
+
 /** Publica a tag de um commit já enviado: pelo git; se recusado (ex.: nuvem), pela API do GitHub. */
 function publicarTag(nome, sha) {
   if (tenta("git", ["push", "origin", `refs/tags/${nome}`]) !== null) return true;
@@ -31,14 +43,16 @@ function publicarTag(nome, sha) {
 }
 const avisoTag = (nome, sha) => console.log(`⚠ tag ${nome} não publicada (commit ${sha.slice(0, 8)}). O próximo release numa máquina com permissão a publica; ou: git push origin ${nome}`);
 
-// Releases cujo commit existe mas a tag não (ex.: feitos num ambiente que recusa tag): recria a local e publica.
+// Releases anteriores incompletos (sem push, ou tag recusada pelo ambiente): completa antes de seguir.
+const releases = git("log", "--format=%H %s").split("\n").map((l) => /^([0-9a-f]+) chore\(release\): (v\d+\.\d+\.\d+)$/.exec(l)).filter(Boolean);
 const remotas = push ? tenta("git", ["ls-remote", "--tags", "origin"]) : null;
-for (const linha of git("log", "--format=%H %s").split("\n")) {
-  const m = /^([0-9a-f]+) chore\(release\): (v\d+\.\d+\.\d+)$/.exec(linha);
-  if (!m) continue;
-  const [, sha, nome] = m;
-  if (tenta("git", ["rev-parse", "-q", "--verify", `refs/tags/${nome}`]) === null) git("tag", "-a", nome, sha, "-m", `Release ${nome.slice(1)}`);
-  if (remotas !== null && !remotas.split("\n").some((l) => l.endsWith(`refs/tags/${nome}`))) {
+if (remotas !== null && releases.some(([, sha]) => !ancestral(sha, remoto))) git("push", "origin", "HEAD");
+for (const [, sha, nome] of releases) {
+  const publicada = remotas?.split("\n").some((l) => l.endsWith(`refs/tags/${nome}`));
+  const local = tenta("git", ["rev-parse", "-q", "--verify", `refs/tags/${nome}^{commit}`]);
+  // tag local ausente, ou não publicada e presa a um commit que saiu do histórico (rebase): refaz
+  if (local === null || (!publicada && !ancestral(local, "HEAD"))) git("tag", "-f", "-a", nome, sha, "-m", `Release ${nome.slice(1)}`);
+  if (remotas !== null && !publicada && ancestral(sha, remoto)) {
     if (publicarTag(nome, sha)) console.log(`✔ tag pendente ${nome} publicada`); else avisoTag(nome, sha);
   }
 }
@@ -63,6 +77,9 @@ const next = !tag ? "0.1.0" : bump === "major" ? `${maj + 1}.0.0` : bump === "mi
 const cl = path.join(root, "docs/CHANGELOG.md");
 const text = fs.readFileSync(cl, "utf8");
 if (!text.includes("## [Unreleased]")) die("CHANGELOG sem seção [Unreleased].");
+const topo = /^## \[(\d+\.\d+\.\d+)\]/m.exec(text)?.[1];
+if (topo && next.localeCompare(topo, undefined, { numeric: true }) <= 0) die(`a versão calculada (${next}) não é maior que o topo do CHANGELOG (${topo}): faltam tags neste clone?`);
+if (tenta("git", ["rev-parse", "-q", "--verify", `refs/tags/v${next}`]) !== null) die(`a tag v${next} já existe.`);
 const d = new Date();
 const date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 fs.writeFileSync(cl, text.replace("## [Unreleased]", `## [Unreleased]\n\n## [${next}] - ${date}`));
@@ -88,9 +105,13 @@ git("tag", "-a", `v${next}`, "-m", `Release ${next}`);
 console.log(`✔ v${next} (${bump}) commitado e tagueado`);
 if (push) {
   if (tenta("git", ["push", "--atomic", "origin", "HEAD", `refs/tags/v${next}`]) !== null) console.log("✔ push da branch e da tag");
-  else {
-    git("push", "origin", "HEAD"); // se a branch não sobe, o release falha de verdade
+  else if (tenta("git", ["push", "origin", "HEAD"]) !== null) {
     const sha = git("rev-parse", "HEAD");
     if (publicarTag(`v${next}`, sha)) console.log("✔ push da branch; tag publicada"); else avisoTag(`v${next}`, sha);
+  } else {
+    // a branch não subiu: desfaz o commit e a tag recém-criados (a árvore estava limpa) para poder repetir
+    git("tag", "-d", `v${next}`);
+    git("reset", "-q", "--keep", "HEAD~1");
+    die("o remoto recusou o push da branch; o release foi desfeito. Atualize (git pull --rebase) e rode de novo.");
   }
 }

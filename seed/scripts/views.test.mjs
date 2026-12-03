@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { spawnSync, execFileSync } from "node:child_process";
+import { spawn, spawnSync, execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const script = (n) => fileURLToPath(new URL(n, import.meta.url));
@@ -38,6 +38,12 @@ test("views: PRD, resumo obrigatório, superadas fora, propostas em aberto", () 
   p.put("docs/adr/0001-a.md", adr("0001", "accepted", "ok", "protocol"));
   assert.match(p.run("--check").stderr, /Domínio ausente ou inválido/);
   p.put("docs/adr/0001-a.md", adr("0001", "accepted", "ok"));
+  p.put("docs/adr/0001-a.md", "\uFEFF" + adr("0001", "accepted", "ver [c](#contexto)"));
+  assert.equal(p.run().status, 0);
+  assert.match(p.get("docs/PRD.md"), /\(adr\/0001-a\.md#contexto\)/);
+  p.put("docs/adr/2-curta.md", "x");
+  assert.match(p.run().stderr, /fora do padrão/);
+  fs.rmSync(path.join(p.dir, "docs/adr/2-curta.md"));
   p.put("docs/adr/0001-z.md", adr("0001", "accepted", "ok"));
   assert.match(p.run().stderr, /ADR 0001 duplicada/);
 });
@@ -45,7 +51,7 @@ test("views: PRD, resumo obrigatório, superadas fora, propostas em aberto", () 
 test("views: item encerrado é arquivado com links ajustados; estado inválido e ID repetido reprovam", () => {
   const p = projeto();
   p.put("docs/CHANGELOG.md", "x");
-  const item = (estado) => `# R-001 — Um\n\n- Estado: ${estado}\n- Versão: v0.1.0\n- Assunto: a\n\n## Objetivo\n[cl](../CHANGELOG.md)\n`;
+  const item = (estado) => `# R-001 — Um\n\n- Estado: ${estado}\n- Versão: v0.1.0\n- Assunto: a\n\n## Objetivo\n[cl](../CHANGELOG.md)\n\n## Escopo\ne\n\n## Validação\nv\n`;
   p.put("docs/roadmap/R-001-um.md", item("planejado"));
   assert.equal(p.run().status, 0);
   assert.match(p.get("docs/ROADMAP.md"), /## v0\.1\.0[\s\S]*R-001/);
@@ -85,4 +91,64 @@ test("new: dois clones reservam números diferentes, inclusive a partir de uma b
   assert.match(arvore, /docs\/roadmap\/R-002-segundo\.md/);
   assert.match(arvore, /docs\/adr\/0001-objetivo\.md/);
   fs.rmSync(base, { recursive: true, force: true });
+});
+
+test("new: reserva ignora a árvore local em andamento e não deixa worktree para trás", () => {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), "new-h-"));
+  const sh = (cwd, c, ...a) => execFileSync(c, a, { cwd, encoding: "utf8", env });
+  const bare = path.join(base, "r.git"), a = path.join(base, "a");
+  sh(base, "git", "init", "-q", "--bare", "-b", "main", bare);
+  sh(base, "git", "init", "-q", "-b", "main", a);
+  sh(a, "git", "remote", "add", "origin", bare);
+  const vazio = spawnSync(process.execPath, [script("new.mjs"), "item", "Cedo"], { cwd: a, encoding: "utf8", env });
+  assert.match(vazio.stderr, /sem|ainda não tem|couldn't|✘ new/);
+  fs.mkdirSync(path.join(a, ".githooks"));
+  fs.copyFileSync(fileURLToPath(new URL("../.githooks/pre-push", import.meta.url)), path.join(a, ".githooks/pre-push"));
+  fs.chmodSync(path.join(a, ".githooks/pre-push"), 0o755);
+  sh(a, "git", "add", "-A"); sh(a, "git", "commit", "-qm", "chore: base"); sh(a, "git", "push", "-q", "origin", "main");
+  sh(a, "git", "config", "core.hooksPath", ".githooks"); // sem scripts/check.mjs: um push comum falharia
+  sh(a, "git", "checkout", "-qb", "feat/wip");
+  assert.match(sh(a, process.execPath, script("new.mjs"), "item", "Durante WIP"), /R-001 reservado/);
+  fs.mkdirSync(path.join(a, "docs/roadmap"), { recursive: true });
+  sh(a, "git", "checkout", "-q", "main"); sh(a, "git", "pull", "-q", "origin", "main");
+  fs.writeFileSync(path.join(a, "docs/roadmap/R-009-ruim.md"), "# R-009 — r\n\n- Estado: xxx\n");
+  sh(a, "git", "add", "-A"); sh(a, "git", "commit", "-qm", "docs: ruim"); execFileSync("git", ["push", "-q", "origin", "main"], { cwd: a, env: { ...env, RESERVA_DOCS: "1" } });
+  assert.equal(spawnSync(process.execPath, [script("new.mjs"), "item", "Z"], { cwd: a, env }).status, 1);
+  assert.equal(sh(a, "git", "worktree", "list").trim().split("\n").length, 1);
+  fs.rmSync(base, { recursive: true, force: true });
+});
+
+test("new: seis clones ao mesmo tempo recebem números distintos", async () => {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), "new-p-"));
+  const sh = (cwd, c, ...a) => execFileSync(c, a, { cwd, encoding: "utf8", env, stdio: ["ignore", "pipe", "pipe"] });
+  const bare = path.join(base, "r.git"), seed = path.join(base, "s");
+  sh(base, "git", "init", "-q", "--bare", "-b", "main", bare);
+  sh(base, "git", "init", "-q", "-b", "main", seed);
+  fs.writeFileSync(path.join(seed, "x"), "x"); sh(seed, "git", "add", "-A"); sh(seed, "git", "commit", "-qm", "chore: base"); sh(seed, "git", "push", "-q", bare, "main");
+  const clones = [1, 2, 3, 4, 5, 6].map((i) => { const d = path.join(base, "c" + i); sh(base, "git", "clone", "-q", bare, d); return d; });
+  const codigos = await Promise.all(clones.map((d, i) => new Promise((ok) => spawn(process.execPath, [script("new.mjs"), "item", "P" + i], { cwd: d, env, stdio: "ignore" }).on("exit", ok))));
+  assert.deepEqual(codigos, [0, 0, 0, 0, 0, 0]);
+  sh(seed, "git", "fetch", "-q", bare, "main");
+  const ids = sh(seed, "git", "ls-tree", "-r", "--name-only", "FETCH_HEAD", "docs/roadmap").match(/R-\d+/g);
+  assert.equal(new Set(ids).size, 6);
+  fs.rmSync(base, { recursive: true, force: true });
+});
+
+test("pre-commit: arquiva no mesmo commit e recusa commit parcial", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "hook-"));
+  const sh = (c, ...a) => execFileSync(c, a, { cwd: dir, encoding: "utf8", env, stdio: ["ignore", "pipe", "pipe"] });
+  fs.mkdirSync(path.join(dir, "scripts")); fs.mkdirSync(path.join(dir, ".githooks")); fs.mkdirSync(path.join(dir, "docs/roadmap"), { recursive: true });
+  for (const f of ["views.mjs", "lib.mjs"]) fs.copyFileSync(script(f), path.join(dir, "scripts", f));
+  fs.copyFileSync(fileURLToPath(new URL("../.githooks/pre-commit", import.meta.url)), path.join(dir, ".githooks/pre-commit"));
+  fs.chmodSync(path.join(dir, ".githooks/pre-commit"), 0o755);
+  const item = path.join(dir, "docs/roadmap/R-001-um.md");
+  const texto = (e) => `# R-001 — Um\n\n- Estado: ${e}\n\n## Objetivo\no\n\n## Escopo\ne\n\n## Validação\nv\n`;
+  sh("git", "init", "-q", "-b", "main"); sh("git", "config", "core.hooksPath", ".githooks");
+  fs.writeFileSync(item, texto("planejado")); sh("git", "add", "-A"); sh("git", "commit", "-qm", "docs: a");
+  fs.writeFileSync(item, texto("concluído"));
+  assert.throws(() => sh("git", "commit", "-qm", "docs: parcial", "--", "docs/roadmap/R-001-um.md"), /commit parcial/);
+  sh("git", "add", "-A"); sh("git", "commit", "-qm", "docs: encerra");
+  assert.equal(sh("git", "status", "--porcelain"), "");
+  assert.match(sh("git", "ls-files"), /docs\/history\/roadmap\/R-001-um\.md/);
+  fs.rmSync(dir, { recursive: true, force: true });
 });

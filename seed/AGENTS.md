@@ -62,7 +62,7 @@ A raiz contém apenas `AGENTS.md` e `README.md` (além do arquivo de configuraç
 - **Percurso:** uma linha por rodada de revisão: `- AAAA-MM-DD · branch@commit · revisor (modelo) · veredito · link da nota`.
 
 ### Numeração (vários agentes ao mesmo tempo)
-- Número de ADR e de item DEVE nascer de `node scripts/new.mjs adr|item "Título"`: o script parte de `origin/main`, cria o esqueleto, commita e dá push como reserva; se outro agente chegou antes, usa o número seguinte. Numa branch, traga o arquivo com `git merge origin/main`. Número nunca muda nem é reutilizado.
+- Número de ADR e de item DEVE nascer de `node scripts/new.mjs adr|item "Título"`: o script parte de `origin/main`, cria o esqueleto, commita e dá push como reserva; se outro agente chegou antes, usa o número seguinte. Numa branch, traga o arquivo com `git merge origin/main -m "chore(merge): main"`. Conflito em documento gerado: resolva as fontes, rode `node scripts/views.mjs` e faça `git add`. Número nunca muda nem é reutilizado.
 
 ### Pronto, evidência e testes (tudo conforme aplicável ao escopo e ao risco)
 - Um item está **pronto para revisão** quando: a implementação ficou dentro do escopo; os testes passam; a validação manual prevista foi feita; ADRs afetadas foram atualizadas; limitações e riscos residuais foram registrados; não há regressão conhecida sem decisão explícita.
@@ -76,7 +76,7 @@ A raiz contém apenas `AGENTS.md` e `README.md` (além do arquivo de configuraç
 - Cada agente commita somente a própria edição, com `git add` explícito.
 
 ## Invariantes (regras que não podem ser quebradas)
-- **I0** — novo artefato, termo, doc ou pasta: DEVE seguir propor→ratificar→codificar→usar. É mudança abrangente; registre como ADR com justificativa. Prefira termos padrão da indústria. Pastas de código (ex.: `src/`) pedidas pelo dono ou exigidas pela stack NÃO são I0.
+- **I0** — novo artefato, termo, doc ou pasta: DEVE seguir propor→ratificar→codificar→usar. É mudança abrangente: exige aprovação do dono e a regra resultante é escrita neste `AGENTS.md` (se for decisão do produto, também em ADR). Prefira termos padrão da indústria. Pastas de código (ex.: `src/`) pedidas pelo dono ou exigidas pela stack NÃO são I0.
 - **I1** — DEVE ler e operar apenas nesta pasta.
 - **I2** — este arquivo (`AGENTS.md`) DEVE mudar somente com aprovação explícita do dono do projeto. Nunca por iniciativa do agente.
 

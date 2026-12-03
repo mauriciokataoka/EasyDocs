@@ -9,7 +9,7 @@ export const ESTADOS = ["planejado", "em implementação", "aguardando validaç�
 export const ENCERRADOS = ["concluído", "cancelado", "substituído"];
 
 /** Lê texto com fim de linha normalizado (Windows, macOS e Linux iguais). */
-export const ler = (f) => fs.readFileSync(f, "utf8").replace(/\r\n/g, "\n");
+export const ler = (f) => fs.readFileSync(f, "utf8").replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
 /** Seção `## Nome` (aceita sufixo no título, ex.: `## Decisão (emenda)`; várias são concatenadas). */
 export const secao = (texto, nome) => [...texto.matchAll(new RegExp(`^## ${nome}(?![\\p{L}\\p{N}])[^\\n]*\\n([\\s\\S]*?)(?=^## |(?![\\s\\S]))`, "gmu"))]
   .map((m) => m[1].trim()).filter(Boolean).join("\n\n");

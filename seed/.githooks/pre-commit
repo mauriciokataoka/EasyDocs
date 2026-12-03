@@ -3,8 +3,11 @@
 cd "$(git rev-parse --show-toplevel)" || exit 1
 fontes="docs/adr docs/roadmap docs/history/roadmap"
 git diff --cached --quiet -- $fontes && exit 0
+case "${GIT_INDEX_FILE##*/}" in
+  next-index-*) echo "pre-commit: commit parcial (git commit -- arquivo) com ADR ou item: use git add e git commit sem caminhos." >&2; exit 1 ;;
+esac
 if ! git diff --quiet -- $fontes || [ -n "$(git ls-files --others --exclude-standard -- $fontes)" ]; then
-  echo "pre-commit: há ADR ou item fora do stage; faça git add (ou stash) para os documentos gerados refletirem o commit." >&2; exit 1
+  echo "pre-commit: há ADR ou item fora do stage. Se for seu, faça git add; se for de outro agente, não o inclua: trabalhe num worktree próprio." >&2; exit 1
 fi
 node scripts/views.mjs || exit 1
 for p in docs/PRD.md docs/ROADMAP.md docs/adr docs/roadmap docs/history/roadmap; do

@@ -13,6 +13,7 @@ import { lerAdrs, lerItens } from "./lib.mjs";
 const root = process.cwd();
 const [tipo, titulo] = process.argv.slice(2);
 const die = (m) => { console.error(`✘ new: ${m}`); process.exit(1); };
+process.on("uncaughtException", (e) => die(String(e.stderr || e.message).trim()));
 if (!["adr", "item"].includes(tipo) || !titulo?.trim()) die('uso: node scripts/new.mjs adr|item "Título"');
 const git = (cwd, ...a) => execFileSync("git", a, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
 const tenta = (cwd, ...a) => { try { return git(cwd, ...a); } catch { return null; } };
@@ -34,7 +35,7 @@ function criar(dir) {
   fs.mkdirSync(path.dirname(path.join(dir, arq)), { recursive: true });
   fs.writeFileSync(path.join(dir, arq), texto);
   try { execFileSync(process.execPath, [views], { cwd: dir, stdio: "pipe" }); }
-  catch (e) { die(`os documentos têm erro; corrija antes de reservar:\n${e.stderr}`); }
+  catch (e) { throw new Error(`os documentos têm erro; corrija antes de reservar:\n${e.stderr}`); }
   return { id, arq };
 }
 
@@ -43,20 +44,28 @@ if (tenta(root, "remote", "get-url", "origin") === null) {
   console.log(`✔ ${id} criado em ${arq} (sem remoto: número não reservado; commite)`);
   process.exit(0);
 }
-for (let i = 1; i <= 5; i++) {
-  git(root, "fetch", "-q", "origin", "main");
+const TENTATIVAS = 20;
+const espera = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+for (let i = 1; i <= TENTATIVAS; i++) {
+  if (tenta(root, "fetch", "-q", "origin", "main") === null) {
+    git(root, "ls-remote", "origin"); // remoto inacessível: mostra o erro do git
+    throw new Error("o remoto ainda não tem a branch main: envie primeiro (git push -u origin main)");
+  }
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "new-"));
   let feito = null;
   try {
     git(root, "worktree", "add", "-q", "--detach", tmp, "origin/main");
-    const novo = criar(tmp);
+    const novo = criar(tmp); // views.mjs valida os documentos do próprio commit de reserva
     git(tmp, "add", "-A", "docs");
     git(tmp, "commit", "-qm", `docs(${tipo === "adr" ? "adr" : "roadmap"}): reserva ${novo.id}`);
     const sha = git(tmp, "rev-parse", "HEAD");
-    // push a partir da raiz: um remoto em caminho relativo não valeria dentro do worktree temporário
-    try { git(root, "push", "-q", "origin", `${sha}:refs/heads/main`); feito = novo; }
-    catch (e) {
-      if (!/\[rejected\]|non-fast-forward|fetch first|cannot lock ref/i.test(String(e.stderr))) throw e;
+    try {
+      // push a partir da raiz (remoto em caminho relativo não valeria no worktree temporário). O pre-push
+      // reconhece RESERVA_DOCS: o commit só tem docs já validadas e a árvore local em andamento não entra nele.
+      execFileSync("git", ["push", "-q", "origin", `${sha}:refs/heads/main`], { cwd: root, stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, RESERVA_DOCS: "1" } });
+      feito = novo;
+    } catch (e) {
+      if (!/\[rejected\]|non-fast-forward|fetch first|cannot lock ref|failed to update ref|incorrect old value/i.test(String(e.stderr))) throw new Error(`push da reserva recusado:\n${e.stderr}`);
     }
   } finally {
     tenta(root, "worktree", "remove", "--force", tmp);
@@ -64,10 +73,14 @@ for (let i = 1; i <= 5; i++) {
   }
   if (feito) {
     git(root, "fetch", "-q", "origin", "main");
-    const naMain = git(root, "branch", "--show-current") === "main" && tenta(root, "merge", "-q", "--ff-only", "origin/main") !== null;
-    console.log(`✔ ${feito.id} reservado em origin/main: ${feito.arq}${naMain ? "" : "\n  traga para a sua branch: git merge origin/main"}`);
+    let como = '\n  traga para a sua branch: git merge origin/main -m "chore(merge): main" (conflito em arquivo gerado: resolva as fontes, rode node scripts/views.mjs e git add)';
+    if (git(root, "branch", "--show-current") === "main") {
+      como = tenta(root, "merge", "-q", "--ff-only", "origin/main") !== null ? ""
+        : "\n  a sua main não avançou (mudanças locais ou commits próprios): commite o que é seu e rode git pull --rebase";
+    }
+    console.log(`✔ ${feito.id} reservado em origin/main: ${feito.arq}${como}`);
     process.exit(0);
   }
-  console.error(`aviso: push recusado (tentativa ${i}); buscando de novo`);
+  espera(Math.floor(Math.random() * 150 * i) + 50);
 }
-die("não consegui reservar o número depois de 5 tentativas");
+die(`não consegui reservar o número depois de ${TENTATIVAS} tentativas`);

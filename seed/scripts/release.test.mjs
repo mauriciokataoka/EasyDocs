@@ -50,3 +50,29 @@ test("release: remoto que recusa tag não aborta; o release seguinte publica a p
   assert.match(sh("git", "ls-remote", "--tags", "origin"), /refs\/tags\/v0\.1\.0/);
   fs.rmSync(base, { recursive: true, force: true });
 });
+
+test("release: remoto adiantado, clone raso, sem remoto e check via npm", () => {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), "rel3-"));
+  const dir = path.join(base, "w"), bare = path.join(base, "r.git"), outro = path.join(base, "o"), raso = path.join(base, "s");
+  const sh = projeto(dir);
+  const em = (d) => (c, ...a) => execFileSync(c, a, { cwd: d, encoding: "utf8", env, stdio: ["ignore", "pipe", "pipe"] });
+  const commit = (s, d, m) => { fs.appendFileSync(path.join(d, "f"), m + "\n"); s("git", "add", "-A"); s("git", "commit", "-qm", m); };
+  fs.writeFileSync(path.join(dir, "package.json"), JSON.stringify({ version: "0.0.0", scripts: { check: "node scripts/check.mjs" } }) + "\n");
+  commit(sh, dir, "feat: a");
+  assert.match(sh("node", "scripts/release.mjs"), /sem remoto/);
+  execFileSync("git", ["init", "-q", "--bare", "-b", "main", bare]);
+  sh("git", "remote", "add", "origin", bare); sh("git", "push", "-q", "origin", "main");
+  assert.match(sh("node", "scripts/release.mjs"), /tag pendente v0\.1\.0 publicada/);
+  execFileSync("git", ["clone", "-q", bare, outro]);
+  const o = em(outro); o("git", "config", "user.name", "t"); o("git", "config", "user.email", "t@t");
+  commit(o, outro, "feat: b"); o("git", "push", "-q", "origin", "main");
+  commit(sh, dir, "docs: c");
+  assert.throws(() => sh("node", "scripts/release.mjs"), /atrás de origin\/main/);
+  o("node", "scripts/release.mjs"); commit(o, outro, "docs: d"); o("git", "push", "-q", "origin", "main");
+  execFileSync("git", ["clone", "-q", "--depth", "1", "file://" + bare.replace(/\\/g, "/"), raso]);
+  const s = em(raso); s("git", "config", "user.name", "t"); s("git", "config", "user.email", "t@t");
+  commit(s, raso, "fix: e");
+  assert.match(s("node", "scripts/release.mjs"), /v0\.2\.1 \(patch\)/);
+  assert.match(s("git", "ls-remote", "--tags", "origin"), /v0\.2\.1/);
+  fs.rmSync(base, { recursive: true, force: true });
+});

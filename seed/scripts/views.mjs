@@ -15,7 +15,7 @@ const erros = [];
 const rel = (f) => path.relative(root, f).split(path.sep).join("/");
 const hoje = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 // links relativos escritos a partir de `de` passam a valer a partir de `para`
-const rebase = (md, de, para) => md.replace(/\]\(([^)\s#]+)(#[^)\s]*)?\)/g, (m, p, h = "") =>
+const rebase = (md, de, para, arquivo) => (arquivo ? md.replace(/\]\(#/g, `](${path.basename(arquivo)}#`) : md).replace(/\]\(([^)\s#]+)(#[^)\s]*)?\)/g, (m, p, h = "") =>
   /^([a-z][a-z0-9+.-]*:|\/)/i.test(p) ? m : `](${path.relative(para, path.resolve(de, p)).split(path.sep).join("/")}${h})`);
 const celula = (s) => s.replace(/\|/g, "\\|");
 const aviso = (fonte) => `> Arquivo gerado por \`scripts/views.mjs\` a partir das fontes: ${fonte}. **Não edite**: altere a fonte e rode \`node scripts/views.mjs\`.`;
@@ -25,6 +25,13 @@ function gravar(f, conteudo) {
   if (atual === conteudo) return;
   if (so) erros.push(`${rel(f)} desatualizado — rode: node scripts/views.mjs`);
   else { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, conteudo); console.log(`gerado ${rel(f)}`); }
+}
+
+// Nome fora do padrão seria ignorado em silêncio: reprova
+const PADRAO = [["docs/adr", /^\d{4}-[^\s()]+\.md$/, "NNNN-titulo.md"], ["docs/roadmap", /^R-\d+-[^\s()]+\.md$/, "R-NNN-titulo.md"], ["docs/history/roadmap", /^R-\d+-[^\s()]+\.md$/, "R-NNN-titulo.md"]];
+for (const [pasta, re, forma] of PADRAO) {
+  const dir = path.join(root, pasta);
+  if (fs.existsSync(dir)) for (const n of fs.readdirSync(dir)) if (n.endsWith(".md") && n !== "INDEX.md" && !re.test(n)) erros.push(`${pasta}/${n}: nome fora do padrão ${forma} (sem espaços nem parênteses)`);
 }
 
 // ADRs → PRD e índice
@@ -40,7 +47,7 @@ for (const id of new Set(adrs.map((a) => a.id))) {
   const iguais = adrs.filter((a) => a.id === id);
   if (iguais.length > 1) erros.push(`ADR ${id} duplicada (${iguais.map((a) => a.n).join(", ")}) — renumere a mais nova`);
 }
-const bloco = (a) => `### ADR-${a.id} — ${a.titulo}\n\n${rebase(a.resumo, path.dirname(a.f), docs)}\n\nDecisão completa: [ADR-${a.id}](adr/${a.n})\n`;
+const bloco = (a) => `### ADR-${a.id} — ${a.titulo}\n\n${rebase(a.resumo, path.dirname(a.f), docs, a.f)}\n\nDecisão completa: [ADR-${a.id}](adr/${a.n})\n`;
 const aceitas = Object.entries(DOMINIOS).map(([d, nome]) => {
   const l = adrs.filter((a) => a.status === "accepted" && a.dominio === d);
   return `## ${nome}\n\n${l.length ? l.map(bloco).join("\n") : "_Nenhuma decisão aceita ainda._\n"}`;
@@ -51,6 +58,7 @@ const abertas = adrs.filter((a) => a.status === "proposed").map((a) => `- [ADR-$
 const pAtivos = path.join(docs, "roadmap"), pHist = path.join(docs, "history/roadmap");
 for (const i of lerItens(root, "docs/roadmap")) {
   if (!ESTADOS.includes(i.estado)) { erros.push(`${rel(i.f)}: Estado "${i.estado}" inválido (${ESTADOS.join(" | ")})`); continue; }
+  for (const s of ["Objetivo", "Escopo", "Validação"]) if (!new RegExp(`^## ${s}`, "m").test(i.texto)) erros.push(`${rel(i.f)}: falta a seção "## ${s}"`);
   if (!ENCERRADOS.includes(i.estado)) continue;
   if (so) { erros.push(`${rel(i.f)}: item ${i.estado} ainda no ROADMAP — rode: node scripts/views.mjs`); continue; }
   const destino = path.join(pHist, i.n);
