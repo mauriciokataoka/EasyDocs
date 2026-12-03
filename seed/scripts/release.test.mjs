@@ -9,6 +9,9 @@ import { semGitHerdado } from "./lib.mjs";
 import { execFileSync } from "node:child_process";
 
 semGitHerdado();
+// os testes montam o próprio git: configuração de `git -c` de quem os chamou não entra
+delete process.env.GIT_CONFIG_PARAMETERS;
+delete process.env.GIT_CONFIG_COUNT;
 const env = { ...process.env, GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@t", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@t", GH_TOKEN: "invalido", GH_HOST: "invalido.test" };
 function projeto(dir) {
   const sh = (c, ...a) => execFileSync(c, a, { cwd: dir, encoding: "utf8", env });

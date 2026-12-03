@@ -16,3 +16,4 @@ Cada nota (`AAAA-MM-DD-assunto.md`) registra ambiente, comandos, resultados, lim
 | 2026-12-02 | [Reconferência da migração do EasyDocs (`e506e42`)](2026-12-02-reconferencia-migracao-easydocs.md) | aprovado com ressalvas: 1 P2 (testes fora de hook), 5 P3 |
 | 2026-12-02 | [Conferência final da migração do EasyDocs (`6e77aae`)](2026-12-02-conferencia-final-migracao-easydocs.md) | aprovado para merge; 2 P3 |
 | 2026-12-02 | [Revisão das melhorias do seed e da ADR-0021 (`dceff80`)](2026-12-02-revisao-melhorias-seed.md) | código aprovado (2 P3); ADR-0021: diverge (3 P2, 4 P3) |
+| 2026-12-02 | [Reconferência das melhorias do seed e da ADR-0021 (`e35b233`)](2026-12-02-reconferencia-melhorias-seed.md) | código aprovado (1 P3); ADR-0021: complementa; merge depende do dono |

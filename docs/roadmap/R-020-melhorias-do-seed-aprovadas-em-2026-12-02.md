@@ -1,6 +1,6 @@
 # R-020 — Melhorias do seed aprovadas em 2026-12-02
 
-- Estado: em implementação
+- Estado: pronto para revisão
 - Versão: v1.1.0
 - Prioridade: 1
 - Assunto: prioridade, revisão de ADR, rejected, automação, nuvem, testes
@@ -29,3 +29,13 @@ Squash por PR e `release-please`; workflow de CI; preferências de resposta no a
 ## Validação
 
 `npm run check`; teste para cada comportamento novo dos scripts; revisão independente do código e da [ADR-0021](../adr/0021-prioridade-revisao-de-adr-e-regras-de-operacao.md).
+
+## Percurso
+
+- 2026-12-02 · feat/melhorias-seed@dceff80 · agente independente (Claude Sonnet 5.5) · código aprovado; ADR-0021: diverge · [nota](../field-notes/2026-12-02-revisao-melhorias-seed.md)
+- 2026-12-02 · feat/melhorias-seed@e35b233 · mesmo revisor · código aprovado (1 P3); ADR-0021: complementa · [nota](../field-notes/2026-12-02-reconferencia-melhorias-seed.md)
+- 2026-12-02 · correção do P3 (só isolamento do ambiente dos testes, sem comportamento novo): revisor dispensado, verificada por comando.
+
+## Pendência
+
+Aguarda o dono aprovar os limites e acréscimos da ADR-0021. O `AGENTS.md` da branch já os contém: sem essa aprovação a branch não entra na `main`.

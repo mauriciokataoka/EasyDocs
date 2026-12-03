@@ -11,6 +11,9 @@ import { fileURLToPath } from "node:url";
 
 const script = (n) => fileURLToPath(new URL(n, import.meta.url));
 semGitHerdado();
+// os testes montam o próprio git: configuração de `git -c` de quem os chamou não entra
+delete process.env.GIT_CONFIG_PARAMETERS;
+delete process.env.GIT_CONFIG_COUNT;
 const env = { ...process.env, GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@t", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@t" };
 function projeto() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "views-"));
