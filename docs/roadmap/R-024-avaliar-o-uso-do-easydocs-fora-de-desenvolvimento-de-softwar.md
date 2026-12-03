@@ -17,6 +17,20 @@ O que hoje é só de software e pesaria: SemVer e release, Conventional Commits,
 
 Recomendação do autor (não decidida): não generalizar agora; experimentar um caso real não-software e anotar o que atrapalhou antes de criar um perfil enxuto.
 
+## Análise de 2026-12-03 (o dono quis analisar já)
+
+Leitura do `seed/AGENTS.md`: várias regras de software já só disparam quando há código ou publicação (branches só para código; release só com commits `feat`/`fix`; testes e tags só em `src/`; publicação e preparo na nuvem só se houver). O que atrapalha de fato sem código:
+
+1. Concluir um item exige `check`, demonstração e revisor independente; a única dispensa é para mudança verificável por comandos.
+2. O CHANGELOG é "por versão"; sem release nada sai de `[Unreleased]`.
+3. O texto fala em "produto".
+4. Não há prazo no item, só prioridade; projetos fora de software costumam ter datas.
+5. git e Node continuam obrigatórios; dinheiro, quantidades e muitos arquivos não textuais ficam melhor fora.
+
+Recomendação revista do autor (não decidida): um só `AGENTS.md`, sem perfil separado e sem perguntar se é software; ajustar: item sem código conclui com evidência e confirmação do dono (revisor opcional; ADR continua revisada); sem release, o CHANGELOG registra por data; "projeto" onde hoje se diz "produto" no sentido geral. Prazo só depois de um caso real. Substitui a recomendação anterior de esperar um caso real antes de mexer.
+
+Não executado: nenhum caso real sem software.
+
 ## Validação
 
 Um caso real usado por algumas semanas, com notas do que foi seguido, ignorado ou atrapalhou; decisão do dono sobre o objetivo.
