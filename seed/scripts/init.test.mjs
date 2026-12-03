@@ -175,3 +175,36 @@ test("init.test no projeto já iniciado é pulado, não falha", opcao, (t) => {
   assert.equal(r.status, 0, r.stdout);
   assert.match(r.stdout, /fail 0/);
 });
+
+test("init para sem alterar: HEAD em branch sem commit num repositório que tem histórico", opcao, (t) => {
+  const { dir } = copia(t);
+  git(dir, "init", "-q", "-b", "main");
+  fs.writeFileSync(path.join(dir, "app.js"), "x");
+  git(dir, "add", "app.js");
+  git(dir, "commit", "-qm", "feat: app");
+  git(dir, "switch", "-q", "--orphan", "nova");
+  const antes = git(dir, "rev-parse", "main");
+  const r = roda(dir, "init.mjs");
+  assert.equal(r.status, 1, r.stdout);
+  assert.match(r.stderr, /já tem commits/);
+  assert.equal(git(dir, "rev-parse", "main"), antes);
+  assert.equal(git(dir, "symbolic-ref", "--short", "HEAD"), "nova");
+});
+
+test("init para sem alterar: commit feito à mão antes do init não passa por projeto iniciado", opcao, (t) => {
+  const { dir } = copia(t);
+  git(dir, "init", "-q", "-b", "main");
+  git(dir, "add", "-A");
+  git(dir, "commit", "-qm", "chore: à mão");
+  const r = roda(dir, "init.mjs");
+  assert.equal(r.status, 1, r.stdout);
+  assert.match(r.stderr, /já tem commits/);
+});
+
+test("init: .git vazio fora de qualquer repositório é completado", opcao, (t) => {
+  const { dir } = copia(t);
+  fs.mkdirSync(path.join(dir, ".git"));
+  const r = roda(dir, "init.mjs");
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.equal(git(dir, "log", "--format=%s"), "docs: inicia o projeto");
+});

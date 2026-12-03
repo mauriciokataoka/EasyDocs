@@ -38,8 +38,11 @@ const real = (p) => fs.realpathSync.native(p);
 // nada é alterado antes de todas as conferências
 const topo = tenta("rev-parse", "--show-toplevel");
 if (topo !== null && real(topo) !== real(root)) die(`esta pasta está dentro de outro repositório git (${topo}): copie a semente para fora dele. Nada foi alterado.`);
-const temCommit = topo !== null && tenta("rev-parse", "-q", "--verify", "HEAD") !== null;
-const iniciado = temCommit && tenta("cat-file", "-e", "HEAD:AGENTS.md") !== null && tenta("cat-file", "-e", "HEAD:scripts/init.mjs") !== null;
+// qualquer ref conta: com o HEAD numa branch sem commit, o commit do init cairia sobre o histórico de outra
+const temCommit = topo !== null && Boolean(tenta("rev-list", "-n", "1", "--all"));
+// iniciado = commit atual com a semente e já com o nome do projeto (um commit à mão antes do init não conta)
+const iniciado = temCommit && tenta("cat-file", "-e", "HEAD:AGENTS.md") !== null && tenta("cat-file", "-e", "HEAD:scripts/init.mjs") !== null
+  && !/^# Nome do projeto\r?$/m.test(tenta("show", "HEAD:README.md") ?? "");
 if (!iniciado) {
   const parar = (m) => die(`${m} Nada foi alterado: confira com o dono antes.`);
   if (temCommit) parar("este repositório já tem commits e não é um projeto iniciado pela semente.");
@@ -50,7 +53,7 @@ if (!iniciado) {
   const estranhos = listar().filter((f) => !conhecidos.has(f));
   if (estranhos.length) parar(`há conteúdo que não veio da semente: ${estranhos.join(", ")}.`);
   if (existe("CLAUDE.md") && ler(path.join(root, "CLAUDE.md")).trim() !== "@AGENTS.md") parar("o CLAUDE.md desta pasta tem conteúdo próprio: ele só pode importar o AGENTS.md.");
-  if (!existe(".git")) git("init", "-q");
+  if (topo === null) git("init", "-q"); // também completa um .git vazio
   git("symbolic-ref", "HEAD", "refs/heads/main"); // vale também para um git init feito à mão em outra branch
 }
 git("config", "core.hooksPath", ".githooks");

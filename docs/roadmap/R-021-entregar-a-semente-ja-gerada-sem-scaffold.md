@@ -23,6 +23,7 @@ Teste que copia `seed/` para uma pasta vazia, roda o `init` e o `check`; execuç
 ## Percurso
 
 - 2026-12-03 · feat/semente-gerada@c393d6c · agente independente (Claude Sonnet 5.5) · 4 P2, 5 P3; ADR-0022: diverge · [nota](../field-notes/2026-12-03-revisao-semente-gerada.md)
+- 2026-12-03 · feat/semente-gerada@7264288 · mesmo revisor · anteriores resolvidos; 1 P2 novo, 2 P3; ADR-0022: ratifica · [nota](../field-notes/2026-12-03-reconferencia-semente-gerada.md)
 
 ## Riscos
 
