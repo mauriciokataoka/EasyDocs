@@ -45,6 +45,8 @@ Casos a estressar: `CLAUDE.md`, `AGENTS.md` ou `README.md` existentes; `docs/` c
 
 Proposto pelo autor, ainda sem confirmação própria do dono (ele havia sugerido avaliar uma instrução descartável): um `SCAFFOLD.md` curto, com o usuário pedindo só que o agente siga o `AGENTS.md`; passos: conferir git e Node (18 ou mais novo); perguntar se o projeto é novo ou existente; confirmar o nome (o item inicial de confirmar o nome deixaria de existir); rodar o script; conversar sobre o objetivo.
 
+Entrevista inicial (proposta do dono em 2026-12-03, ver R-024): instrução simples; depois do objetivo, o agente revê com o dono as regras padrão. Com isso o `SCAFFOLD.md` passa a ser apagado pelo agente ao fim da conversa, e não pelo script.
+
 ## Importar um projeto existente (detalhe do que foi decidido acima)
 
 O dono perguntou em 2026-12-03 como instruir a portar a documentação e aprovou o caminho; o detalhamento abaixo é do autor. A pasta da semente é copiada para dentro do projeto (ex.: `easydocs/`), sem sobrescrever nada, e o agente segue uma instrução descartável:

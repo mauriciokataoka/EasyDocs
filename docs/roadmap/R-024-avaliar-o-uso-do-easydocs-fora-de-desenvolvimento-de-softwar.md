@@ -37,6 +37,12 @@ Suprimir a pergunta "é software?" (confirmado). Se o usuário disser, ao descre
 
 Ponto a decidir: a ADR 0020 tem como não-objetivo permitir alterar o `AGENTS.md` nos projetos consumidores; a ideia exige mudar isso. Recomendação do autor: o texto base fica intacto e as adaptações aprovadas pelo dono vão numa seção própria do `AGENTS.md`, que prevalece sobre a base.
 
+## Proposta final do dono em 2026-12-03
+
+Sem seção editável separada: um texto base intocável engessaria o projeto. O dono altera o que quiser; o agente só com autorização dele. A semente traz uma instrução simples de início: depois de entrevistar o dono sobre o objetivo, o agente revê as regras do `AGENTS.md` (ADRs, ROADMAP, field-notes etc.) e, onde achar que não fazem sentido, pergunta. O resto sai da entrevista entre o dono e o agente que ele escolheu. Substitui a recomendação de seção própria.
+
+Autor: concorda. A detalhar na ADR do novo início: perguntar só sobre o que parecer não servir, dizendo o que se perde; mudança aceita ajusta junto `AGENTS.md`, scripts, hooks e documentos até o `check` passar; a instrução descartável só é apagada depois dessa conversa; o não-objetivo da ADR 0020 sobre alterar o `AGENTS.md` precisa mudar.
+
 ## Validação
 
 Um caso real usado por algumas semanas, com notas do que foi seguido, ignorado ou atrapalhou; decisão do dono sobre o objetivo.
