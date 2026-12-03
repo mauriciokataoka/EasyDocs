@@ -31,4 +31,4 @@ Algoritmo de mapeamento ordem→SemVer:
 
 ## Resumo
 
-Visualizador (congelado): arrastar um card recalcula a versão pela posição, e item sem versão recebe a da posição; subitens não têm versão. No formato atual dos documentos a versão planejada vem do campo `Versão` de cada item.
+Visualizador (congelado; especificação ainda não implementada): arrastar um card recalcula a versão pela posição, e item sem versão recebe a da posição; subitens não têm versão. No formato atual dos documentos a versão planejada vem do campo `Versão` de cada item.

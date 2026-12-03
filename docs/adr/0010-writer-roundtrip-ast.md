@@ -28,4 +28,4 @@ Alternativas rejeitadas:
 
 ## Resumo
 
-Visualizador (congelado): a escrita de volta no Markdown é feita por AST (`remark`/`unified`), alterando só os nós necessários para preservar a formatação.
+Visualizador (congelado; especificação ainda não implementada): a escrita de volta no Markdown é feita por AST (`remark`/`unified`), alterando só os nós necessários para preservar a formatação.

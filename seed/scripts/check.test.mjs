@@ -29,3 +29,22 @@ test("check: gerados em dia (mesmo em CRLF) e testes obrigatórios quando há sr
   assert.equal(run("check.mjs"), 1);
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+test("check: âncora de título com código inline conserva o texto do código", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "chk-"));
+  const put = (f, t) => fs.writeFileSync(path.join(dir, f), t);
+  const run = () => spawnSync(process.execPath, [script("check.mjs")], { cwd: dir, encoding: "utf8" });
+  put("a.md", [
+    "# Teste", "## Uso de `Node`", "## Campo `user_name` e _ênfase_", "## [`init`](a.md) e `<div>`",
+    "```", "## dentro de bloco", "```",
+    "[1](#uso-de-node) [2](#campo-user_name-e-ênfase) [3](#init-e-div)", "",
+  ].join("\n\n"));
+  const ok = run();
+  assert.equal(ok.status, 0, ok.stderr);
+  put("b.md", "[x](a.md#uso-de) [y](a.md#dentro-de-bloco)\n");
+  const ruim = run();
+  assert.equal(ruim.status, 1);
+  assert.match(ruim.stderr, /uso-de\b/);
+  assert.match(ruim.stderr, /dentro-de-bloco/);
+  fs.rmSync(dir, { recursive: true, force: true });
+});

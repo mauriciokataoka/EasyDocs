@@ -19,6 +19,7 @@ Todas as versões significativas documentadas aqui. O formato segue [Keep a Chan
 ### Fixed
 - A limpeza do ambiente do git preserva a configuração passada por `git -c`, nos scripts e nos hooks.
 - Item encerrado com erro não é mais arquivado.
+- O `check` aceita âncora de título com código inline; só vale como rastreabilidade a tag completa e dentro de comentário.
 
 ## [1.0.1] - 2026-12-02
 

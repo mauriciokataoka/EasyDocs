@@ -68,13 +68,13 @@ Decisão completa: [ADR-0003](adr/0003-reading-layers-presentation.md)
 
 ### ADR-0006 — Experiência de visualização (design do viewer)
 
-Visualizador (congelado): descobre os docs na pasta, organiza por versão em cards com busca e árvore, e expõe ADRs por status; ROADMAP editável por arraste. Casca única: plugin VSCode.
+Visualizador (congelado): descobre os docs na pasta, organiza por versão em cards com busca e árvore, e expõe ADRs por status; ROADMAP editável por arraste (a edição ainda não está implementada). Casca única: plugin VSCode.
 
 Decisão completa: [ADR-0006](adr/0006-viewer-experience-design.md)
 
 ### ADR-0008 — Mapeamento ROADMAP ↔ SemVer por posição (arraste reordena)
 
-Visualizador (congelado): arrastar um card recalcula a versão pela posição, e item sem versão recebe a da posição; subitens não têm versão. No formato atual dos documentos a versão planejada vem do campo `Versão` de cada item.
+Visualizador (congelado; especificação ainda não implementada): arrastar um card recalcula a versão pela posição, e item sem versão recebe a da posição; subitens não têm versão. No formato atual dos documentos a versão planejada vem do campo `Versão` de cada item.
 
 Decisão completa: [ADR-0008](adr/0008-roadmap-semver-reorder.md)
 
@@ -106,7 +106,7 @@ Decisão completa: [ADR-0009](adr/0009-integration-planner.md)
 
 ### ADR-0010 — Writer roundtrip com AST (preservação de formatação)
 
-Visualizador (congelado): a escrita de volta no Markdown é feita por AST (`remark`/`unified`), alterando só os nós necessários para preservar a formatação.
+Visualizador (congelado; especificação ainda não implementada): a escrita de volta no Markdown é feita por AST (`remark`/`unified`), alterando só os nós necessários para preservar a formatação.
 
 Decisão completa: [ADR-0010](adr/0010-writer-roundtrip-ast.md)
 

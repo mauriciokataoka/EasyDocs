@@ -33,15 +33,18 @@ function walk(dir, out = []) {
   return out;
 }
 
-const stripCode = (s) => s.replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]*`/g, "");
-const slug = (h) => h.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[`*_~]/g, "")
-  .toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, "").trim().replace(/\s/g, "-");
+const stripBlocos = (s) => s.replace(/```[\s\S]*?```/g, "");
+const stripCode = (s) => stripBlocos(s).replace(/`[^`\n]*`/g, "");
+// como no GitHub: o texto do código inline fica; fora dele, o _ de ênfase sai e o de nomes como user_name fica
+const slug = (h) => h.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").split(/(`[^`]*`)/)
+  .map((p, i) => (i % 2 ? p.slice(1, -1) : p.replace(/[`*~]|(?<![\p{L}\p{N}])_+|_+(?![\p{L}\p{N}])/gu, ""))).join("")
+  .toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, "").trim().replace(/\s/g, "-");
 const anchorCache = new Map();
 function anchors(file) {
   if (!anchorCache.has(file)) {
     const seen = new Map();
     const set = new Set();
-    for (const m of stripCode(fs.readFileSync(file, "utf8")).matchAll(/^#{1,6}\s+(.+?)\s*#*\s*$/gm)) {
+    for (const m of stripBlocos(fs.readFileSync(file, "utf8")).matchAll(/^#{1,6}\s+(.+?)\s*#*\s*$/gm)) {
       const s = slug(m[1]);
       const n = seen.get(s) ?? 0;
       seen.set(s, n + 1);
