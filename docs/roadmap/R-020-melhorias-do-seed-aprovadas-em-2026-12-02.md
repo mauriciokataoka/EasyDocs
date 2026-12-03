@@ -38,4 +38,4 @@ Squash por PR e `release-please`; workflow de CI; preferências de resposta no a
 
 ## Pendência
 
-Aguarda o dono aprovar os limites e acréscimos da ADR-0021. O `AGENTS.md` da branch já os contém: sem essa aprovação a branch não entra na `main`.
+Aguarda o dono aprovar os limites e acréscimos da ADR-0021. O `AGENTS.md` da branch já os contém: sem essa aprovação a branch não entra na `main`. Em 2026-12-03 o dono respondeu "ainda não" à aprovação e ao merge. A branch `feat/semente-gerada` (R-021) contém esta e espera junto.
