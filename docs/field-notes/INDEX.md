@@ -14,3 +14,4 @@ Cada nota (`AAAA-MM-DD-assunto.md`) registra ambiente, comandos, resultados, lim
 | 2026-12-02 | [Terceira revisão do seed em `4fe5316`](2026-12-02-terceira-revisao-seed-adr-roadmap.md) | aprovado com ressalvas P3 |
 | 2026-12-02 | [Revisão da migração do EasyDocs (`a3bda43`)](2026-12-02-revisao-migracao-easydocs.md) | reprovado: 1 P1 (anterior à migração), 4 P2 |
 | 2026-12-02 | [Reconferência da migração do EasyDocs (`e506e42`)](2026-12-02-reconferencia-migracao-easydocs.md) | aprovado com ressalvas: 1 P2 (testes fora de hook), 5 P3 |
+| 2026-12-02 | [Conferência final da migração do EasyDocs (`6e77aae`)](2026-12-02-conferencia-final-migracao-easydocs.md) | aprovado para merge; 2 P3 |
