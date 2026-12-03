@@ -41,12 +41,13 @@ Casos a estressar: `CLAUDE.md`, `AGENTS.md` ou `README.md` existentes; `docs/` c
 - Quem roda é o agente, não a pessoa; ele confere o Node e o instala se faltar; o nome do projeto é sugerido pela pasta e sempre confirmado (pedidos do dono).
 - A pergunta "é software?" sai.
 - Antes de instalar git ou Node o agente pede permissão. Se não der para instalar, para e explica: não monta os arquivos à mão.
+- Projeto existente é importado **dentro dele**: a semente entra como subpasta `easydocs/`; o agente trabalha em branch própria, com tudo commitado e sem outro agente ativo; primeiro só lê e entrega a proposta de origem e destino; no `CLAUDE.md`, cada regra é marcada como compatível, conflitante (as duas e uma recomendação) ou própria da ferramenta; nada é escrito sem aprovação nem sobrescrito (conflito de nomes, como `scripts/check.mjs`, é mostrado e perguntado); revisor independente confere que nada se perdeu; merge e remoção da subpasta.
 
 Proposto pelo autor, ainda sem confirmação própria do dono (ele havia sugerido avaliar uma instrução descartável): um `SCAFFOLD.md` curto, com o usuário pedindo só que o agente siga o `AGENTS.md`; passos: conferir git e Node (18 ou mais novo); perguntar se o projeto é novo ou existente; confirmar o nome (o item inicial de confirmar o nome deixaria de existir); rodar o script; conversar sobre o objetivo.
 
-## Importar um projeto existente (rascunho do autor, não decidido)
+## Importar um projeto existente (detalhe do que foi decidido acima)
 
-O dono perguntou em 2026-12-03 como instruir a portar a documentação. A pasta da semente é copiada para dentro do projeto (ex.: `easydocs/`), sem sobrescrever nada, e o agente segue uma instrução descartável:
+O dono perguntou em 2026-12-03 como instruir a portar a documentação e aprovou o caminho; o detalhamento abaixo é do autor. A pasta da semente é copiada para dentro do projeto (ex.: `easydocs/`), sem sobrescrever nada, e o agente segue uma instrução descartável:
 
 1. Proteger: git com árvore limpa, nenhum outro agente trabalhando, branch própria. Sem git: conferir segredos e fazer um commit inicial antes.
 2. Inventariar sem alterar: arquivos de agente, README, docs, pendências, histórico, tags, hooks, CI, scripts e testes.
