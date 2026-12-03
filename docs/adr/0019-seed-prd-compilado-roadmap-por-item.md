@@ -27,6 +27,11 @@ O visualizador congelado ([ADR 0017](0017-congelar-viewer.md)) ainda lê um ROAD
 
 Projetos existentes não migram sozinhos. A versão deixa de vir da posição do card e passa a ser o campo `Versão` do item.
 
+## Revisões
+
+- 2026-12-03 · revisor externo (Codex Desktop, GPT-6) · **ratifica** · [parecer](../field-notes/2026-12-03-revisao-geral-codex-desktop-gpt-6.md)
+- 2026-12-03 · revisor externo (OpenCode, Muse Wonder) · **ratifica** · [parecer](../field-notes/2026-12-03-revisao-geral-opencode-muse-wonder.md)
+
 ## Resumo
 
 O seed gera `docs/PRD.md` a partir do Resumo das ADRs aceitas (domínios `product`, `design`, `architecture`; ADR só sobre o produto), mantém um arquivo por item do ROADMAP com índices gerados e arquivamento automático, reserva números com `new.mjs`, usa LF e o mesmo `check` em todo ambiente, exige `scripts/test.mjs` quando há código e tenta a API do GitHub quando o push de tag é recusado. O EasyDocs usa o mesmo formato.

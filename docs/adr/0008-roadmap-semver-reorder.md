@@ -29,6 +29,12 @@ Algoritmo de mapeamento ordem→SemVer:
 - Exige um **writer roundtrip** confiável (ADR 0005) para não corromper a formatação do `.md` ao reenumerar.
 - Mantém o `CHANGELOG` como espelho read-oriented das mesmas versões (ADR 0006).
 
+## Revisões
+
+- 2026-12-03 · revisor externo (Codex Desktop, GPT-6) · **ratifica** · [parecer](../field-notes/2026-12-03-revisao-geral-codex-desktop-gpt-6.md)
+- 2026-12-03 · revisor externo (OpenCode, Muse Wonder) · **complementa** · [parecer](../field-notes/2026-12-03-revisao-geral-opencode-muse-wonder.md)
+- Reanálise do autor: aceito; o Resumo diz o que não está implementado.
+
 ## Resumo
 
 Visualizador (congelado; especificação ainda não implementada): arrastar um card recalcula a versão pela posição, e item sem versão recebe a da posição; subitens não têm versão. No formato atual dos documentos a versão planejada vem do campo `Versão` de cada item.

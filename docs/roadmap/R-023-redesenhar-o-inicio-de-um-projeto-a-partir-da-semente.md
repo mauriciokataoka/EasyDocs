@@ -1,6 +1,6 @@
 # R-023 — Redesenhar o início de um projeto a partir da semente
 
-- Estado: aguardando validação
+- Estado: pronto para revisão
 - Versão: v1.1.0
 - Prioridade: 2
 - Assunto: seed, init, simplificação, entrevista, Node
@@ -29,7 +29,7 @@ Consequências aceitas: `scripts/init.mjs` fica no projeto (rodado de novo num p
 
 ## Situação em 2026-12-03
 
-Plano implementado na branch `feat/semente-gerada` e aprovado pela revisão independente; `npm run check` aprovado no Windows (scripts 47/47; visualizador 1 passou, 6 pulados por falta de fixture) e um início em pasta temporária demonstrado. Não executado: agente real recebendo só o pedido, instalação de git ou Node, Node 18, macOS e nuvem. Limitações aceitas: identidade do git definida só por `includeIf "gitdir:"`, ou e-mail só na variável `EMAIL`, faz o `init` parar. Faltam: início por agente real, revisões externas do dono, merge (depende da ADR 0021) e release.
+Plano implementado na branch `feat/semente-gerada` e aprovado pela revisão independente; `npm run check` aprovado no Windows (scripts 47/47; visualizador 1 passou, 6 pulados por falta de fixture) e um início em pasta temporária demonstrado. Não executado: agente real recebendo só o pedido, instalação de git ou Node, Node 18, macOS e nuvem. Limitações aceitas: identidade do git definida só por `includeIf "gitdir:"`, ou e-mail só na variável `EMAIL`, faz o `init` parar. Depois vieram duas revisões externas: numa delas um agente novo, só com o pedido, iniciou a cópia e fez a primeira pergunta (entrevista completa não executada); na outra a sessão não abriu os arquivos por falha do harness. Os dois P2 que ambas apontaram (âncora com código inline e tag incompleta ou fora de comentário) foram corrigidos e reconferidos. Limite aceito: o `init` não desfaz nada se o `check` final falhar por conteúdo; rodar de novo conclui. Faltam: aprovação do dono (ADR 0021), merge e release.
 
 ## Validação
 
@@ -44,3 +44,7 @@ R-020 e R-021. Ordem definida pelo dono em 2026-12-03: terminar a análise do in
 - 2026-12-03 · feat/semente-gerada@80ff5a5 · agente independente (Claude Sonnet 5.5) · 2 P2, 5 P3; ADR-0022: diverge; ADR-0020: complementa · [nota](../field-notes/2026-12-03-revisao-inicio-simplificado.md)
 - 2026-12-03 · feat/semente-gerada@0866c8e · mesmo revisor · aprovado, 3 P3; ADRs 0022 e 0020: ratifica · [nota](../field-notes/2026-12-03-reconferencia-inicio-simplificado.md)
 - 2026-12-03 · feat/semente-gerada@e5a7131 · mesmo revisor · aprovado para merge; ADRs 0022 e 0020: ratifica · [nota](../field-notes/2026-12-03-ultima-checagem-inicio-simplificado.md)
+- 2026-12-03 · feat/semente-gerada@63c1753 · Codex Desktop (GPT-6) · sem P1; 2 P2, 1 P3 · [nota](../field-notes/2026-12-03-revisao-geral-codex-desktop-gpt-6.md)
+- 2026-12-03 · feat/semente-gerada@63c1753 · OpenCode (Muse Wonder) · sem P1; 2 P2, 3 P3 · [nota](../field-notes/2026-12-03-revisao-geral-opencode-muse-wonder.md)
+- 2026-12-03 · feat/semente-gerada@5d2f7ef · agente independente (Claude Sonnet 5.5) · P2 externos corrigidos; 1 P2 novo · [nota](../field-notes/2026-12-03-reconferencia-achados-externos.md)
+- 2026-12-03 · feat/semente-gerada@c9fc8ba · mesmo revisor · aprovado para merge, sem P1 ou P2 · [nota](../field-notes/2026-12-03-ultima-checagem-achados-externos.md)

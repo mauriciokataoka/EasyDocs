@@ -36,6 +36,8 @@ Decisão do dono: sai o não-objetivo de permitir alteração do `AGENTS.md` nos
 ## Revisões
 
 - 2026-12-03 · agente independente (Claude Sonnet 5.5) · **complementa** a emenda do início simplificado (frase do Resumo, corrigida) · [parecer](../field-notes/2026-12-03-revisao-inicio-simplificado.md)
+- 2026-12-03 · revisor externo (Codex Desktop, GPT-6) · **ratifica** · [parecer](../field-notes/2026-12-03-revisao-geral-codex-desktop-gpt-6.md)
+- 2026-12-03 · revisor externo (OpenCode, Muse Wonder) · **ratifica** · [parecer](../field-notes/2026-12-03-revisao-geral-opencode-muse-wonder.md)
 
 ## Resumo
 

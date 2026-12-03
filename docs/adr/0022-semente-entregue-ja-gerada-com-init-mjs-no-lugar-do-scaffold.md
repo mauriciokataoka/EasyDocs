@@ -34,6 +34,8 @@ A estrutura do projeto novo é a mesma para qualquer agente e é testada pelo `c
 - 2026-12-03 · mesmo revisor · **ratifica** as ADRs 0022 e 0020; 3 P3 · [parecer](../field-notes/2026-12-03-reconferencia-inicio-simplificado.md). Reanálise do autor: corrigidos o nome deduzido pelo git e o lugar da entrevista pendente.
 - **Mantido pelo autor:** identidade definida só por `includeIf "gitdir:"` faz o `init` parar (raro; um `git init` à mão resolve).
 - 2026-12-03 · mesmo revisor · **ratifica** · [parecer](../field-notes/2026-12-03-ultima-checagem-inicio-simplificado.md)
+- 2026-12-03 · revisor externo (Codex Desktop, GPT-6) · **ratifica** · [parecer](../field-notes/2026-12-03-revisao-geral-codex-desktop-gpt-6.md)
+- 2026-12-03 · revisor externo (OpenCode, Muse Wonder) · **ratifica** · [parecer](../field-notes/2026-12-03-revisao-geral-opencode-muse-wonder.md)
 
 ## Resumo
 

@@ -33,6 +33,12 @@ Alternativas rejeitadas:
 - Linter leve e universal (regex)
 - Requer configuração de pre-commit hook nos projetos
 
+## Revisões
+
+- 2026-12-03 · revisor externo (Codex Desktop, GPT-6) · **complementa** · [parecer](../field-notes/2026-12-03-revisao-geral-codex-desktop-gpt-6.md)
+- 2026-12-03 · revisor externo (OpenCode, Muse Wonder) · **complementa** · [parecer](../field-notes/2026-12-03-revisao-geral-opencode-muse-wonder.md)
+- Reanálise do autor: aceito; o `tags.mjs` só aceita a tag completa e em comentário, sem mudar a decisão · [reconferência](../field-notes/2026-12-03-ultima-checagem-achados-externos.md).
+
 ## Resumo
 
 O `check` valida a rastreabilidade código↔docs: toda entidade pública tem uma tag `@ADR`, `@PRD` ou `@ROADMAP` (no cabeçalho do arquivo ou acima dela) e a referência tem de existir. Escopo padrão `src/`, ajustável em `.taglintrc`.

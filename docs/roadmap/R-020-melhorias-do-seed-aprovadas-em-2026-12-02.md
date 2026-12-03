@@ -32,6 +32,7 @@ Squash por PR e `release-please`; workflow de CI; preferências de resposta no a
 
 ## Percurso
 
+- 2026-12-03 · feat/semente-gerada@63c1753 · revisões externas (Codex Desktop e OpenCode) · sem P1; P2 tratados no R-023 · [nota 1](../field-notes/2026-12-03-revisao-geral-codex-desktop-gpt-6.md) · [nota 2](../field-notes/2026-12-03-revisao-geral-opencode-muse-wonder.md)
 - 2026-12-02 · feat/melhorias-seed@dceff80 · agente independente (Claude Sonnet 5.5) · código aprovado; ADR-0021: diverge · [nota](../field-notes/2026-12-02-revisao-melhorias-seed.md)
 - 2026-12-02 · feat/melhorias-seed@e35b233 · mesmo revisor · código aprovado (1 P3); ADR-0021: complementa · [nota](../field-notes/2026-12-02-reconferencia-melhorias-seed.md)
 - 2026-12-02 · correção do P3 (só isolamento do ambiente dos testes, sem comportamento novo): revisor dispensado, verificada por comando.

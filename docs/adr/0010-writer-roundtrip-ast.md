@@ -26,6 +26,12 @@ Alternativas rejeitadas:
 - Diff no git fica limpo (só muda o que foi alterado, não formatação)
 - Implementação mais robusta que regex, menos complexa que diff-based
 
+## Revisões
+
+- 2026-12-03 · revisor externo (Codex Desktop, GPT-6) · **ratifica** · [parecer](../field-notes/2026-12-03-revisao-geral-codex-desktop-gpt-6.md)
+- 2026-12-03 · revisor externo (OpenCode, Muse Wonder) · **complementa** · [parecer](../field-notes/2026-12-03-revisao-geral-opencode-muse-wonder.md)
+- Reanálise do autor: aceito; o Resumo diz o que não está implementado.
+
 ## Resumo
 
 Visualizador (congelado; especificação ainda não implementada): a escrita de volta no Markdown é feita por AST (`remark`/`unified`), alterando só os nós necessários para preservar a formatação.

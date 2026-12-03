@@ -36,6 +36,11 @@ A estrutura vigente é a do Resumo: `AGENTS.md` e `SCAFFOLD.md` do gerador vivem
 
 O `SCAFFOLD.md` deixa de existir: `seed/` é um projeto novo já gerado, iniciado por `seed/scripts/init.mjs` ([ADR 0022](0022-semente-entregue-ja-gerada-com-init-mjs-no-lugar-do-scaffold.md)).
 
+## Revisões
+
+- 2026-12-03 · revisor externo (Codex Desktop, GPT-6) · **ratifica** · [parecer](../field-notes/2026-12-03-revisao-geral-codex-desktop-gpt-6.md)
+- 2026-12-03 · revisor externo (OpenCode, Muse Wonder) · **ratifica** · [parecer](../field-notes/2026-12-03-revisao-geral-opencode-muse-wonder.md)
+
 ## Resumo
 
 O repositório é o próprio gerador: `seed/` é o entregável, um projeto novo já gerado que se copia e renomeia (não se executa aqui); a raiz usa o mesmo método, com os scripts de `seed/scripts/`. Docs canônicas em `docs/` (PRD e índices gerados, ADRs, um arquivo por item do ROADMAP, CHANGELOG, field-notes, history). Na raiz, `README.md` é a entrada para humano e `assets/` guarda mídias e referências.

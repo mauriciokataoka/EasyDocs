@@ -34,6 +34,9 @@ Cada decisão custa ao menos uma rodada de revisão. A prioridade precisa ser ma
 - 2026-12-02 · agente independente (Claude Sonnet 5.5) · **diverge** (3 P2, 4 P3) · [parecer](../field-notes/2026-12-02-revisao-melhorias-seed.md). Reanálise do autor: os P2 e P3 foram aceitos e incorporados (limites acima e emenda na ADR 0016).
 - **Mantido pelo autor, a confirmar pelo dono:** os acréscimos ao texto aprovado que o parecer apontou: "ordem explícita" e "reorganização" no item 2; deploy no item 3; motivo da recusa no 4; hook `SessionStart`, teste e segredos locais no 5; ADR alterada, complemento tratado como divergência no 7; motivo da ordem no item 1; no item 5, "não fazer nada fora da nuvem"; a ordem do item 7 permite perguntar antes só para formular a decisão; a exceção do item 2 cita apenas a publicação (além dos limites).
 - 2026-12-02 · mesmo revisor · **complementa** (P2 anteriores resolvidos; 1 P3 de código) · [parecer](../field-notes/2026-12-02-reconferencia-melhorias-seed.md). Reanálise: complementos aceitos; nada discordado nesta rodada. Ao aceitar: incorporar os limites à Decisão e atualizar o Resumo.
+- 2026-12-03 · revisor externo (Codex Desktop, GPT-6) · **ratifica** · [parecer](../field-notes/2026-12-03-revisao-geral-codex-desktop-gpt-6.md)
+- 2026-12-03 · revisor externo (OpenCode, Muse Wonder) · **complementa** · [parecer](../field-notes/2026-12-03-revisao-geral-opencode-muse-wonder.md)
+- Reanálise do autor: o complemento só lembra que os acréscimos dependem do dono.
 
 ## Resumo
 

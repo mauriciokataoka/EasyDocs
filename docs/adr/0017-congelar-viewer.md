@@ -27,6 +27,12 @@ O EasyDocs nasceu com dois produtos: o gerador de documentação (`seed/`) e o v
 
 A compatibilidade citada nas Consequências deixou de valer com a [ADR 0019](0019-seed-prd-compilado-roadmap-por-item.md): sobre o `docs/ROADMAP.md` gerado, o parser do viewer não encontra nenhum item. Se for reativado, precisa ler `docs/roadmap/`.
 
+## Revisões
+
+- 2026-12-03 · revisor externo (Codex Desktop, GPT-6) · **ratifica** · [parecer](../field-notes/2026-12-03-revisao-geral-codex-desktop-gpt-6.md)
+- 2026-12-03 · revisor externo (OpenCode, Muse Wonder) · **complementa** · [parecer](../field-notes/2026-12-03-revisao-geral-opencode-muse-wonder.md)
+- Reanálise do autor: fixture pública do visualizador fica para quando houver trabalho autorizado no pacote congelado.
+
 ## Resumo
 
 O visualizador (`packages/vscode`) está congelado desde 2026-10-15: o código é mantido e seus testes rodam no `check`, sem desenvolvimento novo até decisão do dono.
