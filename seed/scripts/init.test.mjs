@@ -208,3 +208,26 @@ test("init: .git vazio fora de qualquer repositório é completado", opcao, (t) 
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.equal(git(dir, "log", "--format=%s"), "docs: inicia o projeto");
 });
+
+test("init para sem alterar: .git corrompido que ainda guarda histórico", opcao, (t) => {
+  const { dir } = copia(t);
+  git(dir, "init", "-q", "-b", "main");
+  fs.writeFileSync(path.join(dir, "app.js"), "x");
+  git(dir, "add", "app.js");
+  git(dir, "commit", "-qm", "feat: app");
+  const antes = git(dir, "rev-parse", "main");
+  const head = path.join(dir, ".git/HEAD");
+  fs.rmSync(head);
+  fs.rmSync(path.join(dir, "app.js"));
+  const r = roda(dir, "init.mjs");
+  assert.equal(r.status, 1, r.stdout);
+  assert.match(r.stderr, /git não reconhece/);
+  assert.equal(fs.existsSync(head), false);
+  assert.equal(fs.readFileSync(path.join(dir, ".git/refs/heads/main"), "utf8").trim(), antes);
+});
+
+test("init para sem alterar: pasta com o título do modelo como nome", opcao, (t) => {
+  const { dir } = copia(t, "Nome do projeto");
+  assert.match(roda(dir, "init.mjs").stderr, /nome do modelo/);
+  assert.equal(fs.existsSync(path.join(dir, ".git")), false);
+});

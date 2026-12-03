@@ -38,6 +38,9 @@ const real = (p) => fs.realpathSync.native(p);
 // nada é alterado antes de todas as conferências
 const topo = tenta("rev-parse", "--show-toplevel");
 if (topo !== null && real(topo) !== real(root)) die(`esta pasta está dentro de outro repositório git (${topo}): copie a semente para fora dele. Nada foi alterado.`);
+// um .git com conteúdo que o git não reconhece pode guardar histórico: "completar" commitaria por cima
+const dotGit = path.join(root, ".git");
+if (topo === null && fs.existsSync(dotGit) && !(fs.statSync(dotGit).isDirectory() && !fs.readdirSync(dotGit).length)) die("há um .git que o git não reconhece. Nada foi alterado: confira com o dono antes.");
 // qualquer ref conta: com o HEAD numa branch sem commit, o commit do init cairia sobre o histórico de outra
 const temCommit = topo !== null && Boolean(tenta("rev-list", "-n", "1", "--all"));
 // iniciado = commit atual com a semente e já com o nome do projeto (um commit à mão antes do init não conta)
@@ -46,7 +49,7 @@ const iniciado = temCommit && tenta("cat-file", "-e", "HEAD:AGENTS.md") !== null
 if (!iniciado) {
   const parar = (m) => die(`${m} Nada foi alterado: confira com o dono antes.`);
   if (temCommit) parar("este repositório já tem commits e não é um projeto iniciado pela semente.");
-  if (path.basename(root) === "seed") parar("a pasta ainda se chama seed: renomeie com o nome do projeto.");
+  if (["seed", "Nome do projeto"].includes(path.basename(root))) parar("a pasta ainda tem o nome do modelo: renomeie com o nome do projeto.");
   const faltam = ENTREGUES.filter((f) => !existe(f));
   if (faltam.length) parar(`cópia incompleta (copie a pasta inteira, inclusive os arquivos ocultos): falta ${faltam.join(", ")}.`);
   const conhecidos = new Set([...ENTREGUES, ...OPCIONAIS]);
