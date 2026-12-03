@@ -32,3 +32,7 @@ Alternativas rejeitadas:
 - Pre-commit hook garante que commits não violam a convenção
 - Linter leve e universal (regex)
 - Requer configuração de pre-commit hook nos projetos
+
+## Resumo
+
+O `check` valida a rastreabilidade código↔docs: toda entidade pública tem uma tag `@ADR`, `@PRD` ou `@ROADMAP` (no cabeçalho do arquivo ou acima dela) e a referência tem de existir. Escopo padrão `src/`, ajustável em `.taglintrc`.

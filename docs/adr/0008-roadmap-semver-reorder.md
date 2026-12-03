@@ -28,3 +28,7 @@ Algoritmo de mapeamento ordem→SemVer:
 - Acopla a **ordem das tarefas à SemVer**, justificando a presença de versão no ROADMAP (não é decoração: é a posição que gera o número).
 - Exige um **writer roundtrip** confiável (ADR 0005) para não corromper a formatação do `.md` ao reenumerar.
 - Mantém o `CHANGELOG` como espelho read-oriented das mesmas versões (ADR 0006).
+
+## Resumo
+
+Visualizador (congelado): arrastar um card recalcula a versão pela posição, e item sem versão recebe a da posição; subitens não têm versão. No formato atual dos documentos a versão planejada vem do campo `Versão` de cada item.

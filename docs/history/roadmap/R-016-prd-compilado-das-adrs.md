@@ -1,5 +1,10 @@
 # R-016 — PRD compilado das ADRs
 
+- Estado: concluído
+- Data: 2026-12-02
+- Assunto: PRD, resumo, ADR, views, domínios
+
+
 ## Texto original
 
 - **R-016 — PRD compilado das ADRs** · Estado: planejado, aguardando o dono aprovar a proposta (I0)

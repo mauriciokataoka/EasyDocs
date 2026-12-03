@@ -1,5 +1,10 @@
 # R-001 — Release da metodologia (v0.3.0) e tags faltantes
 
+- Estado: concluído
+- Data: 2026-10-15
+- Assunto: release, tags, semver, v0.3.0, push
+
+
 **Estado final:** concluído em 2026-10-15
 
 ## Texto original (preservado)

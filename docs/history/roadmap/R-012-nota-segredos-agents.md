@@ -1,5 +1,10 @@
 # R-012 — Nota de "sem build/segredos" no `AGENTS.md` (spec agents.md)
 
+- Estado: concluído
+- Data: 2026-10-15
+- Assunto: segredos, credenciais, agents.md, i2
+
+
 **Estado final:** concluído em 2026-10-15
 
 ## Texto original (preservado)

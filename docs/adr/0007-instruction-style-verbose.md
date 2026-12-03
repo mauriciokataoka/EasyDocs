@@ -3,7 +3,7 @@ Modelo Nygard para decisões de arquitetura. *Status · Contexto · Decisão · 
 # ADR 0007 — Estilo das instruções do agente: verboso, sem símbolos ambíguos, com exemplos
 
 - Status: accepted
-- Domínio: protocol
+- Domínio: product
 
 ## Contexto
 Diferentes modelos de LLM seguem o `AGENTS.md` com variância grande de comportamento. O estilo atual é denso e abreviado (setas `->`, siglas `I0/I1/I2`, marcadores `(views)`/`(proposed)`, frases curtas) e parece enviesado ao modelo que o criou (Claude Opus): modelos de outra arquitetura/tamanho deixam cair passos implícitos ou interpretam símbolos de forma inconsistente.
@@ -27,3 +27,7 @@ Por outro lado, o objetivo original era manter o `AGENTS.md` **o mais enxuto pos
   - Retrabalho para reescrever `AGENTS.md`/`SCAFFOLD.md` (raiz + `seed/`).
   - Exige **validação cross-modelo** (testar em ≥2 modelos) para confirmar ganho — sem isso, é só palpite.
 - **Dependência:** a reescrita deve ser piloto em `seed/` (template enviado a terceiros) antes de tocar no root.
+
+## Resumo
+
+As instruções entregues ao agente são enxutas, em linguagem natural sem símbolos ambíguos, distinguem DEVE de DEVERIA, trazem glossário e poucos exemplos. Quem registra um afazer escreve de forma verbosa e sem lacunas, para o próximo agente não precisar supor. Idioma canônico: português do Brasil.

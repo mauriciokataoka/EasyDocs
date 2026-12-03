@@ -1,5 +1,10 @@
 # R-008 — Validar tags `@ADR/@PRD/@ROADMAP` no `check`
 
+- Estado: concluído
+- Data: 2026-10-15
+- Assunto: tags, rastreabilidade, check, adr 0012, lint
+
+
 **Estado final:** concluído em 2026-10-15
 
 ## Texto original (preservado)

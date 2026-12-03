@@ -21,3 +21,7 @@ O visualizador precisa rodar tanto no VSCode quanto em HTML sem duplicar lógica
 - Lógica de parsing única, reusada pela casca VSCode (webview).
 - `node-fs`/`host-fs` isola acesso a arquivos para o ambiente VSCode.
 - Código existente (Planner) **não validado em execução** — decidir *reaproveitar vs reescrever* no momento de implementar (ver ROADMAP).
+
+## Resumo
+
+Visualizador (congelado): núcleo compartilhado de parsers e modelo em `src/core`, apresentação em `src/ui` e host VSCode em `src/vscode`, com build por esbuild.

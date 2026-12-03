@@ -1,7 +1,7 @@
 # ADR 0019 — Seed: PRD compilado das ADRs, um arquivo por item do ROADMAP, reserva de números
 
 - Status: accepted
-- Domínio: protocol
+- Domínio: product
 
 ## Contexto
 Num projeto derivado do seed, o PRD escrito à mão ficava desatualizado, o ROADMAP único cresceu sem arquivamento ([medições](../field-notes/2026-12-02-evolucao-roadmap-derivado.md)), agentes em paralelo repetiam números, e o seed falhava no Windows e na publicação de tags pela nuvem. Decisão do dono em 2026-12-02.
@@ -16,8 +16,17 @@ Vale para o `seed/` (projetos novos):
 
 O próprio EasyDocs continua no formato anterior, com cópia dos scripts antigos em `scripts/`, até decisão do dono (R-018). Substitui para o seed as ADRs 0014 (formato do ROADMAP) e 0018 (views).
 
+## Emenda de 2026-12-02: o EasyDocs migrou
+Aprovado pelo dono em 2026-12-02: o EasyDocs passa a usar o mesmo formato, rodando os scripts direto de `seed/scripts/`. O domínio `protocol` deixa de existir também aqui; como o produto do EasyDocs é a metodologia entregue pelo seed, as decisões sobre ela passaram a `product`. A versão anterior do último parágrafo da Decisão fica sem efeito.
+
 ## Alternativas
 Copiar o script do projeto derivado (resume cortando o início da Decisão). Manter ARCHITECTURE/DESIGN (três arquivos para a mesma informação). Scripts que aceitam os dois formatos (mais código e ambiguidade).
 
 ## Consequências
+O visualizador congelado ([ADR 0017](0017-congelar-viewer.md)) ainda lê um ROADMAP único; no formato novo ele mostra só o índice gerado. Se for reativado, precisa ler `docs/roadmap/`.
+
 Projetos existentes não migram sozinhos. A versão deixa de vir da posição do card e passa a ser o campo `Versão` do item.
+
+## Resumo
+
+O seed gera `docs/PRD.md` a partir do Resumo das ADRs aceitas (domínios `product`, `design`, `architecture`; ADR só sobre o produto), mantém um arquivo por item do ROADMAP com índices gerados e arquivamento automático, reserva números com `new.mjs`, usa LF e o mesmo `check` em todo ambiente, exige `scripts/test.mjs` quando há código e tenta a API do GitHub quando o push de tag é recusado. O EasyDocs usa o mesmo formato.

@@ -22,3 +22,7 @@ A navegação precisa ser rápida (busca, reordenação, visão por versão) sem
 - Navegação por versão/cards reduz tempo de localização.
 - ROADMAP editável por arraste aproxima doc de quadro visual.
 - Pastas virtuais ligam diretamente ao modelo de ADRs tagueados por domínio.
+
+## Resumo
+
+Visualizador (congelado): descobre os docs na pasta, organiza por versão em cards com busca e árvore, e expõe ADRs por status; ROADMAP editável por arraste.

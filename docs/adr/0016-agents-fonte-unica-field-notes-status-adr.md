@@ -3,7 +3,7 @@ Modelo Nygard para decisões de arquitetura. *Status · Contexto · Decisão · 
 # ADR 0016 — `AGENTS.md` como fonte normativa única, `field-notes/` e status de ADR
 
 - Status: accepted
-- Domínio: protocol
+- Domínio: product
 
 ## Contexto
 O ArchiveGuard separa o protocolo (`AGENTS.md`, curto) da metodologia (`docs/DOCUMENTATION.md`, 321 linhas) e manda ler a segunda "integralmente" antes de tocar em docs — uma indireção que, na prática, é sempre lida. Além disso há evidências de uso/validação sem lugar próprio (misturadas a ADRs, ROADMAP e TESTING) e status de ADR inconsistentes aqui (`active` × `accepted`).
@@ -23,3 +23,7 @@ O ArchiveGuard separa o protocolo (`AGENTS.md`, curto) da metodologia (`docs/DOC
 - `AGENTS.md` maior (custo aceito pelo dono).
 - Um tipo de documento novo (`field-notes`), criado vazio pelo SCAFFOLD.
 - ADRs antigas migram `active`→`accepted`.
+
+## Resumo
+
+`AGENTS.md` é a única fonte das regras. Evidências datadas e imutáveis ficam em `docs/field-notes/`. ADR tem status `proposed`, `accepted`, `superseded` ou `deprecated` e nunca é apagada. O estado vive nas docs: antes de trocar de sessão ou máquina, commit e push.

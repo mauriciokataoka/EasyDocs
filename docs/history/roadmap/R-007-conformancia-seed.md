@@ -1,5 +1,10 @@
 # R-007 — Reexecutar a conformância com o `seed/AGENTS.md` novo
 
+- Estado: concluído
+- Data: 2026-10-15
+- Assunto: conformância, modelos, codex, opus, opencode, seed, agents
+
+
 **Estado final:** concluído em 2026-10-15 (com ressalva: DeepSeek e Kimi na variante de 2 arquivos não executados por indisponibilidade do provedor)
 
 ## Texto original (preservado)

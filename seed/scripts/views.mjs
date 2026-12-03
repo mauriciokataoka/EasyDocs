@@ -5,6 +5,7 @@
 // Uso: node scripts/views.mjs [--check]   (na raiz do projeto; --check não escreve, só reprova)
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { STATUS, DOMINIOS, ESTADOS, ENCERRADOS, ler, campo, lerAdrs, lerItens } from "./lib.mjs";
 
 const root = process.cwd();
@@ -13,17 +14,20 @@ const docs = path.join(root, "docs");
 const RESUMO_MAX = 800;
 const erros = [];
 const rel = (f) => path.relative(root, f).split(path.sep).join("/");
+// caminho do próprio script visto da raiz (num projeto gerado é scripts/views.mjs; no EasyDocs, seed/scripts/)
+const proprio = rel(fileURLToPath(import.meta.url));
+const EU = proprio.startsWith("..") || path.isAbsolute(proprio) ? "scripts/views.mjs" : proprio;
 const hoje = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 // links relativos escritos a partir de `de` passam a valer a partir de `para`
 const rebase = (md, de, para, arquivo) => (arquivo ? md.replace(/\]\(#/g, `](${path.basename(arquivo)}#`) : md).replace(/\]\(([^)\s#]+)(#[^)\s]*)?\)/g, (m, p, h = "") =>
   /^([a-z][a-z0-9+.-]*:|\/)/i.test(p) ? m : `](${path.relative(para, path.resolve(de, p)).split(path.sep).join("/")}${h})`);
 const celula = (s) => s.replace(/\|/g, "\\|");
-const aviso = (fonte) => `> Arquivo gerado por \`scripts/views.mjs\` a partir das fontes: ${fonte}. **Não edite**: altere a fonte e rode \`node scripts/views.mjs\`.`;
+const aviso = (fonte) => `> Arquivo gerado por \`${EU}\` a partir das fontes: ${fonte}. **Não edite**: altere a fonte e rode \`node ${EU}\`.`;
 
 function gravar(f, conteudo) {
   const atual = fs.existsSync(f) ? ler(f) : null;
   if (atual === conteudo) return;
-  if (so) erros.push(`${rel(f)} desatualizado — rode: node scripts/views.mjs`);
+  if (so) erros.push(`${rel(f)} desatualizado — rode: node ${EU}`);
   else { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, conteudo); console.log(`gerado ${rel(f)}`); }
 }
 
@@ -60,7 +64,7 @@ for (const i of lerItens(root, "docs/roadmap")) {
   if (!ESTADOS.includes(i.estado)) { erros.push(`${rel(i.f)}: Estado "${i.estado}" inválido (${ESTADOS.join(" | ")})`); continue; }
   for (const s of ["Objetivo", "Escopo", "Validação"]) if (!new RegExp(`^## ${s}`, "m").test(i.texto)) erros.push(`${rel(i.f)}: falta a seção "## ${s}"`);
   if (!ENCERRADOS.includes(i.estado)) continue;
-  if (so) { erros.push(`${rel(i.f)}: item ${i.estado} ainda no ROADMAP — rode: node scripts/views.mjs`); continue; }
+  if (so) { erros.push(`${rel(i.f)}: item ${i.estado} ainda no ROADMAP — rode: node ${EU}`); continue; }
   const destino = path.join(pHist, i.n);
   if (fs.existsSync(destino)) { erros.push(`${rel(destino)} já existe — ${i.id} não pode ser reutilizado`); continue; }
   let t = rebase(i.texto, pAtivos, pHist);

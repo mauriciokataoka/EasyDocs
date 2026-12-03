@@ -22,3 +22,7 @@ O EasyDocs nasceu com dois produtos: o gerador de documentação (`seed/`) e o v
 - O foco do EasyDocs passa a ser o **gerador/metodologia** (`seed/`).
 - O formato do ROADMAP (ADR 0014) continua compatível com o parser do viewer, para uma eventual retomada.
 - Há código sem evolução no repositório; o custo é só o dos seus testes no `check`.
+
+## Resumo
+
+O visualizador (`packages/vscode`) está congelado desde 2026-10-15: o código é mantido e seus testes rodam no `check`, sem desenvolvimento novo até decisão do dono.

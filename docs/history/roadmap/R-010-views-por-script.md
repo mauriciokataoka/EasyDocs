@@ -1,5 +1,10 @@
 # R-010 — Decidir ARCHITECTURE/DESIGN: views virtuais × arquivos materializados
 
+- Estado: concluído
+- Data: 2026-10-15
+- Assunto: architecture, design, views, script, adr 0018
+
+
 **Estado final:** concluído em 2026-10-15 (decisão do dono; implementação em R-013)
 
 ## Texto original (preservado)

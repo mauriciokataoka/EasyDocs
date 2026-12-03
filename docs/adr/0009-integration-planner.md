@@ -18,3 +18,7 @@ O EasyDocs nasceu como gerador de documentação orientada a agente; o projeto P
 - Histórico do Planner não preservado como branch; a partir daqui tudo é commitado no EasyDocs.
 - `docs(example)/` (fixture dos testes do core) é mantido em `packages/vscode/` para os testes automatizados.
 - Encerra os itens I0 de fusão do ROADMAP.
+
+## Resumo
+
+O visualizador vive em `packages/vscode/`, no mesmo repositório do gerador, com versão única para o produto e histórico de versões em um só CHANGELOG.

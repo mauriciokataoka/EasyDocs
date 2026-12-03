@@ -152,3 +152,12 @@ test("pre-commit: arquiva no mesmo commit e recusa commit parcial", () => {
   assert.match(sh("git", "ls-files"), /docs\/history\/roadmap\/R-001-um\.md/);
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+test("views: o aviso dos gerados cita o caminho real do script", () => {
+  const p = projeto();
+  for (const n of ["views.mjs", "lib.mjs"]) p.put(`ferramentas/${n}`, fs.readFileSync(script(n), "utf8"));
+  p.put("docs/adr/0001-a.md", adr("0001", "accepted", "ok"));
+  const r = spawnSync(process.execPath, [path.join(fs.realpathSync(p.dir), "ferramentas/views.mjs")], { cwd: fs.realpathSync(p.dir), encoding: "utf8" });
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(p.get("docs/PRD.md"), /rode `node ferramentas\/views\.mjs`/);
+});

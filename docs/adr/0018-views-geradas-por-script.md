@@ -2,7 +2,7 @@ Modelo Nygard para decisões de arquitetura. *Status · Contexto · Decisão · 
 
 # ADR 0018 — ARCHITECTURE e DESIGN geradas por script a partir das ADRs
 
-- Status: accepted
+- Status: superseded (pela [ADR 0019](0019-seed-prd-compilado-roadmap-por-item.md): saem ARCHITECTURE e DESIGN)
 - Domínio: architecture
 
 ## Contexto

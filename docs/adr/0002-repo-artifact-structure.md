@@ -27,3 +27,7 @@ Convenções: ADR Nygard (adr.github.io), Keep a Changelog + SemVer, Conventiona
 - Estrutura previsível e agnóstica a stack.
 - `seed/` desacoplado permite reuso como template.
 - `docs/history/` fora do grafo evita poluição de navegação.
+
+## Resumo
+
+O repositório é o próprio gerador: `seed/` é o entregável que se copia para um projeto novo (não se executa aqui); a raiz usa o mesmo método, com os scripts de `seed/scripts/`. Docs canônicas em `docs/` (PRD e índices gerados, ADRs, um arquivo por item do ROADMAP, CHANGELOG, field-notes, history).

@@ -1,3 +1,5 @@
 #!/usr/bin/env bash
 # Portão local (ADR 0015). Ativar: npm run hooks
+# RESERVA_DOCS: seed/scripts/new.mjs envia um commit só de docs, já validado em worktree próprio.
+[ "$RESERVA_DOCS" = "1" ] && exit 0
 cd "$(git rev-parse --show-toplevel)" && exec npm run check

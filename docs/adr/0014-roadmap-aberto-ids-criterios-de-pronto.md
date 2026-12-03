@@ -3,7 +3,7 @@ Modelo Nygard para decisões de arquitetura. *Status · Contexto · Decisão · 
 # ADR 0014 — ROADMAP só aberto, IDs permanentes, critérios de pronto e evidência
 
 - Status: accepted
-- Domínio: protocol
+- Domínio: product
 
 ## Contexto
 O ROADMAP do EasyDocs era um checklist que acumulava `[x]`, misturando feito e aberto, sem identificadores estáveis. A documentação do ArchiveGuard (2026-10, `docs/DOCUMENTATION.md`) resolveu isso com roadmap só de trabalho aberto, arquivo de concluídos, IDs `R-XXX`, critérios de pronto e regras de evidência — mas ficou pesada (a própria auditoria dele aponta metodologia maior que PRD+API+ARCHITECTURE) e deixou itens virarem diário. O EasyDocs é genérico: adota o mecanismo, com rigor **conforme aplicável** ao escopo e risco de cada item (decisão do dono, 2026-10-15).
@@ -29,3 +29,7 @@ O ROADMAP do EasyDocs era um checklist que acumulava `[x]`, misturando feito e a
 - IDs estáveis sobrevivem a reordenação por arraste (a versão muda, o ID não).
 - Custo: disciplina de arquivar a cada conclusão; o arquivo cresce em **muitos arquivos pequenos, indexados** (sem arquivos grandes).
 - O viewer lê o novo ROADMAP sem mudança de código (bullets de topo = cards; linhas indentadas = corpo).
+
+## Resumo
+
+O ROADMAP guarda só trabalho aberto; item encerrado é arquivado íntegro, com resultado e evidências. IDs `R-NNN` são permanentes e nunca reutilizados. Pronto para revisão não é concluído: concluir exige `check`, demonstração e revisão independente por agente, sem o dono como portão. Evidência é honesta: parcial nunca conta como aprovação. O formato atual do item está na [ADR 0019](0019-seed-prd-compilado-roadmap-por-item.md).

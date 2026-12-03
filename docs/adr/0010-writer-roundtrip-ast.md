@@ -25,3 +25,7 @@ Alternativas rejeitadas:
 - Dependência de `remark`/`unified` (ecossistema maduro, padrão da indústria)
 - Diff no git fica limpo (só muda o que foi alterado, não formatação)
 - Implementação mais robusta que regex, menos complexa que diff-based
+
+## Resumo
+
+Visualizador (congelado): a escrita de volta no Markdown é feita por AST (`remark`/`unified`), alterando só os nós necessários para preservar a formatação.

@@ -1,5 +1,10 @@
 # R-009 — Ratificar ou rejeitar o estilo verboso do seed
 
+- Estado: concluído
+- Data: 2026-10-15
+- Assunto: adr 0007, estilo, seed, agents
+
+
 **Estado final:** concluído (decisão do dono, 2026-10-15)
 
 ## Texto original (preservado)

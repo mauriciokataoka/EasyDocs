@@ -24,3 +24,7 @@ Links externos só em `http(s)`. Nenhum `[[ ]]`. O `scripts/check.mjs` valida li
 - Navegação funciona em GitHub, VSCode, viewer e agentes sem plugin.
 - Perde-se a robustez a renomeação dos wikilinks; mitigada por IDs estáveis (forma 3) e pela validação de links no `check`.
 - Migração (executada em 2026-10-15): converter `[[ ]]` em `docs/`, `README`, `seed/`, `AGENTS.md` (raiz e seed); remover a regra "Formato Obsidian"; checar se `packages/vscode` depende de `[[ ]]`. Alterar o `AGENTS.md` é I2 (aprovado pelo dono em 2026-10-15).
+
+## Resumo
+
+Referências usam link Markdown relativo entre documentos (com âncora de seção), link para código com linha quando útil, e identificadores estáveis em texto (`R-004`, `ADR-0008`). Sem `[[wikilinks]]`. O `check` valida links e âncoras.

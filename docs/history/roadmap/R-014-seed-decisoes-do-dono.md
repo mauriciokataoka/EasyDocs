@@ -1,5 +1,10 @@
 # R-014 — Atualizar o seed: itens já decididos pelo dono
 
+- Estado: concluído
+- Data: 2026-12-02
+- Assunto: seed, revisão independente, CLAUDE.md, percurso, publicação
+
+
 ## Texto original
 
 - **R-014 — Atualizar o seed: itens já decididos pelo dono** · Estado: planejado

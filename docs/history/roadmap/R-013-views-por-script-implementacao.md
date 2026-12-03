@@ -1,5 +1,10 @@
 # R-013 — Gerar `ARCHITECTURE.md` e `DESIGN.md` por script
 
+- Estado: concluído
+- Data: 2026-10-15
+- Assunto: views, architecture, design, script, adr 0018
+
+
 **Estado final:** concluído em 2026-10-15
 
 ## Texto original (preservado)

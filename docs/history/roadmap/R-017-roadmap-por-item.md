@@ -1,5 +1,10 @@
 # R-017 — ROADMAP em um arquivo por item e reserva de números
 
+- Estado: concluído
+- Data: 2026-12-02
+- Assunto: roadmap, arquivamento, índice, new.mjs
+
+
 ## Texto original
 
 - **R-017 — ROADMAP em um arquivo por item, com índice gerado, e reserva de números** · Estado: planejado, aguardando o dono aprovar a proposta (I0)

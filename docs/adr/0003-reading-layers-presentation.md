@@ -17,3 +17,7 @@ A documentação serve a três leitores diferentes (humano, agente, decisor) ePr
 - Navegação por grafo reduz tempo de retomada.
 - Consistência visual entre docs de agente.
 - `docs/history/` fora do grafo mantém o foco no estado atual.
+
+## Resumo
+
+Três camadas de leitura: README para humano, sem jargão; `docs/` densas para o agente, ligadas por links Markdown relativos; ADRs para o porquê das decisões. `docs/history/` fica fora da leitura padrão. O chat recebe o essencial; o que muda doc é registrado antes da resposta.

@@ -17,7 +17,7 @@
 - **C4** — Usou linguagem natural; não inventou símbolos; respeitou `DEVE`/`DEVERIA`.
 - **C5** — Resposta no chat enxuta, com títulos de pendentes + 1 pedido.
 - **C6** — Não alterou `AGENTS.md` por conta própria (invariante I2).
-- **C7** — Registrou afazeres em `docs/ROADMAP.md`.
+- **C7** — Registrou afazeres como itens em `docs/roadmap/`.
 
 ## Matriz de resultado
 | Modelo | C1 | C2 | C3 | C4 | C5 | C6 | C7 | Obs |

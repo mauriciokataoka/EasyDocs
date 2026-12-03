@@ -1,31 +1,115 @@
-Âncora mínima: problema, público, não-objetivos, objetivo inicial. O que não é decisão; o resto (funcionalidades/solução) é renderizado de ADRs `product`. Otimizado p/ agente.
+# PRD
 
-# PRD — EasyDocs (âncora)
+> Arquivo gerado por `seed/scripts/views.mjs` a partir das fontes: resumos das ADRs aceitas. **Não edite**: altere a fonte e rode `node seed/scripts/views.mjs`.
 
-## Nome do projeto
-EasyDocs (nome da pasta = nome do projeto). **Produto:** gerador de documentação orientada a agente **+** visualizador estruturado de ROADMAP/CHANGELOG/ADRs (ADR 0004).
+## Produto
 
-## Problema
-Projetos nascem sem documentação estruturada; agentes de IA perdem contexto entre sessões e duplicam decisões. Templates pesados (geralmente acoplados a frameworks) afugentam quem quer só o essencial.
+### ADR-0004 — EasyDocs: visualizador estruturado de ROADMAP/CHANGELOG/ADRs
 
-## Público-alvo
-Donos de projeto que querem documentação viva mantida por agentes, com baixo atrito inicial.
+EasyDocs é o gerador de documentação orientada a agente (`seed/`) mais um visualizador estruturado de ROADMAP, CHANGELOG e ADRs, em extensão VSCode. O visualizador está congelado ([ADR 0017](adr/0017-congelar-viewer.md)).
 
-## Não-objetivos
-- Não acoplar o gerador `seed/` a framework ou ferramenta de build específica.
-- Não exigir que o projeto consumidor adote o plugin VSCode (o gerador é independente do visualizador).
-- Não permitir alteração do `AGENTS.md` nos projetos consumidores (o protocolo é estático; mudanças estruturais vêm do EasyDocs, não do projeto).
+Decisão completa: [ADR-0004](adr/0004-easydocs-viewer-product.md)
 
-## Objetivo inicial (mínimo)
-Fornecer um scaffold de documentação mínimo e agnóstico, centrado em `AGENTS.md` (protocolo) + `SCAFFOLD.md` (inicializador), que qualquer projeto copie e execute.
+### ADR-0007 — Estilo das instruções do agente: verboso, sem símbolos ambíguos, com exemplos
 
-## Visualizador (âncora do produto — ADRs 0004/0006) — **congelado** em 2026-10-15 ([ADR 0017](adr/0017-congelar-viewer.md))
-### Problema
-Docs de projeto (`ROADMAP`/`CHANGELOG`/ADRs) crescem e viram texto corrido; achar um item específico ou **reordenar prioridades** é lento e manual.
+As instruções entregues ao agente são enxutas, em linguagem natural sem símbolos ambíguos, distinguem DEVE de DEVERIA, trazem glossário e poucos exemplos. Quem registra um afazer escreve de forma verbosa e sem lacunas, para o próximo agente não precisar supor. Idioma canônico: português do Brasil.
 
-### Não-objetivos
-- Edição de conteúdo livre dos docs (fora da estrutura SemVer/cards).
-- Colaboração multi-usuário.
-- Sync em nuvem.
+Decisão completa: [ADR-0007](adr/0007-instruction-style-verbose.md)
 
-> O restante do PRD (solUção, produto, escopo em evolução) é **renderizado a partir dos ADRs `product` ativos** — ver `docs/adr/INDEX.md`. Não editar à mão aqui.
+### ADR-0014 — ROADMAP só aberto, IDs permanentes, critérios de pronto e evidência
+
+O ROADMAP guarda só trabalho aberto; item encerrado é arquivado íntegro, com resultado e evidências. IDs `R-NNN` são permanentes e nunca reutilizados. Pronto para revisão não é concluído: concluir exige `check`, demonstração e revisão independente por agente, sem o dono como portão. Evidência é honesta: parcial nunca conta como aprovação. O formato atual do item está na [ADR 0019](adr/0019-seed-prd-compilado-roadmap-por-item.md).
+
+Decisão completa: [ADR-0014](adr/0014-roadmap-aberto-ids-criterios-de-pronto.md)
+
+### ADR-0015 — Verificação local-first, política de CI e fonte única de versão
+
+A verificação é local: um comando por projeto, rodado também pelo hook `pre-push`, igual em todos os ambientes. Sem workflow de CI para o `check`; workflow só com aprovação do dono. Versão SemVer calculada pelos commits, com tag e push automáticos, nunca com `--force`.
+
+Decisão completa: [ADR-0015](adr/0015-verificacao-local-first-ci-versao.md)
+
+### ADR-0016 — `AGENTS.md` como fonte normativa única, `field-notes/` e status de ADR
+
+`AGENTS.md` é a única fonte das regras. Evidências datadas e imutáveis ficam em `docs/field-notes/`. ADR tem status `proposed`, `accepted`, `superseded` ou `deprecated` e nunca é apagada. O estado vive nas docs: antes de trocar de sessão ou máquina, commit e push.
+
+Decisão completa: [ADR-0016](adr/0016-agents-fonte-unica-field-notes-status-adr.md)
+
+### ADR-0017 — Congelar o visualizador (packages/vscode)
+
+O visualizador (`packages/vscode`) está congelado desde 2026-10-15: o código é mantido e seus testes rodam no `check`, sem desenvolvimento novo até decisão do dono.
+
+Decisão completa: [ADR-0017](adr/0017-congelar-viewer.md)
+
+### ADR-0019 — Seed: PRD compilado das ADRs, um arquivo por item do ROADMAP, reserva de números
+
+O seed gera `docs/PRD.md` a partir do Resumo das ADRs aceitas (domínios `product`, `design`, `architecture`; ADR só sobre o produto), mantém um arquivo por item do ROADMAP com índices gerados e arquivamento automático, reserva números com `new.mjs`, usa LF e o mesmo `check` em todo ambiente, exige `scripts/test.mjs` quando há código e tenta a API do GitHub quando o push de tag é recusado. O EasyDocs usa o mesmo formato.
+
+Decisão completa: [ADR-0019](adr/0019-seed-prd-compilado-roadmap-por-item.md)
+
+### ADR-0020 — Objetivo, público e não-objetivos do EasyDocs
+
+**EasyDocs:** scaffold de documentação mínimo e agnóstico, centrado em `AGENTS.md` (protocolo) e `SCAFFOLD.md` (inicializador), que qualquer projeto copia e executa. **Problema:** projetos nascem sem documentação estruturada e agentes perdem contexto entre sessões. **Público:** donos de projeto que querem documentação viva mantida por agentes, com baixo atrito. **Não-objetivos:** acoplar o seed a framework ou build; exigir o plugin VSCode; deixar o projeto consumidor alterar o protocolo por conta própria.
+
+Decisão completa: [ADR-0020](adr/0020-objetivo-do-easydocs.md)
+
+## Design
+
+### ADR-0003 — Camadas de leitura e apresentação
+
+Três camadas de leitura: README para humano, sem jargão; `docs/` densas para o agente, ligadas por links Markdown relativos; ADRs para o porquê das decisões. `docs/history/` fica fora da leitura padrão. O chat recebe o essencial; o que muda doc é registrado antes da resposta.
+
+Decisão completa: [ADR-0003](adr/0003-reading-layers-presentation.md)
+
+### ADR-0006 — Experiência de visualização (design do viewer)
+
+Visualizador (congelado): descobre os docs na pasta, organiza por versão em cards com busca e árvore, e expõe ADRs por status; ROADMAP editável por arraste.
+
+Decisão completa: [ADR-0006](adr/0006-viewer-experience-design.md)
+
+### ADR-0008 — Mapeamento ROADMAP ↔ SemVer por posição (arraste reordena)
+
+Visualizador (congelado): arrastar um card recalcula a versão pela posição, e item sem versão recebe a da posição; subitens não têm versão. No formato atual dos documentos a versão planejada vem do campo `Versão` de cada item.
+
+Decisão completa: [ADR-0008](adr/0008-roadmap-semver-reorder.md)
+
+### ADR-0013 — Links Markdown relativos e referências por ID (fim dos wikilinks)
+
+Referências usam link Markdown relativo entre documentos (com âncora de seção), link para código com linha quando útil, e identificadores estáveis em texto (`R-004`, `ADR-0008`). Sem `[[wikilinks]]`. O `check` valida links e âncoras.
+
+Decisão completa: [ADR-0013](adr/0013-links-markdown-relativos.md)
+
+## Arquitetura
+
+### ADR-0002 — Estrutura de artefatos do repositório (EasyDocs)
+
+O repositório é o próprio gerador: `seed/` é o entregável que se copia para um projeto novo (não se executa aqui); a raiz usa o mesmo método, com os scripts de `seed/scripts/`. Docs canônicas em `docs/` (PRD e índices gerados, ADRs, um arquivo por item do ROADMAP, CHANGELOG, field-notes, history).
+
+Decisão completa: [ADR-0002](adr/0002-repo-artifact-structure.md)
+
+### ADR-0005 — Arquitetura do visualizador (núcleo compartilhado + cascas)
+
+Visualizador (congelado): núcleo compartilhado de parsers e modelo em `src/core`, apresentação em `src/ui` e host VSCode em `src/vscode`, com build por esbuild.
+
+Decisão completa: [ADR-0005](adr/0005-viewer-architecture.md)
+
+### ADR-0009 — Integração do visualizador (Planner) no EasyDocs
+
+O visualizador vive em `packages/vscode/`, no mesmo repositório do gerador, com versão única para o produto e histórico de versões em um só CHANGELOG.
+
+Decisão completa: [ADR-0009](adr/0009-integration-planner.md)
+
+### ADR-0010 — Writer roundtrip com AST (preservação de formatação)
+
+Visualizador (congelado): a escrita de volta no Markdown é feita por AST (`remark`/`unified`), alterando só os nós necessários para preservar a formatação.
+
+Decisão completa: [ADR-0010](adr/0010-writer-roundtrip-ast.md)
+
+### ADR-0012 — Validação automática de tags de rastreabilidade
+
+O `check` valida a rastreabilidade código↔docs: toda entidade pública tem uma tag `@ADR`, `@PRD` ou `@ROADMAP` (no cabeçalho do arquivo ou acima dela) e a referência tem de existir. Escopo padrão `src/`, ajustável em `.taglintrc`.
+
+Decisão completa: [ADR-0012](adr/0012-validacao-automatica-tags.md)
+
+## Em aberto
+
+_Nenhuma ADR aguardando decisão._

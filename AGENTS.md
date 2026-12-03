@@ -1,64 +1,106 @@
+
 # AGENTS.md
 
-> Segue a convenção [agents.md](https://agents.md). **Retomada:** leia este arquivo → [ROADMAP](docs/ROADMAP.md) (o que fazer) + [ADRs](docs/adr/INDEX.md) (porquês). **Este é o único lugar das regras normativas** (ADR 0016): não existe outro arquivo de metodologia. Todo o estado vive nas docs — um agente novo lê isto e continua.
+> Protocolo de instruções para agentes de coding, no formato aberto [agents.md](https://agents.md). Ao iniciar, leia este arquivo e retome o trabalho pelas docs citadas abaixo. No EasyDocs o produto é o próprio método: `seed/` é o entregável copiado para projetos novos, e este repositório segue o mesmo método rodando os scripts de `seed/scripts/`. Mudou uma regra que vale para os dois? Altere `seed/AGENTS.md` e este arquivo. Este é o ÚNICO lugar das regras normativas do projeto: não existe outro arquivo de metodologia.
 
-## Início
-- Se `SCAFFOLD.md` existir nesta pasta (não procurar aninhado): execute-o **1×**. Senão: siga o método.
-- Config do agente: se você tem um arquivo de config padrão (ex.: `CLAUDE.md`), **crie-o na 1ª execução** contendo **somente a importação** deste arquivo (`@AGENTS.md`). Ele é **versionado e vai para o remoto** (nunca no `.gitignore`) e não recebe regra, estado, rascunho nem memória: o que vale p/ o projeto mora aqui ou na doc canônica.
-- Antes de encerrar a sessão ou trocar de máquina: **commite e dê push** (automático, sem pedir aprovação). Trabalho não commitado ou sem push não existe para outro agente.
+## Glossário (siglas usadas neste arquivo)
+- **ADR** — Architecture Decision Record: registro de uma decisão, em `docs/adr/`, formato Nygard.
+- **SCAFFOLD** — arquivo `seed/SCAFFOLD.md` que cria a estrutura de docs de um projeto novo e depois se apaga.
+- **I0 / I1 / I2** — três invariantes do projeto (regras que não podem ser quebradas); ver seção Invariantes.
+- **R-NNN** — identificador permanente de um item do ROADMAP (ex.: `R-004`). Nunca muda e nunca é reutilizado.
+- **check** — o comando único de verificação do projeto (ver seção Verificação).
+- **DEVE** — regra obrigatória. **DEVERIA** — orientação recomendada, não obrigatória.
 
-## Mapa (docs canônicas em `docs/`; raiz só `AGENTS`+`README`; uma fonte por assunto)
-| Arquivo | Quando ler |
+## Início (o que fazer ao abrir este projeto)
+1. NÃO execute `seed/SCAFFOLD.md` nem trate `seed/` como projeto: ele só roda no projeto de destino.
+2. Siga o Método abaixo. Em todo clone ou ambiente novo (Windows, macOS ou nuvem), ative os hooks: `npm run hooks`.
+3. Na primeira execução, SE você (agente) usa um arquivo de configuração próprio (ex.: `CLAUDE.md`), crie-o contendo SOMENTE a importação deste arquivo (no `CLAUDE.md`, a linha `@AGENTS.md`). Esse arquivo DEVE ser versionado e enviado ao remoto: nunca o coloque no `.gitignore`. NÃO escreva nele regras, estado, rascunhos nem memória: tudo o que vale para o projeto mora no `AGENTS.md` ou na doc canônica.
+4. Antes de encerrar a sessão ou trocar de máquina, DEVE fazer commit de tudo e push, de forma automática, sem pedir aprovação. Trabalho não commitado ou sem push não existe para outro agente.
+
+## Mapa de documentos (onde ler o quê)
+Os documentos da raiz são apenas `AGENTS.md` e `README.md` (além do arquivo de configuração de agente que só importa o `AGENTS.md`). As docs canônicas ficam em `docs/`. Cada assunto tem uma única fonte; as outras docs apontam para ela, sem copiar o texto. Documento marcado como GERADO é escrito por `seed/scripts/views.mjs`: NÃO o edite.
+
+| Documento | Quando ler |
 |---|---|
-| [PRD](docs/PRD.md) | âncora mínima: problema, público, não-objetivos, objetivo inicial (não é decisão) |
-| [ARCHITECTURE](docs/ARCHITECTURE.md) · [DESIGN](docs/DESIGN.md) | **gerados** por `scripts/views.mjs` a partir das ADRs aceitas dos domínios `architecture`/`design`; **não editar** — ver [índice de ADRs](docs/adr/INDEX.md) |
-| [README](README.md) | visão p/ humano |
-| [ROADMAP](docs/ROADMAP.md) | **sempre, p/ retomar** — só trabalho aberto |
-| [ADRs](docs/adr/INDEX.md) | decisões e porquês — **sob demanda**; status no índice |
-| [CHANGELOG](docs/CHANGELOG.md) | histórico de versões |
-| [field-notes](docs/field-notes/INDEX.md) | evidências datadas de validação/uso (só se investigar) |
-| [history](docs/history/INDEX.md) | arquivado (roadmap concluído, decisões mortas) — fora da leitura padrão |
+| `docs/PRD.md` | GERADO: o que o produto é hoje, compilado dos resumos das ADRs aceitas. Ler para entender o produto. |
+| `README.md` | Visão para humano. |
+| `seed/` | O produto: `AGENTS.md`, `SCAFFOLD.md`, scripts e hooks entregues a projetos novos. |
+| `packages/vscode/` | Visualizador congelado (ADR-0017). |
+| `docs/CONFORMANCE.md` | Roteiro para testar o seed em vários modelos. |
+| `docs/ROADMAP.md` | GERADO: índice do trabalho aberto. Sempre ler para retomar; abra só o item que for tocar. |
+| `docs/roadmap/` | Um arquivo por item aberto (a fonte do ROADMAP). |
+| `docs/adr/INDEX.md` | GERADO: decisões e status. Leitura sob demanda. |
+| `docs/CHANGELOG.md` | O que foi feito, por versão. |
+| `docs/field-notes/INDEX.md` | Evidências datadas de validação, revisão e uso. Ler apenas ao investigar. |
+| `docs/history/INDEX.md` | Arquivado; `history/roadmap/INDEX.md` (GERADO) lista os itens encerrados. Fora da leitura padrão. |
 
-## Método
-- Iteração = brainstorm: questionar, checar consistência, digerir em detalhe **na doc** — o chat recebe só o essencial, nunca vazio de conteúdo útil.
-- **Resposta:** o definitivo/simples → responda já, curto. O que pede decisão ou altera doc → vira tópico. No chat: a resposta + os **títulos** dos pendentes + a **descrição de UM só** tópico (o mais importante × abrangência) + **um pedido**.
-- **Documentar é execução direta, sem pedir permissão**, de forma **objetiva** (≠ reduzida): **tópico = título + explicação**, nunca só o título. Autossuficiente p/ qualquer agente retomar.
-- **Persistência imediata:** doc/ROADMAP atualizados **antes** de responder no chat. O que **aguarda decisão do dono** entra no ROADMAP (ou ADR `proposed`) **antes** da pergunta; sai quando decidido. A cada iteração, revisar ROADMAP + ADRs `proposed`.
-- **Estado atual ≠ histórico:** docs canônicas = estado atual; o histórico fica em ADRs, field-notes e `docs/history/`. Não duplicar texto entre docs; apontar com link.
-- **Propor→aprovar→executar** = só p/ mudança **estrutural** (I0) ou p/ alterar **este arquivo** (I2). Atualizar **conteúdo** de PRD/README/ROADMAP em resposta direta a instrução do usuário é execução direta.
+## Método (como operar)
+- Cada iteração é um brainstorm: questione, confira a consistência e registre o resultado nas docs. O chat recebe apenas o essencial.
+- Responda o definitivo de forma curta e direta. O que pede uma decisão ou altera uma doc vira um tópico.
+- No chat, dê: a resposta, os títulos dos pendentes, a descrição de UM tópico (o mais importante por abrangência) e UM pedido.
+- Documentar é execução direta, sem pedir permissão. Escreva de forma objetiva: cada tópico tem título e explicação completa, nunca só o título.
+- Persistência imediata: atualize o item do ROADMAP ou a ADR ANTES de responder no chat. Exemplo: se uma decisão aguarda o dono, registre-a como ADR `proposed` antes de perguntar.
+- A cada iteração, revise `docs/ROADMAP.md` e a seção "Em aberto" do `docs/PRD.md`.
+- O agente cuida de três coisas: ADRs (o que foi decidido), itens do ROADMAP (o que falta) e CHANGELOG (o que foi feito). O PRD se atualiza sozinho.
+- Mudança estrutural (I0: novo artefato, termo, doc ou pasta) ou alteração deste arquivo (I2) DEVE seguir propor, aprovar, executar, com aprovação explícita do dono para I2.
 
-### Links e referências (ADR 0013)
-- Entre docs: link Markdown **relativo** `[ADR-0008](adr/0008-nome.md)`, com âncora p/ **seção** (`## título`) `[Método](AGENTS.md#método)` — itens do ROADMAP são bullets e **não têm âncora**: cite-os só por ID (`R-004`) ou linke `ROADMAP.md`; p/ código com linha `[x.ts](../src/x.ts#L10)`. **Sem `[[wikilinks]]`.**
-- Menção curta por **ID estável** em texto: `R-004`, `ADR-0008`. IDs nunca mudam nem são reutilizados.
+### Links e referências
+- Entre docs, use link Markdown relativo, por exemplo `[ADR-0008](adr/0008-nome.md)`, com âncora para uma SEÇÃO (título `##`), por exemplo `[Método](AGENTS.md#método)`. Cite itens do ROADMAP só pelo identificador (`R-004`): o arquivo muda de pasta ao ser encerrado e o link quebraria. Para código com linha: `[x.ts](../src/x.ts#L10)`.
+- NÃO use `[[wikilinks]]`: só funcionam em um aplicativo específico.
+- Para menção curta, use o identificador estável em texto: `R-004`, `ADR-0008`.
 
-### ADRs (ADR 0016)
-- Decisão significativa → `docs/adr/NNNN-titulo.md` (modelo [0000](docs/adr/0000-template.md): Status · Domínio · Contexto · Decisão · **Alternativas** · Consequências), indexada em [INDEX](docs/adr/INDEX.md).
-- Status: `proposed` (sugestão; **não orienta implementação importante sem aprovação**) · `accepted` (vigente) · `superseded` (aponta a substituta) · `deprecated`. Nunca apagar ADR. **Ao criar/alterar uma ADR ou seu status, rode `node scripts/views.mjs`** (o `check` reprova view desatualizada). **Domínios:** `product` · `architecture` · `design` · `protocol` (regras de trabalho/documentação); outro domínio = I0.
+### ADRs (decisões do produto)
+- ADR registra SOMENTE decisão do produto: o que ele é e faz, seu design e sua arquitetura. A [ADR-0020](docs/adr/0020-objetivo-do-easydocs.md) define o objetivo, o público e os não-objetivos. Como o produto do EasyDocs é o método entregue pelo seed, decisão sobre o que o seed manda fazer é decisão do produto. Regra de fluxo de trabalho mora apenas neste `AGENTS.md`, nunca em ADR. Regra de uma ferramenta de orquestração não entra em nenhum dos dois.
+- Crie com `node seed/scripts/new.mjs adr "Título"` (ver Numeração). Seções: Contexto, Decisão, Alternativas, Consequências e **Resumo**; no cabeçalho, `- Status:` e `- Domínio:` (`product`, `design` ou `architecture`; outro domínio conta como I0).
+- **Resumo** é o texto que aparece no PRD: o estado vigente da decisão, curto (até 800 caracteres), sem títulos, compreensível sem abrir a ADR. É obrigatório quando a ADR é `accepted`. Reabriu ou mudou a decisão, mesmo em parte? Atualize o Resumo dessa ADR; não há outro lugar a editar.
+- Status: `proposed` (sugestão; NÃO orienta implementação importante sem aprovação), `accepted` (vigente), `superseded` (substituída; aponte a substituta) e `deprecated`. Nunca apague uma ADR. Superada ou obsoleta sai do PRD sozinha.
+- Depois de criar ou alterar ADR ou item, rode `node seed/scripts/views.mjs` (o hook `pre-commit` também roda). O `check` reprova documento gerado desatualizado.
 
-### ROADMAP (ADR 0014)
-- **Só trabalho aberto.** Seções `## vX.Y.Z` (a **posição** do card gera a versão — ADR 0008). Item = `- **R-NNN — Título** · Estado: <estado>` + linhas indentadas `**Objetivo:**`, `**Escopo:**`, `**Validação:**` (obrigatórios) e, quando couber, `**Fora de escopo:**`, `**Dependências:**`, `**Riscos:**`, `**Critérios de pronto:**`. **Escreva o afazer de forma verbosa e sem lacunas:** quem registra deve especificar o máximo possível (contexto, motivo, critérios, exemplos) p/ o próximo agente **não precisar supor**. Ele pode discordar, criticar e contra-argumentar, mas não deve ter dúvida sobre o que foi pedido. O ROADMAP guarda só afazeres, então detalhar não o incha.
-- **ID `R-NNN` permanente, nunca reutilizado** (nem após concluir). Antes de criar, consulte o ROADMAP e [docs/history/roadmap/INDEX](docs/history/roadmap/INDEX.md).
-- **Estados:** planejado · em implementação · aguardando validação · pronto para revisão · concluído · congelado (adiado por decisão do dono, com motivo; fica na seção `## Congelado`) · cancelado · substituído (cancelado/substituído com motivo e link da decisão).
-- **Não é diário:** evidência vai p/ `docs/field-notes/` (`AAAA-MM-DD-assunto.md`, imutável, indexada); o item só linka e guarda o estado.
-- **Decisão que sobrevive à tarefa → ADR**; o item continua sendo o registro da execução.
+### ROADMAP (o que falta fazer)
+- Um arquivo por item em `docs/roadmap/R-NNN-titulo.md`, criado com `node seed/scripts/new.mjs item "Título"`. Cabeçalho: `- Estado:`, `- Versão:` (a versão planejada, ex.: `v0.2.0`; agrupa o índice) e `- Assunto:` (palavras-chave para achar o item depois). Seções `## Objetivo`, `## Escopo` e `## Validação` (obrigatórias) e, quando couber, Fora de escopo, Dependências, Riscos, Critérios de pronto e Percurso.
+- Escreva o afazer de forma verbosa e sem lacunas: quem registra DEVE especificar contexto, motivo, critérios e exemplos, para que o próximo agente não precise supor nada. Ele pode discordar e contra-argumentar, mas não deve ficar com dúvida sobre o que foi pedido.
+- Estados válidos, escritos exatamente assim: planejado, em implementação, aguardando validação, pronto para revisão, congelado, concluído, cancelado, substituído. Motivo ou detalhe vai no texto, não na linha do estado. Congelado, cancelado e substituído levam o motivo.
+- Encerrar é automático: mude o estado para concluído, cancelado ou substituído e rode `node seed/scripts/views.mjs`; o arquivo vai para `docs/history/roadmap/` e os índices se refazem. Antes de encerrar, acrescente resultado, evidências e limitações, sem resumir o texto original.
+- O item descreve o que falta e o estado ATUAL; não é diário. Evidência e pareceres vão para `docs/field-notes/AAAA-MM-DD-assunto.md` (imutáveis, indexados em `INDEX.md`); o item só aponta para eles.
+- **Percurso:** uma linha por rodada de revisão: `- AAAA-MM-DD · branch@commit · revisor (modelo) · veredito · link da nota`.
 
-### Pronto, evidência e testes (ADR 0014; tudo **conforme aplicável** ao escopo e risco)
-- **Pronto p/ revisão** quando: implementação dentro do escopo; testes relevantes passam; validação manual prevista feita; docs/contratos/ADRs afetados atualizados; limitações e riscos residuais registrados; nenhuma regressão conhecida sem decisão explícita.
-- **Pronto p/ revisão ≠ concluído.** Código sozinho não comprova critério de pronto. Conclui quando: o `check` passou, o funcionamento foi **demonstrado** (saída de comando, teste, execução real — o agente **mostra o trabalho funcionando**) e houve **revisão independente por agente** (outro agente/sub-agente/modelo, que tenta provar que **não** funciona; quanto maior o risco, mais revisores). Falha encontrada ⇒ o próprio agente corrige e revisa de novo. **O dono não é portão de revisão**; ele vê a evidência e pode reabrir. Então mova o item **íntegro** p/ `docs/history/roadmap/R-NNN-titulo.md` (acrescente data, resultado, evidências, limitações — sem resumir o original), indexe com palavras-chave em `docs/history/roadmap/INDEX.md` e remova do ROADMAP. **Só** dispensa revisor mudança **sem comportamento novo** verificável por comandos (release, renomear/mover, formatação); código novo ou integração externa sempre tem revisor (registre quando dispensar).
-- **Evidência honesta:** cada evidência vale p/ o subitem que prova, com data, ambiente/revisão e resultado `aprovado | falhou | não executado`; registre a **causa** de falhas e de verificações não feitas. **Nunca apresente verificação parcial como aprovação completa.**
-- **Testes:** bug corrigido ⇒ teste de regressão. TDD seletivo: teste primeiro p/ regra nova, de risco alto ou isolável; UI/integração difícil ⇒ validação manual registrada. **Antes de concluir mudança de código, rode o `check`** (abaixo).
+### Numeração (vários agentes ao mesmo tempo)
+- Número de ADR e de item DEVE nascer de `node seed/scripts/new.mjs adr|item "Título"`: o script parte de `origin/main`, cria o esqueleto, commita e dá push como reserva; se outro agente chegou antes, usa o número seguinte. Numa branch, traga o arquivo com `git merge origin/main -m "chore(merge): main"`. Conflito em documento gerado: resolva as fontes, rode `node seed/scripts/views.mjs` e faça `git add`. Número nunca muda nem é reutilizado.
 
-## Invariantes
-- **I0** novo **artefato/termo/doc/pasta**: propor→ratificar→codificar aqui→usar — mudança **abrangente** (registre como ADR, com justificativa); termos preferem o **padrão da indústria**. Pastas de **código** (ex.: `src/`) pedidas pelo dono ou exigidas pela stack **não** são I0.
-- **I1** ler/operar só nesta pasta.
-- **I2** este arquivo só muda com aprovação explícita do dono do projeto — nunca por sua iniciativa.
+### Pronto, evidência e testes (tudo conforme aplicável ao escopo e ao risco)
+- Um item está **pronto para revisão** quando: a implementação ficou dentro do escopo; os testes passam; a validação manual prevista foi feita; ADRs afetadas foram atualizadas; limitações e riscos residuais foram registrados; não há regressão conhecida sem decisão explícita.
+- **Pronto para revisão não é concluído.** O item conclui quando: o `check` passou; o funcionamento foi demonstrado (saída de comando, teste ou execução real); e houve revisão independente por agente. O dono não é portão de revisão: ele vê a evidência e pode reabrir. SOMENTE mudança sem comportamento novo, verificável por comandos (release, renomear, formatação), dispensa revisor; registre quando dispensar.
+- Evidência honesta: cada evidência vale para o subitem que prova, com data, ambiente e resultado `aprovado`, `falhou` ou `não executado`. NUNCA apresente verificação parcial como aprovação completa.
+- Testes: o `npm run check` roda os testes dos scripts do seed e do visualizador. (Nos projetos gerados, código em `src/` exige `scripts/test.mjs`.) Bug corrigido DEVE ter teste de regressão. TDD seletivo: teste antes quando a regra for nova, de risco alto ou isolável; em interface ou integração difícil, validação manual registrada.
+
+### Revisão independente (em qualquer ambiente)
+- **O revisor só revisa.** NÃO implementa nem altera código, testes, dados ou outras docs. Tenta provar que o item NÃO funciona, grava o parecer em `docs/field-notes/` e o indexa; ensaios de reprodução ficam em `var/` (ignorada pelo git). Quanto maior o risco, mais revisores.
+- **Quem trabalha no projeto critica cada achado:** corrige o que concorda, com teste que falha sem a correção, e pede nova revisão; REPORTA ao dono cada discordância entre o revisor e o que julga certo.
+- Cada agente commita somente a própria edição, com `git add` explícito.
+
+## Invariantes (regras que não podem ser quebradas)
+- **I0** — novo artefato, termo, doc ou pasta: DEVE seguir propor→ratificar→codificar→usar. É mudança abrangente: exige aprovação do dono e a regra resultante é escrita neste `AGENTS.md` (se for decisão do produto, também em ADR). Prefira termos padrão da indústria. Pastas de código (ex.: `src/`) pedidas pelo dono ou exigidas pela stack NÃO são I0.
+- **I1** — DEVE ler e operar apenas nesta pasta.
+- **I2** — este arquivo (`AGENTS.md`) DEVE mudar somente com aprovação explícita do dono do projeto. Nunca por iniciativa do agente.
 
 ## Comportamento / Operação
-- Objetivo claro (senão pergunte); pergunta é pergunta; "né?/não?" confirma premissa; tarefa grande→plano; **doc = fonte de verdade**.
-- **Branches:** **docs vão direto na `main`; código SEMPRE em branch** (`type/descricao`, ex.: `feat/busca`; mudança mista código+docs = branch). A branch entra na `main` (sem PR obrigatório) só após `check` + demonstração + revisão independente; apague-a depois. `npm run release` só roda na `main`.
-- **Segredos:** nunca commitar chaves, tokens, senhas, `.env` ou credenciais (nem em comentários, docs ou exemplos); use variáveis de ambiente e `.gitignore`.
-- Git imediato (repo próprio); **push automático, sem pedir aprovação** (nunca `--force` nem reescrever histórico já publicado); **commits obrigatoriamente em Conventional Commits** (`type(scope): description`); merge de branch por `git merge --ff-only` ou mensagem `chore(merge): …` (nunca tipo `merge:`).
-  - **Types:** `feat`, `fix`, `docs`, `refactor`, `test`, `chore`. **Scope** opcional (`feat(viewer):`). **Breaking:** `!` após type/scope ou footer `BREAKING CHANGE:`. **ADR:** footer `Refs: ADR-0008`.
-- **Verificação (ADR 0015):** comando único do projeto = `npm run check` (= `node seed/scripts/check.mjs --ignore seed` + testes do viewer; em projetos gerados o script fica em `scripts/check.mjs`). Hook `pre-push` em `.githooks/` (ativar: `npm run hooks`). **Sem GitHub Actions por padrão** (cota gratuita limitada); CI só se justificada e **mínima**: `pull_request`+`main`, só `ubuntu-latest`, `cancel-in-progress`, `timeout-minutes`, `paths-ignore` de docs, `workflow_dispatch`; macOS/Windows só manual.
-- **Versão automática** ([SemVer](https://semver.org/)): corrente = **tag `vX.Y.Z`**, espelhada no topo do `CHANGELOG` ([Keep a Changelog](https://keepachangelog.com)); nasce em `0.1.0`. Ao concluir uma unidade de trabalho com commits `feat`/`fix`/`!`, **o agente roda `npm run release`, sem pedir aprovação**: o script calcula o bump pelos commits desde a última tag (`fix`→patch, `feat`→minor, `!`/`BREAKING`→major; só `docs`/`chore`/`test`/`refactor` = sem release), move `[Unreleased]`→`[X.Y.Z] - data`, espelha os manifestos (`package.json`…), commita `chore(release)`, cria a tag **annotated** `vX.Y.Z` e dá push (branch + tag). O `check` valida o espelhamento.
-- **Tags no código**: comentários `// @TAG valor` p/ rastreabilidade código↔docs: `@ADR-XXXX`, `@PRD`, `@ROADMAP` (ex.: `// @ROADMAP R-004`), `@since X.Y.Z`, `@deprecated X.Y.Z`. Toda entidade pública (classe, função, módulo) DEVE ter ao menos uma referência a doc (@ADR, @PRD ou @ROADMAP). O `check` valida (`scripts/tags.mjs`, ADR 0012): uma tag nas 15 primeiras linhas do arquivo cobre o módulo; senão, tag acima da entidade; a referência deve existir. Escopo padrão `src/` (`.taglintrc`).
+- Mantenha o objetivo claro; se não estiver, pergunte. Uma pergunta é uma pergunta; confirme premissas com o dono quando necessário. Tarefas grandes DEVEM ser divididas em um plano.
+- **Branches:** docs vão direto na `main`; código SEMPRE em branch (`type/descricao`, ex.: `feat/busca`; mudança mista de código e docs conta como código). A branch entra na `main` (sem PR obrigatório) somente após o `check`, a demonstração e a revisão independente; apague a branch depois. O release só roda na `main`.
+- **Segredos:** NUNCA commite chaves, tokens, senhas, `.env` ou credenciais (nem em comentários, docs ou exemplos); use variáveis de ambiente e `.gitignore`.
+- **Publicação** (deploy, loja, pacote): só com autorização explícita do dono. Projeto que publica DEVE acrescentar aqui como publicar e como voltar à versão anterior, inclusive quando a volta não basta (ex.: banco alterado).
+- Arquivos de orquestradores locais (ex.: `.maestri/`) NÃO vão para o remoto.
+- Use git imediatamente (repo próprio). O push é automático, sem pedir aprovação; NUNCA use `--force` nem reescreva histórico já publicado. **Commits OBRIGATORIAMENTE em Conventional Commits** (formato: `type(scope): description`). Faça o merge de branches com `git merge --ff-only` ou use a mensagem `chore(merge): ...`; nunca o tipo `merge:`.
+  - **Types obrigatórios:** `feat` (feature), `fix` (bugfix), `docs` (documentação), `refactor` (refatoração), `test` (testes), `chore` (tarefas)
+  - **Scope opcional:** ex: `feat(viewer):`, `fix(core):`
+  - **Breaking change:** adicionar `!` após type/scope (ex: `feat!:`) ou footer `BREAKING CHANGE:`
+  - **Referência a ADR:** quando aplicável, incluir no footer (ex: `Refs: ADR-0008`)
+- **Verificação:** UM comando, `npm run check`, igual no Windows, no macOS e na nuvem. DEVE passar antes de concluir qualquer mudança. Valida links, documentos gerados, ADRs, itens, IDs, versões, tags no código e roda os testes. Hooks em `.githooks/`: `pre-commit` regenera os documentos; `pre-push` roda o `check`. Fim de linha é sempre LF (`.gitattributes`).
+- **CI (GitHub Actions):** NÃO crie workflow para rodar o `check`: todo ambiente, inclusive a nuvem, roda o mesmo comando sem gastar a cota. Workflow só com aprovação do dono, para o que não puder rodar no ambiente do agente.
+- **Versão automática (SemVer):** a versão corrente é a tag `vX.Y.Z` (prefixo `v`), espelhada no topo do `CHANGELOG.md`; nasce em `0.1.0`. Ao concluir uma unidade de trabalho com commits `feat`, `fix` ou breaking change, o agente DEVE rodar `npm run release` na `main`, sem pedir aprovação. O script calcula o bump pelos commits desde a última tag (`fix`→patch, `feat`→minor, `!` ou `BREAKING CHANGE`→major; commits só de `docs`, `chore`, `test` ou `refactor` não geram release), move `[Unreleased]` para `[X.Y.Z] - data`, espelha os manifestos nativos (ex.: `package.json`), faz o commit `chore(release)`, cria a tag annotated `vX.Y.Z` e dá push da branch e da tag. Onde o push de tag for recusado (nuvem), o script tenta a API do GitHub (`gh api`); se também falhar, avisa e o próximo release numa máquina com permissão publica a tag pendente.
+- **Tags no código**: comentários inline para rastreabilidade código↔docs. Formato: `// @TAG valor`.
+  - `@ADR-XXXX` - referência a ADR (ex: `// @ADR-0008`)
+  - `@PRD` - referência ao PRD (ex: `// @PRD objetivo-inicial`)
+  - `@ROADMAP` - referência ao ROADMAP (ex: `// @ROADMAP R-004`)
+  - `@since X.Y.Z` - desde quando existe (ex: `// @since 0.2.0`)
+  - `@deprecated X.Y.Z` - obsoleto desde (ex: `// @deprecated 0.3.0`)
+  - Toda entidade pública (classe, função, módulo) DEVE ter pelo menos uma referência a doc (@ADR, @PRD ou @ROADMAP). O `check` valida isso (`seed/scripts/tags.mjs`): uma tag nas 15 primeiras linhas do arquivo cobre o módulo inteiro; senão, coloque a tag no comentário logo acima da entidade; a referência deve existir (`@ADR-0003` exige o arquivo da ADR; `@ROADMAP R-004` exige o arquivo do item, aberto ou arquivado). Aqui o `.taglintrc` verifica `seed/scripts`.

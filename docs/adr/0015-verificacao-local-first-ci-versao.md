@@ -3,7 +3,7 @@ Modelo Nygard para decisões de arquitetura. *Status · Contexto · Decisão · 
 # ADR 0015 — Verificação local-first, política de CI e fonte única de versão
 
 - Status: accepted
-- Domínio: protocol
+- Domínio: product
 
 ## Contexto
 O dono estourou a cota gratuita de GitHub Actions em 2026-09 por excesso de automação. No ArchiveGuard, `.github/workflows/check.yml` roda em **todo push**, com `macos-latest` na matriz (minuto de macOS custa 10× no plano gratuito de repositório privado) e falhou três execuções seguidas. O EasyDocs é a base de projetos futuros, em geral **web**, e não deve propagar esse custo.
@@ -23,3 +23,7 @@ O dono estourou a cota gratuita de GitHub Actions em 2026-09 por excesso de auto
 - Feedback imediato e gratuito; falhas como as 3 do ArchiveGuard seriam pegas antes do push.
 - O hook depende de cada clone ativá-lo (`core.hooksPath` é local).
 - Sem CI, ninguém além do dono exercita o `check`; revisitar se surgirem colaboradores.
+
+## Resumo
+
+A verificação é local: um comando por projeto, rodado também pelo hook `pre-push`, igual em todos os ambientes. Sem workflow de CI para o `check`; workflow só com aprovação do dono. Versão SemVer calculada pelos commits, com tag e push automáticos, nunca com `--force`.

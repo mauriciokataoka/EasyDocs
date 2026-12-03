@@ -17,3 +17,7 @@ Combina com o gerador (`seed/`): o EasyDocs = gerador de documentação orientad
 - Doc de projeto deixa de ser só leitura linear; vira navegável/editável dentro do VSCode.
 - Plugin VSCode dá edição integrada (customEditor + webview).
 - Aumenta o escopo do produto (antes só o gerador).
+
+## Resumo
+
+EasyDocs é o gerador de documentação orientada a agente (`seed/`) mais um visualizador estruturado de ROADMAP, CHANGELOG e ADRs, em extensão VSCode. O visualizador está congelado ([ADR 0017](0017-congelar-viewer.md)).
