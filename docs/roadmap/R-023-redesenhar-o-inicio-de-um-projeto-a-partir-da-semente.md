@@ -40,6 +40,8 @@ Casos a estressar: `CLAUDE.md`, `AGENTS.md` ou `README.md` existentes; `docs/` c
 - O script de início gera os arquivos (a semente deixa de entregá-los prontos) e, depois do primeiro commit dar certo, apaga a si mesmo, o seu teste e a instrução descartável. Se o início falhar, fica tudo para repetir. Os scripts do dia a dia permanecem. Isso substituirá parte da ADR 0022.
 - Quem roda é o agente, não a pessoa; ele confere o Node e o instala se faltar; o nome do projeto é sugerido pela pasta e sempre confirmado (pedidos do dono).
 - A pergunta "é software?" sai.
+- Volta um `SCAFFOLD.md` curto e descartável, e o usuário só pede ao agente que siga o `AGENTS.md`. Passos: conferir git e Node (18 ou mais novo); perguntar se o projeto é novo ou existente; confirmar o nome (o item inicial de confirmar o nome deixa de existir); rodar o script; conversar sobre o objetivo.
+- Antes de instalar git ou Node o agente pede permissão. Se não der para instalar, para e explica: não monta os arquivos à mão.
 
 ## Importar um projeto existente (rascunho do autor, não decidido)
 
