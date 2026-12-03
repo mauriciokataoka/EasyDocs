@@ -35,10 +35,11 @@ function walk(dir, out = []) {
 
 const stripBlocos = (s) => s.replace(/```[\s\S]*?```/g, "");
 const stripCode = (s) => stripBlocos(s).replace(/`[^`\n]*`/g, "");
-// como no GitHub: o texto do código inline fica; fora dele, o _ de ênfase sai e o de nomes como user_name fica
-const slug = (h) => h.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").split(/(`[^`]*`)/)
-  .map((p, i) => (i % 2 ? p.slice(1, -1) : p.replace(/[`*~]|(?<![\p{L}\p{N}])_+|_+(?![\p{L}\p{N}])/gu, ""))).join("")
-  .toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, "").trim().replace(/\s/g, "-");
+// como no GitHub: o link vira o seu texto (menos dentro de código, que fica como está); fora do código,
+// o _ só sai quando faz par de ênfase (_assim_), não em nomes como user_name ou _private
+const slug = (h) => h.replace(/(`[^`]*`)|\[((?:`[^`]*`|[^\]`])*)\]\([^)]*\)/g, (m, codigo, texto) => codigo ?? texto).split(/(`[^`]*`)/)
+  .map((p, i) => (i % 2 ? p.slice(1, -1) : p.replace(/(?<![\p{L}\p{N}_])(_{1,2})(?![\s_])(.*?[^\s_])\1(?![\p{L}\p{N}_])/gu, "$2"))).join("")
+  .toLowerCase().trim().replace(/[^\p{L}\p{N}\s_-]/gu, "").replace(/\s/g, "-");
 const anchorCache = new Map();
 function anchors(file) {
   if (!anchorCache.has(file)) {

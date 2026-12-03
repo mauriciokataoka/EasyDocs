@@ -68,3 +68,28 @@ test("tags: só vale a tag completa e dentro de comentário", () => {
   for (const [caso, [nome, linhas]] of Object.entries(aprova)) assert.equal(run(nome, linhas), 0, caso);
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+test("tags: sintaxe difícil não esconde comentário válido", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "tags-"));
+  fs.mkdirSync(path.join(dir, "src"), { recursive: true });
+  const fn = "export function f() {}";
+  const longe = Array(20).fill("let y = 1;");
+  const casos = {
+    "regex com crase depois de =>": ["a.js", ["const isFence = (l) => /^```/.test(l);", ...longe, "// @PRD", fn]],
+    "regex com crase depois de )": ["a.js", ["if (x) /`/.test(x);", ...longe, "// @PRD", fn]],
+    "crase escapada em template": ["a.js", ["const s = `a \\` b`;",...longe, "// @PRD", fn]],
+    "crase solta em texto JSX": ["a.jsx", ["const p = <p>use ` assim</p>;", ...longe, "// @PRD", fn]],
+    "fim de template e comentário na mesma linha": ["a.js", ["const t = `", "texto", "`; // @PRD", fn]],
+    "rust: crase em string de várias linhas": ["a.rs", ['const S: &str = "', "`", '";', ...longe, "// @PRD", "pub fn f() {}"]],
+    "rust: lifetime e apóstrofo no comentário": ["a.rs", ["fn g(x: &'static str) {} // don't @PRD", "pub fn f() {}"]],
+    "python: docstring na linha do def": ["b.py", ['def g(): """@PRD"""', "    pass"]],
+  };
+  for (const [caso, [nome, linhas]] of Object.entries(casos)) {
+    const f = path.join(dir, "src", nome);
+    fs.writeFileSync(f, linhas.join("\n") + "\n");
+    const r = spawnSync(process.execPath, [fileURLToPath(new URL("tags.mjs", import.meta.url))], { cwd: dir, encoding: "utf8" });
+    fs.rmSync(f);
+    assert.equal(r.status, 0, `${caso}: ${r.stderr}`);
+  }
+  fs.rmSync(dir, { recursive: true, force: true });
+});

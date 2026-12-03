@@ -18,9 +18,14 @@ const TAG = /@(?:ADR-\d{4}|PRD|ROADMAP\s+R-\d+)\b/;
 const COMMENTISH = /^\s*(?:$|\/\/|\/\*|\*|#|@|"""|''')/;
 const errors = [];
 
-// o texto de comentário de cada linha: tag dentro de string ou de regex não conta
-function comentarios(lines, py) {
-  let aberto = null; // { fim, conta }: bloco, docstring ou string de várias linhas ainda aberta
+// O texto de comentário de cada linha: tag dentro de string ou de regex não conta. Não é um analisador da
+// linguagem: na dúvida aceita (barrar código válido é pior). Strings são lidas só dentro da linha; entre linhas
+// valem apenas o bloco /* */ e as aspas triplas do Python.
+function comentarios(lines, ext) {
+  const py = ext === ".py";
+  // em Rust o apóstrofo também marca lifetime: só vale como literal de um caractere
+  const texto1 = ext === ".rs" ? /^(?:"(?:\\.|[^"\\])*"|'(?:\\[^']+|[^'\\])')/ : /^(["'`])(?:\\.|(?!\1)[^\\])*\1/;
+  let aberto = null; // { fim, conta }: bloco ou aspas triplas ainda abertos
   return lines.map((l) => {
     let texto = "", i = 0;
     while (i < l.length) {
@@ -35,12 +40,11 @@ function comentarios(lines, py) {
       const resto = l.slice(i), antes = l.slice(0, i);
       if (py ? l[i] === "#" : resto.startsWith("//")) return `${texto} ${resto}`;
       const triplo = py ? /^("""|''')/.exec(resto)?.[1] : undefined;
-      // docstring: nada antes na linha além de um prefixo de string
-      if (triplo) { aberto = { fim: triplo, conta: /^\s*[rRuUbBfF]{0,2}$/.test(antes) }; i += 3; continue; }
+      // docstring: antes, na linha, só um prefixo de string (ou o ":" do def)
+      if (triplo) { aberto = { fim: triplo, conta: /(?:^|:)\s*[rRuUbBfF]{0,2}$/.test(antes) }; i += 3; continue; }
       if (!py && resto.startsWith("/*")) { aberto = { fim: "*/", conta: true }; i += 2; continue; }
-      if (!py && l[i] === "`") { aberto = { fim: "`", conta: false }; i += 1; continue; }
-      const literal = /^(["'])(?:\\.|(?!\1)[^\\])*\1/.exec(resto)
-        ?? (!py && /(?:^|[(,=:[!&|?{};]|\breturn)\s*$/.test(antes) ? /^\/(?:\\.|\[(?:\\.|[^\]\\])*\]|[^/\\[])+\//.exec(resto) : null);
+      const literal = texto1.exec(resto)
+        ?? (!py && /(?:^|[(,=:[!&|?{};]|=>|\breturn)\s*$/.test(antes) ? /^\/(?:\\.|\[(?:\\.|[^\]\\])*\]|[^/\\[])+\//.exec(resto) : null);
       i += literal ? literal[0].length : 1;
     }
     return texto;
@@ -72,7 +76,7 @@ for (const f of cfg.include.flatMap((d) => files(path.join(root, d)))) {
     for (const m of l.matchAll(/@ADR-(\d{4})\b/g)) if (adrIds && !adrIds.has(m[1])) errors.push(`${rel}:${i + 1}: @ADR-${m[1]} não existe em docs/adr/`);
     for (const m of l.matchAll(/@ROADMAP\s+(R-\d+)\b/g)) if (!itens.some((n) => n.startsWith(`${m[1]}-`))) errors.push(`${rel}:${i + 1}: ${m[1]} não existe no ROADMAP nem em docs/history/roadmap/`);
   });
-  const nota = comentarios(lines, f.endsWith(".py"));
+  const nota = comentarios(lines, path.extname(f));
   if (nota.slice(0, 15).some((l) => TAG.test(l))) continue; // cabeçalho cobre o módulo
   lines.forEach((l, i) => {
     if (!rule[1].test(l)) return;

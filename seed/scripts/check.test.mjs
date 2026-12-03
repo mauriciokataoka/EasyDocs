@@ -48,3 +48,14 @@ test("check: âncora de título com código inline conserva o texto do código",
   assert.match(ruim.stderr, /dentro-de-bloco/);
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+test("check: âncoras com sublinhado nas pontas, link em código e emoji no começo", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "chk-"));
+  fs.writeFileSync(path.join(dir, "a.md"), [
+    "# Teste", "## _private", "## Campo _id", "## snake_case_", "## Use `[a](b)`", "## 🚀 Início", "## __forte__ aqui",
+    "[1](#_private) [2](#campo-_id) [3](#snake_case_) [4](#use-ab) [5](#-início) [6](#forte-aqui)", "",
+  ].join("\n\n"));
+  const r = spawnSync(process.execPath, [script("check.mjs")], { cwd: dir, encoding: "utf8" });
+  assert.equal(r.status, 0, r.stderr);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
