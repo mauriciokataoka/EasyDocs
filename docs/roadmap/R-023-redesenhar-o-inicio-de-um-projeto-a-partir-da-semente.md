@@ -38,3 +38,4 @@ R-020 e R-021. Ordem definida pelo dono em 2026-12-03: terminar a análise do in
 ## Percurso
 
 - 2026-12-03 · feat/semente-gerada@80ff5a5 · agente independente (Claude Sonnet 5.5) · 2 P2, 5 P3; ADR-0022: diverge; ADR-0020: complementa · [nota](../field-notes/2026-12-03-revisao-inicio-simplificado.md)
+- 2026-12-03 · feat/semente-gerada@0866c8e · mesmo revisor · aprovado, 3 P3; ADRs 0022 e 0020: ratifica · [nota](../field-notes/2026-12-03-reconferencia-inicio-simplificado.md)

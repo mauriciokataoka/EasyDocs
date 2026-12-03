@@ -51,7 +51,7 @@ if (!iniciado) {
   if (temCommit) parar("este repositório já tem commits e não é um projeto iniciado pela semente.");
   if (["seed", "Nome do projeto"].includes(path.basename(root))) parar("a pasta ainda tem o nome do modelo: renomeie com o nome do projeto.");
   // sem autor o commit falharia no fim, com tudo já alterado
-  if (["GIT_AUTHOR_IDENT", "GIT_COMMITTER_IDENT"].some((v) => tenta("var", v) === null)) parar("o git não sabe o autor dos commits: configure user.name e user.email com os dados do dono.");
+  if (["GIT_AUTHOR_IDENT", "GIT_COMMITTER_IDENT"].some((v) => tenta("-c", "user.useConfigOnly=true", "var", v) === null)) parar("o git não sabe o autor dos commits: configure user.name e user.email com os dados do dono.");
   const faltam = ENTREGUES.filter((f) => !existe(f));
   if (faltam.length) parar(`cópia incompleta (copie a pasta inteira, inclusive os arquivos ocultos): falta ${faltam.join(", ")}.`);
   const conhecidos = new Set([...ENTREGUES, ...OPCIONAIS]);
