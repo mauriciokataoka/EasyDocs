@@ -10,7 +10,8 @@ Todas as versões significativas documentadas aqui. O formato segue [Keep a Chan
 - Seed: `Prioridade` no item do ROADMAP; status `rejected`; revisão independente de toda ADR antes da aprovação; ADR aceita autoriza implementar; automação que falha vira aviso; script de preparo para a nuvem; testes sem dados reais ([ADR 0021](adr/0021-prioridade-revisao-de-adr-e-regras-de-operacao.md)).
 
 ### Fixed
-- A limpeza do ambiente do git preserva a configuração passada por `git -c`.
+- A limpeza do ambiente do git preserva a configuração passada por `git -c`, nos scripts e nos hooks.
+- Item encerrado com erro não é mais arquivado.
 
 ## [1.0.1] - 2026-12-02
 

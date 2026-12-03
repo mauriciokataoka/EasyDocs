@@ -30,7 +30,7 @@ Decisão completa: [ADR-0015](adr/0015-verificacao-local-first-ci-versao.md)
 
 ### ADR-0016 — `AGENTS.md` como fonte normativa única, `field-notes/` e status de ADR
 
-`AGENTS.md` é a única fonte das regras. Evidências datadas e imutáveis ficam em `docs/field-notes/`. ADR tem status `proposed`, `accepted`, `superseded` ou `deprecated` e nunca é apagada. O estado vive nas docs: antes de trocar de sessão ou máquina, commit e push.
+`AGENTS.md` é a única fonte das regras. Evidências datadas e imutáveis ficam em `docs/field-notes/`. ADR tem status `proposed`, `accepted`, `rejected`, `superseded` ou `deprecated` e nunca é apagada. O estado vive nas docs: antes de trocar de sessão ou máquina, commit e push.
 
 Decisão completa: [ADR-0016](adr/0016-agents-fonte-unica-field-notes-status-adr.md)
 
@@ -51,12 +51,6 @@ Decisão completa: [ADR-0019](adr/0019-seed-prd-compilado-roadmap-por-item.md)
 **EasyDocs:** scaffold de documentação mínimo e agnóstico, centrado em `AGENTS.md` (protocolo) e `SCAFFOLD.md` (inicializador), que qualquer projeto copia e executa. **Problema:** projetos nascem sem documentação estruturada e agentes perdem contexto entre sessões. **Público:** donos de projeto que querem documentação viva mantida por agentes, com baixo atrito. **Não-objetivos:** acoplar o seed a framework ou build; exigir o plugin VSCode; permitir alteração do `AGENTS.md` nos projetos consumidores. **Visualizador (congelado):** resolve achar e reordenar itens em docs longos; fora dele: edição livre, multiusuário e nuvem.
 
 Decisão completa: [ADR-0020](adr/0020-objetivo-do-easydocs.md)
-
-### ADR-0021 — Prioridade no ROADMAP, revisão de toda ADR, status rejected e regras de operação
-
-O item do ROADMAP tem prioridade numérica que ordena o índice. Toda ADR escrita passa por revisor independente (ratifica, complementa ou diverge) e pela reanálise do autor, que informa o que não acatou, antes de seguir para aprovação; recusada fica `rejected`. ADR aceita já autoriza implementar. Automação que falha vira aviso e pergunta. Projeto que precisa de preparo na nuvem tem script idempotente. Teste e `check` nunca usam dados reais.
-
-Decisão completa: [ADR-0021](adr/0021-prioridade-revisao-de-adr-e-regras-de-operacao.md)
 
 ## Design
 
@@ -118,4 +112,4 @@ Decisão completa: [ADR-0012](adr/0012-validacao-automatica-tags.md)
 
 ## Em aberto
 
-_Nenhuma ADR aguardando decisão._
+- [ADR-0021](adr/0021-prioridade-revisao-de-adr-e-regras-de-operacao.md) — Prioridade no ROADMAP, revisão de toda ADR, status rejected e regras de operação (product)

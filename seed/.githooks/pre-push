@@ -3,5 +3,6 @@
 # RESERVA_DOCS: scripts/new.mjs envia um commit só de docs, já validado em worktree próprio.
 [ "$RESERVA_DOCS" = "1" ] && exit 0
 # num worktree ligado o git exporta GIT_DIR ao hook; sem limpar, testes que usam git escrevem no repositório real
-unset $(git rev-parse --local-env-vars)
+# a configuração passada por git -c (credencial, url) não aponta repositório: fica
+unset $(git rev-parse --local-env-vars | grep -vxE 'GIT_CONFIG_(COUNT|PARAMETERS)')
 exec node "$(git rev-parse --show-toplevel)/scripts/check.mjs"

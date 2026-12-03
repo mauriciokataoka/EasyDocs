@@ -1,6 +1,6 @@
 # 0021 — Prioridade no ROADMAP, revisão de toda ADR, status rejected e regras de operação
 
-- Status: accepted
+- Status: proposed
 - Domínio: product
 
 ## Contexto
@@ -16,6 +16,11 @@ Aprovada pelo dono em 2026-12-02, para o seed e para o EasyDocs:
 6. Teste e `check` nunca usam dados reais.
 7. Toda ADR escrita é revisada por ao menos um revisor independente, que ratifica, complementa ou diverge; o autor reanalisa e registra o que discordou e não modificou; só então a ADR segue para aprovação. Pedido do dono: funciona como a revisão de código.
 
+### Limites propostos após a revisão (aguardam o dono)
+- Item 2 não alcança item congelado nem trabalho adiado; mudança no `AGENTS.md` ou novidade estrutural só quando o texto aprovado a descreve.
+- Item 3: sempre relatar; perguntar quando não der para corrigir a causa ou quando o caminho for fazer à mão ou contornar. Hook reprovado por erro do próprio agente é só corrigir.
+- Item 7: ordem registrar, revisar, reanalisar, perguntar. Decisão vinda do dono pode nascer aceita, com revisão antes do merge ou da conclusão. Sem revisor disponível, registra-se `revisão não executada` e o dono decide. Nova rodada só se a decisão mudar além do proposto pelo revisor. O revisor commita a própria nota; se não puder, o autor commita sem editar.
+
 ## Alternativas
 - Ordem escrita à mão num trecho do ROADMAP: o índice é gerado e a lista envelheceria. Rejeitada.
 - Revisar só ADR de risco: o dono pediu todas.
@@ -25,6 +30,9 @@ Aprovada pelo dono em 2026-12-02, para o seed e para o EasyDocs:
 Cada decisão custa ao menos uma rodada de revisão. A prioridade precisa ser mantida por quem cria o item. O script de preparo é escrito por cada projeto; o seed não traz um.
 
 ## Revisões
+
+- 2026-12-02 · agente independente (Claude Sonnet 5.5) · **diverge** (3 P2, 4 P3) · [parecer](../field-notes/2026-12-02-revisao-melhorias-seed.md). Reanálise do autor: os P2 e P3 foram aceitos e incorporados (limites acima e emenda na ADR 0016).
+- **Mantido pelo autor, a confirmar pelo dono:** os acréscimos ao texto aprovado que o parecer apontou: "ordem explícita" e "reorganização" no item 2; deploy no item 3; motivo da recusa no 4; hook `SessionStart`, teste e segredos locais no 5; ADR alterada, complemento tratado como divergência no 7; motivo da ordem no item 1.
 
 ## Resumo
 

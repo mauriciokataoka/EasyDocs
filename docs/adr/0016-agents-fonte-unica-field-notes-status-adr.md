@@ -24,6 +24,10 @@ O ArchiveGuard separa o protocolo (`AGENTS.md`, curto) da metodologia (`docs/DOC
 - Um tipo de documento novo (`field-notes`), criado vazio pelo SCAFFOLD.
 - ADRs antigas migram `active`→`accepted`.
 
+## Emenda de 2026-12-02
+
+A lista de status do item 3 ganha `rejected` (proposta recusada pelo dono, com motivo), conforme a [ADR 0021](0021-prioridade-revisao-de-adr-e-regras-de-operacao.md).
+
 ## Resumo
 
-`AGENTS.md` é a única fonte das regras. Evidências datadas e imutáveis ficam em `docs/field-notes/`. ADR tem status `proposed`, `accepted`, `superseded` ou `deprecated` e nunca é apagada. O estado vive nas docs: antes de trocar de sessão ou máquina, commit e push.
+`AGENTS.md` é a única fonte das regras. Evidências datadas e imutáveis ficam em `docs/field-notes/`. ADR tem status `proposed`, `accepted`, `rejected`, `superseded` ou `deprecated` e nunca é apagada. O estado vive nas docs: antes de trocar de sessão ou máquina, commit e push.

@@ -61,10 +61,11 @@ const abertas = adrs.filter((a) => a.status === "proposed").map((a) => `- [ADR-$
 // ROADMAP: valida e arquiva encerrados
 const pAtivos = path.join(docs, "roadmap"), pHist = path.join(docs, "history/roadmap");
 for (const i of lerItens(root, "docs/roadmap")) {
+  const antes = erros.length;
   if (!ESTADOS.includes(i.estado)) { erros.push(`${rel(i.f)}: Estado "${i.estado}" inválido (${ESTADOS.join(" | ")})`); continue; }
   for (const s of ["Objetivo", "Escopo", "Validação"]) if (!new RegExp(`^## ${s}`, "m").test(i.texto)) erros.push(`${rel(i.f)}: falta a seção "## ${s}"`);
   if (i.prioridade && !/^[1-9]\d*$/.test(i.prioridade)) erros.push(`${rel(i.f)}: Prioridade "${i.prioridade}" inválida (inteiro a partir de 1, ou vazia)`);
-  if (!ENCERRADOS.includes(i.estado)) continue;
+  if (!ENCERRADOS.includes(i.estado) || erros.length > antes) continue; // com erro não arquiva: sumiria da validação
   if (so) { erros.push(`${rel(i.f)}: item ${i.estado} ainda no ROADMAP — rode: node ${EU}`); continue; }
   const destino = path.join(pHist, i.n);
   if (fs.existsSync(destino)) { erros.push(`${rel(destino)} já existe — ${i.id} não pode ser reutilizado`); continue; }
