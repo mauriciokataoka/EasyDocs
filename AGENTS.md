@@ -4,14 +4,13 @@
 
 ## Glossário (siglas usadas neste arquivo)
 - **ADR** — Architecture Decision Record: registro de uma decisão, em `docs/adr/`, formato Nygard.
-- **SCAFFOLD** — arquivo `seed/SCAFFOLD.md` que cria a estrutura de docs de um projeto novo e depois se apaga.
 - **I0 / I1 / I2** — três invariantes do projeto (regras que não podem ser quebradas); ver seção Invariantes.
 - **R-NNN** — identificador permanente de um item do ROADMAP (ex.: `R-004`). Nunca muda e nunca é reutilizado.
 - **check** — o comando único de verificação do projeto (ver seção Verificação).
 - **DEVE** — regra obrigatória. **DEVERIA** — orientação recomendada, não obrigatória.
 
 ## Início (o que fazer ao abrir este projeto)
-1. NÃO execute `seed/SCAFFOLD.md` nem trate `seed/` como projeto: ele só roda no projeto de destino.
+1. NÃO execute `seed/scripts/init.mjs` aqui nem trate `seed/` como projeto: ele só roda na cópia. As docs em `seed/docs/` são o modelo entregue, não o estado do EasyDocs.
 2. Siga o Método abaixo. Em todo clone ou ambiente novo (Windows, macOS ou nuvem), ative os hooks: `npm run hooks`.
 3. Na primeira execução, SE você (agente) usa um arquivo de configuração próprio (ex.: `CLAUDE.md`), crie-o contendo SOMENTE a importação deste arquivo (no `CLAUDE.md`, a linha `@AGENTS.md`). Esse arquivo DEVE ser versionado e enviado ao remoto: nunca o coloque no `.gitignore`. NÃO escreva nele regras, estado, rascunhos nem memória: tudo o que vale para o projeto mora no `AGENTS.md` ou na doc canônica.
 4. Antes de encerrar a sessão ou trocar de máquina, DEVE fazer commit de tudo e push, de forma automática, sem pedir aprovação. Trabalho não commitado ou sem push não existe para outro agente.
@@ -23,7 +22,7 @@ Os documentos da raiz são apenas `AGENTS.md` e `README.md` (além do arquivo de
 |---|---|
 | `docs/PRD.md` | GERADO: o que o produto é hoje, compilado dos resumos das ADRs aceitas. Ler para entender o produto. |
 | `README.md` | Visão para humano. |
-| `seed/` | O produto: `AGENTS.md`, `SCAFFOLD.md`, scripts e hooks entregues a projetos novos. |
+| `seed/` | O produto: o projeto novo já gerado (`AGENTS.md`, docs iniciais, scripts e hooks). |
 | `packages/vscode/` | Visualizador congelado (ADR-0017). |
 | `docs/CONFORMANCE.md` | Roteiro para testar o seed em vários modelos. |
 | `docs/ROADMAP.md` | GERADO: índice do trabalho aberto. Sempre ler para retomar; abra só o item que for tocar. |

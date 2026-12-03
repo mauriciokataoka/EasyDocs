@@ -6,6 +6,12 @@ Todas as versões significativas documentadas aqui. O formato segue [Keep a Chan
 
 ## [Unreleased]
 
+### Changed
+- Seed já gerada: copiar a pasta, renomear e rodar `node scripts/init.mjs`; o `SCAFFOLD.md` deixa de existir ([ADR 0022](adr/0022-semente-entregue-ja-gerada-com-init-mjs-no-lugar-do-scaffold.md)).
+
+### Fixed
+- A página inicial (`index.html`) mandava rodar `npx easydocs init`, um pacote que este projeto não publica.
+
 ### Added
 - Seed: `Prioridade` no item do ROADMAP; status `rejected`; revisão independente de toda ADR antes da aprovação; ADR aceita autoriza implementar; automação que falha vira aviso; script de preparo para a nuvem; testes sem dados reais ([ADR 0021](adr/0021-prioridade-revisao-de-adr-e-regras-de-operacao.md)).
 

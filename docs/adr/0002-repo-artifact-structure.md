@@ -32,6 +32,10 @@ Convenções: ADR Nygard (adr.github.io), Keep a Changelog + SemVer, Conventiona
 
 A estrutura vigente é a do Resumo: `AGENTS.md` e `SCAFFOLD.md` do gerador vivem em `seed/` (não há `SCAFFOLD.md` na raiz); o `AGENTS.md` da raiz é adaptado ao EasyDocs, não uma cópia; o PRD é gerado ([ADR 0019](0019-seed-prd-compilado-roadmap-por-item.md)).
 
+## Emenda de 2026-12-03
+
+O `SCAFFOLD.md` deixa de existir: `seed/` é um projeto novo já gerado, iniciado por `seed/scripts/init.mjs` ([ADR 0022](0022-semente-entregue-ja-gerada-com-init-mjs-no-lugar-do-scaffold.md)).
+
 ## Resumo
 
-O repositório é o próprio gerador: `seed/` é o entregável que se copia para um projeto novo (não se executa aqui); a raiz usa o mesmo método, com os scripts de `seed/scripts/`. Docs canônicas em `docs/` (PRD e índices gerados, ADRs, um arquivo por item do ROADMAP, CHANGELOG, field-notes, history). Na raiz, `README.md` é a entrada para humano e `assets/` guarda mídias e referências.
+O repositório é o próprio gerador: `seed/` é o entregável, um projeto novo já gerado que se copia e renomeia (não se executa aqui); a raiz usa o mesmo método, com os scripts de `seed/scripts/`. Docs canônicas em `docs/` (PRD e índices gerados, ADRs, um arquivo por item do ROADMAP, CHANGELOG, field-notes, history). Na raiz, `README.md` é a entrada para humano e `assets/` guarda mídias e referências.

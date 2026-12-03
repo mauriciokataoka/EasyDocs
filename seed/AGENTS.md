@@ -4,15 +4,14 @@
 
 ## Glossário (siglas usadas neste arquivo)
 - **ADR** — Architecture Decision Record: registro de uma decisão, em `docs/adr/`, formato Nygard.
-- **SCAFFOLD** — arquivo `SCAFFOLD.md` que cria a estrutura de docs de um projeto novo e depois se apaga.
 - **I0 / I1 / I2** — três invariantes do projeto (regras que não podem ser quebradas); ver seção Invariantes.
 - **R-NNN** — identificador permanente de um item do ROADMAP (ex.: `R-004`). Nunca muda e nunca é reutilizado.
 - **check** — o comando único de verificação do projeto (ver seção Verificação).
 - **DEVE** — regra obrigatória. **DEVERIA** — orientação recomendada, não obrigatória.
 
 ## Início (o que fazer ao abrir este projeto)
-1. SE existir `SCAFFOLD.md` nesta pasta: execute-o uma única vez e depois apague-o.
-2. SENÃO: siga o Método abaixo. Em todo clone ou ambiente novo (Windows, macOS ou nuvem), ative os hooks: `git config core.hooksPath .githooks`.
+1. SE esta pasta ainda não é um repositório git com commit (projeto recém-copiado): rode `node scripts/init.mjs`, que cria o repositório, ativa os hooks e faz o primeiro commit; se ele parar, relate o motivo ao dono e não contorne. Depois pergunte ao dono qual item do ROADMAP fazer primeiro.
+2. Siga o Método abaixo. Em todo clone ou ambiente novo (Windows, macOS ou nuvem), ative os hooks: `git config core.hooksPath .githooks`.
 3. Na primeira execução, SE você (agente) usa um arquivo de configuração próprio (ex.: `CLAUDE.md`), crie-o contendo SOMENTE a importação deste arquivo (no `CLAUDE.md`, a linha `@AGENTS.md`). Esse arquivo DEVE ser versionado e enviado ao remoto: nunca o coloque no `.gitignore`. NÃO escreva nele regras, estado, rascunhos nem memória: tudo o que vale para o projeto mora no `AGENTS.md` ou na doc canônica.
 4. Antes de encerrar a sessão ou trocar de máquina, DEVE fazer commit de tudo e push, de forma automática, sem pedir aprovação. Trabalho não commitado ou sem push não existe para outro agente.
 

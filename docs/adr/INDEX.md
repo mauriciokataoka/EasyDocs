@@ -25,3 +25,4 @@
 | [0019](0019-seed-prd-compilado-roadmap-por-item.md) | Seed: PRD compilado das ADRs, um arquivo por item do ROADMAP, reserva de números | product | accepted |
 | [0020](0020-objetivo-do-easydocs.md) | Objetivo, público e não-objetivos do EasyDocs | product | accepted |
 | [0021](0021-prioridade-revisao-de-adr-e-regras-de-operacao.md) | Prioridade no ROADMAP, revisão de toda ADR, status rejected e regras de operação | product | proposed |
+| [0022](0022-semente-entregue-ja-gerada-com-init-mjs-no-lugar-do-scaffold.md) | Semente entregue já gerada, com init.mjs no lugar do SCAFFOLD | product | accepted |

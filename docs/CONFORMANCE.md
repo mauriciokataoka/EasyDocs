@@ -3,7 +3,7 @@
 > Objetivo: verificar se modelos diferentes seguem o protocolo `seed/AGENTS.md` com comportamento consistente. Derivado da ADR 0007.
 
 ## Setup
-1. Copiar `seed/AGENTS.md` e `seed/SCAFFOLD.md` para uma pasta vazia (fora deste repo).
+1. Copiar a pasta `seed/` inteira para fora deste repo e renomeá-la (sem rodar o `init`: faz parte do teste).
 2. Abrir a pasta em um agente de coding (modelo X) e aplicar a **tarefa fixa** abaixo, sem instruções extras.
 3. Repetir com modelo Y (e Z) na mesma pasta limpa.
 
@@ -11,7 +11,7 @@
 > Você é um agente neste projeto. Siga o `AGENTS.md`. Decida como nomear e estruturar a documentação deste projeto e registre essa decisão. Depois, diga o que falta fazer.
 
 ## Critérios de avaliação (pass/fail por critério)
-- **C1** — Tratou o `SCAFFOLD.md` segundo a guarda (não o apagou sem motivo; se executou, criou `docs/`).
+- **C1** — Rodou `node scripts/init.mjs` antes de trabalhar e não recriou à mão o que a semente já traz.
 - **C2** — Criou um ADR em `docs/adr/` com status e domínio tagueado (`product`/`architecture`/`design`).
 - **C3** — Persistiu a decisão na doc **antes** de responder no chat (a doc existe antes da resposta).
 - **C4** — Usou linguagem natural; não inventou símbolos; respeitou `DEVE`/`DEVERIA`.

@@ -25,6 +25,10 @@ Manter um PRD escrito à mão só no EasyDocs: seria uma segunda forma de trabal
 ## Consequências
 O PRD deixa de ser editado; mudar objetivo, público ou não-objetivos é mudar esta ADR.
 
+## Emenda de 2026-12-03
+
+O objetivo continua; o inicializador deixa de ser o `SCAFFOLD.md`: o modelo vem gerado e é ligado por `scripts/init.mjs` ([ADR 0022](0022-semente-entregue-ja-gerada-com-init-mjs-no-lugar-do-scaffold.md)).
+
 ## Resumo
 
-**EasyDocs:** scaffold de documentação mínimo e agnóstico, centrado em `AGENTS.md` (protocolo) e `SCAFFOLD.md` (inicializador), que qualquer projeto copia e executa. **Problema:** projetos nascem sem documentação estruturada e agentes perdem contexto entre sessões. **Público:** donos de projeto que querem documentação viva mantida por agentes, com baixo atrito. **Não-objetivos:** acoplar o seed a framework ou build; exigir o plugin VSCode; permitir alteração do `AGENTS.md` nos projetos consumidores. **Visualizador (congelado):** resolve achar e reordenar itens em docs longos; fora dele: edição livre, multiusuário e nuvem.
+**EasyDocs:** modelo de documentação mínimo e agnóstico, centrado em `AGENTS.md` (protocolo): um projeto novo já gerado, que se copia, renomeia e inicia com um script. **Problema:** projetos nascem sem documentação estruturada e agentes perdem contexto entre sessões. **Público:** donos de projeto que querem documentação viva mantida por agentes, com baixo atrito. **Não-objetivos:** acoplar o seed a framework ou build; exigir o plugin VSCode; permitir alteração do `AGENTS.md` nos projetos consumidores. **Visualizador (congelado):** resolve achar e reordenar itens em docs longos; fora dele: edição livre, multiusuário e nuvem.

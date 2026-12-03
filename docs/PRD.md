@@ -48,9 +48,15 @@ Decisão completa: [ADR-0019](adr/0019-seed-prd-compilado-roadmap-por-item.md)
 
 ### ADR-0020 — Objetivo, público e não-objetivos do EasyDocs
 
-**EasyDocs:** scaffold de documentação mínimo e agnóstico, centrado em `AGENTS.md` (protocolo) e `SCAFFOLD.md` (inicializador), que qualquer projeto copia e executa. **Problema:** projetos nascem sem documentação estruturada e agentes perdem contexto entre sessões. **Público:** donos de projeto que querem documentação viva mantida por agentes, com baixo atrito. **Não-objetivos:** acoplar o seed a framework ou build; exigir o plugin VSCode; permitir alteração do `AGENTS.md` nos projetos consumidores. **Visualizador (congelado):** resolve achar e reordenar itens em docs longos; fora dele: edição livre, multiusuário e nuvem.
+**EasyDocs:** modelo de documentação mínimo e agnóstico, centrado em `AGENTS.md` (protocolo): um projeto novo já gerado, que se copia, renomeia e inicia com um script. **Problema:** projetos nascem sem documentação estruturada e agentes perdem contexto entre sessões. **Público:** donos de projeto que querem documentação viva mantida por agentes, com baixo atrito. **Não-objetivos:** acoplar o seed a framework ou build; exigir o plugin VSCode; permitir alteração do `AGENTS.md` nos projetos consumidores. **Visualizador (congelado):** resolve achar e reordenar itens em docs longos; fora dele: edição livre, multiusuário e nuvem.
 
 Decisão completa: [ADR-0020](adr/0020-objetivo-do-easydocs.md)
+
+### ADR-0022 — Semente entregue já gerada, com init.mjs no lugar do SCAFFOLD
+
+A semente é um projeto novo já gerado: copia-se a pasta `seed/`, renomeia-se e roda-se `node scripts/init.mjs`, que cria o repositório git, ativa os hooks, nomeia o `README`, cria o `CLAUDE.md` e faz o primeiro commit; ele para sem alterar nada dentro de outro repositório ou diante de conteúdo estranho. Não há mais `SCAFFOLD.md`.
+
+Decisão completa: [ADR-0022](adr/0022-semente-entregue-ja-gerada-com-init-mjs-no-lugar-do-scaffold.md)
 
 ## Design
 
@@ -82,7 +88,7 @@ Decisão completa: [ADR-0013](adr/0013-links-markdown-relativos.md)
 
 ### ADR-0002 — Estrutura de artefatos do repositório (EasyDocs)
 
-O repositório é o próprio gerador: `seed/` é o entregável que se copia para um projeto novo (não se executa aqui); a raiz usa o mesmo método, com os scripts de `seed/scripts/`. Docs canônicas em `docs/` (PRD e índices gerados, ADRs, um arquivo por item do ROADMAP, CHANGELOG, field-notes, history). Na raiz, `README.md` é a entrada para humano e `assets/` guarda mídias e referências.
+O repositório é o próprio gerador: `seed/` é o entregável, um projeto novo já gerado que se copia e renomeia (não se executa aqui); a raiz usa o mesmo método, com os scripts de `seed/scripts/`. Docs canônicas em `docs/` (PRD e índices gerados, ADRs, um arquivo por item do ROADMAP, CHANGELOG, field-notes, history). Na raiz, `README.md` é a entrada para humano e `assets/` guarda mídias e referências.
 
 Decisão completa: [ADR-0002](adr/0002-repo-artifact-structure.md)
 
