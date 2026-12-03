@@ -47,6 +47,8 @@ Proposto pelo autor, ainda sem confirmação própria do dono (ele havia sugerid
 
 Entrevista inicial (proposta do dono em 2026-12-03, ver R-024): instrução simples; depois do objetivo, o agente revê com o dono as regras padrão. Com isso o `SCAFFOLD.md` passa a ser apagado pelo agente ao fim da conversa, e não pelo script.
 
+Hipótese do dono em 2026-12-03: entrevistar primeiro e só depois rodar o script, gerando apenas o que foi acordado. Opinião do autor: melhor que gerar tudo e retirar; o script e o `SCAFFOLD.md` voltam a ser apagados juntos. Condições: poucos módulos de ligar e desligar (decisões com PRD; ROADMAP; field-notes; versões e release), com testes de todas as combinações; ajustes finos de texto ficam com o agente depois de gerar; o combinado é gravado num arquivo temporário antes do script, para não se perder se a sessão cair. Exige trabalho nos scripts, que hoje supõem o conjunto inteiro (a verificar).
+
 ## Importar um projeto existente (detalhe do que foi decidido acima)
 
 O dono perguntou em 2026-12-03 como instruir a portar a documentação e aprovou o caminho; o detalhamento abaixo é do autor. A pasta da semente é copiada para dentro do projeto (ex.: `easydocs/`), sem sobrescrever nada, e o agente segue uma instrução descartável:
