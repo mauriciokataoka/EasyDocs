@@ -9,3 +9,4 @@ Cada nota (`AAAA-MM-DD-assunto.md`) registra ambiente, comandos, resultados, lim
 | 2026-10-15 | [Conformância do `seed/` em vários modelos](2026-10-15-conformancia-seed.md) | 8 ambiguidades corrigidas; Kimi/DeepSeek (2 arquivos) não executados |
 | 2026-10-22 | [Guarda do SCAFFOLD mal lida pelo ChatGPT](2026-10-22-guarda-scaffold-chatgpt.md) | guarda corrigida; reteste pendente |
 | 2026-12-02 | [Evolução do ROADMAP num projeto derivado](2026-12-02-evolucao-roadmap-derivado.md) | arquivamento parou em 11-09; propostas em R-017 |
+| 2026-12-02 | [Revisão independente do seed (`feat/seed-adr-roadmap`)](2026-12-02-revisao-seed-adr-roadmap.md) | reprovado: 4 P1, 9 P2 |
