@@ -6,6 +6,8 @@ Todas as versões significativas documentadas aqui. O formato segue [Keep a Chan
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-02
+
 ### Changed
 - O próprio EasyDocs usa o formato do seed (R-018): PRD gerado das ADRs, um arquivo por item do ROADMAP, scripts rodados de `seed/scripts/`; os documentos gerados citam o caminho real do script.
 
