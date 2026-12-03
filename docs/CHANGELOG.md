@@ -6,6 +6,8 @@ Todas as versões significativas documentadas aqui. O formato segue [Keep a Chan
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-02
+
 ### Changed
 - **Seed (ADR 0019), com quebra de formato para projetos novos:** `docs/PRD.md` gerado dos resumos das ADRs; um arquivo por item do ROADMAP com índice e arquivamento automáticos; saem `ARCHITECTURE.md`, `DESIGN.md` e o domínio `protocol`; `CLAUDE.md` versionado só importa o `AGENTS.md`; regras de revisão independente e de publicação.
 
