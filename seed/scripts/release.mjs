@@ -26,12 +26,16 @@ else execFileSync(process.execPath, ["scripts/check.mjs"], { cwd: root, stdio: "
 const tenta = (cmd, args) => { try { return execFileSync(cmd, args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim(); } catch { return null; } };
 let push = !process.argv.includes("--no-push");
 if (push && tenta("git", ["remote", "get-url", "origin"]) === null) { push = false; console.log("sem remoto origin: release só local (sem push)."); }
+/** git cuja falha interessa: devolve null no sucesso ou o motivo dado pelo git. */
+const falha = (...a) => { try { execFileSync("git", a, { cwd: root, stdio: ["ignore", "pipe", "pipe"] }); return null; } catch (e) { return String(e.stderr || e.message).trim(); } };
 const ancestral = (a, b) => tenta("git", ["merge-base", "--is-ancestor", a, b]) !== null;
 const remoto = `origin/${branch}`;
 if (push) {
   // histórico e tags completos ANTES de calcular qualquer versão
   const raso = git("rev-parse", "--is-shallow-repository") === "true";
-  if (tenta("git", ["fetch", "-q", "--tags", ...(raso ? ["--unshallow"] : []), "origin"]) === null) die("não consegui buscar o remoto (git fetch --tags origin); nada foi alterado.");
+  // --force: se a mesma tag existe aqui e no remoto como objetos diferentes (publicada por outra máquina ou pela API), vale a do remoto
+  const motivo = falha("fetch", "--tags", "--force", ...(raso ? ["--unshallow"] : []), "origin");
+  if (motivo !== null) die(`não consegui buscar o remoto (git fetch --tags origin); nada foi alterado.\n${motivo}`);
   if (tenta("git", ["rev-parse", "-q", "--verify", remoto]) !== null && !ancestral(remoto, "HEAD")) die(`a branch está atrás de ${remoto}: atualize (git pull --rebase) e rode de novo.`);
 } else if (git("rev-parse", "--is-shallow-repository") === "true") die("clone raso: rode git fetch --unshallow --tags antes do release.");
 
@@ -46,7 +50,10 @@ const avisoTag = (nome, sha) => console.log(`⚠ tag ${nome} não publicada (com
 // Releases anteriores incompletos (sem push, ou tag recusada pelo ambiente): completa antes de seguir.
 const releases = git("log", "--format=%H %s").split("\n").map((l) => /^([0-9a-f]+) chore\(release\): (v\d+\.\d+\.\d+)$/.exec(l)).filter(Boolean);
 const remotas = push ? tenta("git", ["ls-remote", "--tags", "origin"]) : null;
-if (remotas !== null && releases.some(([, sha]) => !ancestral(sha, remoto))) git("push", "origin", "HEAD");
+if (remotas !== null && releases.some(([, sha]) => !ancestral(sha, remoto))) {
+  const motivo = falha("push", "origin", "HEAD");
+  if (motivo !== null) die(`há release anterior não enviado e o remoto recusou o push da branch:\n${motivo}`);
+}
 for (const [, sha, nome] of releases) {
   const publicada = remotas?.split("\n").some((l) => l.endsWith(`refs/tags/${nome}`));
   const local = tenta("git", ["rev-parse", "-q", "--verify", `refs/tags/${nome}^{commit}`]);
@@ -105,13 +112,15 @@ git("tag", "-a", `v${next}`, "-m", `Release ${next}`);
 console.log(`✔ v${next} (${bump}) commitado e tagueado`);
 if (push) {
   if (tenta("git", ["push", "--atomic", "origin", "HEAD", `refs/tags/v${next}`]) !== null) console.log("✔ push da branch e da tag");
-  else if (tenta("git", ["push", "origin", "HEAD"]) !== null) {
+  else {
+    const motivo = falha("push", "origin", "HEAD");
+    if (motivo !== null) {
+      // a branch não subiu: desfaz o commit e a tag recém-criados (a árvore estava limpa) para poder repetir
+      git("tag", "-d", `v${next}`);
+      git("reset", "-q", "--keep", "HEAD~1");
+      die(`o remoto recusou o push da branch; o release foi desfeito. Resolva o motivo (se estiver atrás: git pull --rebase) e rode de novo.\n${motivo}`);
+    }
     const sha = git("rev-parse", "HEAD");
     if (publicarTag(`v${next}`, sha)) console.log("✔ push da branch; tag publicada"); else avisoTag(`v${next}`, sha);
-  } else {
-    // a branch não subiu: desfaz o commit e a tag recém-criados (a árvore estava limpa) para poder repetir
-    git("tag", "-d", `v${next}`);
-    git("reset", "-q", "--keep", "HEAD~1");
-    die("o remoto recusou o push da branch; o release foi desfeito. Atualize (git pull --rebase) e rode de novo.");
   }
 }

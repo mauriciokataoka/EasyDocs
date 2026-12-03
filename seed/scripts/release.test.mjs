@@ -44,8 +44,15 @@ test("release: remoto que recusa tag não aborta; o release seguinte publica a p
   assert.match(sh("node", "scripts/release.mjs"), /tag v0\.1\.0 não publicada/);
   assert.equal(sh("git", "ls-remote", "--tags", "origin"), "");
   assert.equal(sh("git", "rev-parse", "HEAD"), sh("git", "rev-parse", "origin/main"));
-  sh("git", "tag", "-d", "v0.1.0"); // clone novo: a tag local se perdeu
   fs.rmSync(hook);
+  // outra máquina publica a mesma tag como OUTRO objeto; a local continua aqui (não pode travar o release)
+  const outro = path.join(base, "o");
+  execFileSync("git", ["clone", "-q", bare, outro]);
+  execFileSync("git", ["-c", "user.name=o", "-c", "user.email=o@o", "tag", "-a", "v0.1.0", "-m", "outra"], { cwd: outro });
+  execFileSync("git", ["push", "-q", "origin", "v0.1.0"], { cwd: outro });
+  assert.match(sh("node", "scripts/release.mjs"), /sem release/);
+  execFileSync("git", ["push", "-q", "origin", ":refs/tags/v0.1.0"], { cwd: outro });
+  sh("git", "tag", "-d", "v0.1.0"); // clone novo: a tag local se perdeu
   assert.match(sh("node", "scripts/release.mjs"), /tag pendente v0\.1\.0 publicada/);
   assert.match(sh("git", "ls-remote", "--tags", "origin"), /refs\/tags\/v0\.1\.0/);
   fs.rmSync(base, { recursive: true, force: true });

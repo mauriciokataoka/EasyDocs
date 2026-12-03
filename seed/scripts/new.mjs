@@ -15,6 +15,7 @@ const [tipo, titulo] = process.argv.slice(2);
 const die = (m) => { console.error(`✘ new: ${m}`); process.exit(1); };
 process.on("uncaughtException", (e) => die(String(e.stderr || e.message).trim()));
 if (!["adr", "item"].includes(tipo) || !titulo?.trim()) die('uso: node scripts/new.mjs adr|item "Título"');
+if (/[\[\]\n]/.test(titulo)) die("o título não pode ter colchetes (viraria link ou wikilink) nem quebra de linha");
 const git = (cwd, ...a) => execFileSync("git", a, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
 const tenta = (cwd, ...a) => { try { return git(cwd, ...a); } catch { return null; } };
 const slug = titulo.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "sem-titulo";
@@ -76,7 +77,7 @@ for (let i = 1; i <= TENTATIVAS; i++) {
     let como = '\n  traga para a sua branch: git merge origin/main -m "chore(merge): main" (conflito em arquivo gerado: resolva as fontes, rode node scripts/views.mjs e git add)';
     if (git(root, "branch", "--show-current") === "main") {
       como = tenta(root, "merge", "-q", "--ff-only", "origin/main") !== null ? ""
-        : "\n  a sua main não avançou (mudanças locais ou commits próprios): commite o que é seu e rode git pull --rebase";
+        : "\n  a sua main não avançou (mudanças locais ou commits próprios): commite o que é seu e rode git pull --rebase (conflito em arquivo gerado: resolva as fontes, rode node scripts/views.mjs e git add)";
     }
     console.log(`✔ ${feito.id} reservado em origin/main: ${feito.arq}${como}`);
     process.exit(0);
