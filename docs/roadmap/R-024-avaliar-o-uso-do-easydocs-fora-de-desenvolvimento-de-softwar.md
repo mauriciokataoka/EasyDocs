@@ -43,6 +43,10 @@ Sem seção editável separada: um texto base intocável engessaria o projeto. O
 
 Autor: concorda. A detalhar na ADR do novo início: perguntar só sobre o que parecer não servir, dizendo o que se perde; mudança aceita ajusta junto `AGENTS.md`, scripts, hooks e documentos até o `check` passar; a instrução descartável só é apagada depois dessa conversa; o não-objetivo da ADR 0020 sobre alterar o `AGENTS.md` precisa mudar.
 
+## Simplificação de 2026-12-03
+
+O dono decidiu depois que a entrevista inicial é só sobre o projeto (R-023). A instrução de rever as regras na entrevista sai do início; este item segue para depois e não bloqueia o ciclo atual.
+
 ## Validação
 
 Um caso real usado por algumas semanas, com notas do que foi seguido, ignorado ou atrapalhou; decisão do dono sobre o objetivo.
