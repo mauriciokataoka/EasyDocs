@@ -9,6 +9,12 @@
 | R-015 | Seed multiambiente (Windows, macOS, nuvem Linux) | aguardando validação | [abrir](roadmap/R-015-seed-multiambiente.md) |
 | R-019 | Ressalvas P3 da revisão do seed | planejado | [abrir](roadmap/R-019-ressalvas-p3-da-revisao-do-seed.md) |
 
+## Sem versão
+
+| ID | Título | Estado | Arquivo |
+|---|---|---|---|
+| R-020 | Melhorias do seed aprovadas em 2026-12-02 | planejado | [abrir](roadmap/R-020-melhorias-do-seed-aprovadas-em-2026-12-02.md) |
+
 ## Congelado
 
 | ID | Título | Estado | Arquivo |
