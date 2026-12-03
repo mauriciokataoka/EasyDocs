@@ -1,6 +1,6 @@
 # R-023 — Redesenhar o início de um projeto a partir da semente
 
-- Estado: em implementação
+- Estado: aguardando validação
 - Versão: v1.1.0
 - Prioridade: 2
 - Assunto: seed, init, simplificação, entrevista, Node
@@ -27,6 +27,10 @@ Consequências aceitas: `scripts/init.mjs` fica no projeto (rodado de novo num p
 
 **Para encerrar:** implementar em branch; uma revisão independente; revisões externas do dono; merge (que depende da aprovação da ADR 0021, R-020); release.
 
+## Situação em 2026-12-03
+
+Plano implementado na branch `feat/semente-gerada` e aprovado pela revisão independente; `npm run check` aprovado no Windows (scripts 47/47; visualizador 1 passou, 6 pulados por falta de fixture) e um início em pasta temporária demonstrado. Não executado: agente real recebendo só o pedido, instalação de git ou Node, Node 18, macOS e nuvem. Limitações aceitas: identidade do git definida só por `includeIf "gitdir:"`, ou e-mail só na variável `EMAIL`, faz o `init` parar. Faltam: início por agente real, revisões externas do dono, merge (depende da ADR 0021) e release.
+
 ## Validação
 
 `npm run check`; um início feito por agente real em pasta nova, a partir só do pedido do item 3; revisão independente.
@@ -39,3 +43,4 @@ R-020 e R-021. Ordem definida pelo dono em 2026-12-03: terminar a análise do in
 
 - 2026-12-03 · feat/semente-gerada@80ff5a5 · agente independente (Claude Sonnet 5.5) · 2 P2, 5 P3; ADR-0022: diverge; ADR-0020: complementa · [nota](../field-notes/2026-12-03-revisao-inicio-simplificado.md)
 - 2026-12-03 · feat/semente-gerada@0866c8e · mesmo revisor · aprovado, 3 P3; ADRs 0022 e 0020: ratifica · [nota](../field-notes/2026-12-03-reconferencia-inicio-simplificado.md)
+- 2026-12-03 · feat/semente-gerada@e5a7131 · mesmo revisor · aprovado para merge; ADRs 0022 e 0020: ratifica · [nota](../field-notes/2026-12-03-ultima-checagem-inicio-simplificado.md)
