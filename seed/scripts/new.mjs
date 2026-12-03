@@ -8,9 +8,11 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { lerAdrs, lerItens } from "./lib.mjs";
+import { lerAdrs, lerItens, semGitHerdado } from "./lib.mjs";
 
-const root = process.cwd();
+semGitHerdado();
+// de uma subpasta, vale a raiz do repositório
+const root = (() => { try { return path.resolve(execFileSync("git", ["rev-parse", "--show-toplevel"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim()); } catch { return process.cwd(); } })();
 const [tipo, titulo] = process.argv.slice(2);
 const die = (m) => { console.error(`✘ new: ${m}`); process.exit(1); };
 process.on("uncaughtException", (e) => die(String(e.stderr || e.message).trim()));
@@ -72,7 +74,7 @@ for (let i = 1; i <= TENTATIVAS; i++) {
       execFileSync("git", ["push", "-q", "origin", `${sha}:refs/heads/main`], { cwd: root, stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, RESERVA_DOCS: "1" } });
       feito = novo;
     } catch (e) {
-      if (!/\[rejected\]|non-fast-forward|fetch first|cannot lock ref|failed to update ref|incorrect old value/i.test(String(e.stderr))) throw new Error(`push da reserva recusado:\n${e.stderr}`);
+      if (!/\[rejected\]|non-fast-forward|fetch first|cannot lock ref|failed to update ref|incorrect old value|unable to migrate objects/i.test(String(e.stderr))) throw new Error(`push da reserva recusado:\n${e.stderr}`);
     }
   } finally {
     tenta(root, "worktree", "remove", "--force", tmp);

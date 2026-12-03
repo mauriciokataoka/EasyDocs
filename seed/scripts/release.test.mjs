@@ -5,8 +5,10 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { semGitHerdado } from "./lib.mjs";
 import { execFileSync } from "node:child_process";
 
+semGitHerdado();
 const env = { ...process.env, GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@t", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@t", GH_TOKEN: "invalido", GH_HOST: "invalido.test" };
 function projeto(dir) {
   const sh = (c, ...a) => execFileSync(c, a, { cwd: dir, encoding: "utf8", env });

@@ -34,4 +34,4 @@ A estrutura vigente é a do Resumo: `AGENTS.md` e `SCAFFOLD.md` do gerador vivem
 
 ## Resumo
 
-O repositório é o próprio gerador: `seed/` é o entregável que se copia para um projeto novo (não se executa aqui); a raiz usa o mesmo método, com os scripts de `seed/scripts/`. Docs canônicas em `docs/` (PRD e índices gerados, ADRs, um arquivo por item do ROADMAP, CHANGELOG, field-notes, history).
+O repositório é o próprio gerador: `seed/` é o entregável que se copia para um projeto novo (não se executa aqui); a raiz usa o mesmo método, com os scripts de `seed/scripts/`. Docs canônicas em `docs/` (PRD e índices gerados, ADRs, um arquivo por item do ROADMAP, CHANGELOG, field-notes, history). Na raiz, `README.md` é a entrada para humano e `assets/` guarda mídias e referências.

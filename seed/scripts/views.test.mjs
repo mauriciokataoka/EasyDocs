@@ -5,10 +5,12 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { semGitHerdado } from "./lib.mjs";
 import { spawn, spawnSync, execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const script = (n) => fileURLToPath(new URL(n, import.meta.url));
+semGitHerdado();
 const env = { ...process.env, GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@t", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@t" };
 function projeto() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "views-"));
@@ -164,7 +166,9 @@ test("views: o aviso dos gerados cita o caminho real do script", () => {
 
 test("pre-push: num worktree ligado, o check não herda GIT_DIR (senão os testes escrevem no repositório real)", () => {
   // o hook do seed roda scripts/check.mjs; o da raiz do EasyDocs roda npm run check
-  const hooks = ["../.githooks/pre-push", "../../.githooks/pre-push"].map((h) => fileURLToPath(new URL(h, import.meta.url))).filter((h) => fs.existsSync(h));
+  // o hook da raiz só existe no EasyDocs (scripts em seed/); num projeto gerado, ../../ sairia do projeto
+  const noEasyDocs = path.basename(fileURLToPath(new URL("..", import.meta.url))) === "seed";
+  const hooks = ["../.githooks/pre-push", ...(noEasyDocs ? ["../../.githooks/pre-push"] : [])].map((h) => fileURLToPath(new URL(h, import.meta.url))).filter((h) => fs.existsSync(h));
   assert.ok(hooks.length >= 1);
   const limpo = Object.fromEntries(Object.entries(env).filter(([k]) => !["GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "RESERVA_DOCS"].includes(k)));
   for (const hook of hooks) {
@@ -201,5 +205,65 @@ test("new: sem hooks ativos e com os scripts fora de scripts/, a reserva não de
   assert.match(fs.readFileSync(path.join(a, "docs/ROADMAP.md"), "utf8"), /node ferramentas\/views\.mjs/);
   const r = spawnSync(process.execPath, ["ferramentas/views.mjs", "--check"], { cwd: a, encoding: "utf8", env });
   assert.equal(r.status, 0, r.stderr);
+  fs.rmSync(base, { recursive: true, force: true });
+});
+
+test("fora de hook: testes, check e new não obedecem a um GIT_DIR herdado (alias do git, rebase -x)", () => {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), "sent-"));
+  const limpo = { ...env }; for (const k of ["GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "NODE_TEST_CONTEXT"]) delete limpo[k];
+  const sh = (cwd, c, ...a) => execFileSync(c, a, { cwd, encoding: "utf8", env: limpo });
+  const alvo = path.join(base, "sentinela");
+  sh(base, "git", "init", "-q", "-b", "main", alvo);
+  fs.writeFileSync(path.join(alvo, "f"), "f"); sh(alvo, "git", "add", "-A"); sh(alvo, "git", "commit", "-qm", "chore: sentinela");
+  const foto = () => sh(alvo, "git", "rev-parse", "HEAD") + sh(alvo, "git", "config", "--list", "--local") + sh(alvo, "git", "status", "--porcelain") + sh(alvo, "git", "for-each-ref");
+  const antes = foto();
+  const sujo = { ...limpo, GIT_DIR: path.join(alvo, ".git") };
+  const r = spawnSync(process.execPath, ["--test", script("release.test.mjs")], { cwd: base, env: sujo, encoding: "utf8" });
+  assert.equal(foto(), antes, "o repositório sentinela foi alterado");
+  assert.equal(r.status, 0, r.stdout);
+  // check.mjs repassa ambiente limpo aos testes do projeto (qualquer linguagem)
+  const proj = path.join(base, "p");
+  fs.mkdirSync(path.join(proj, "scripts"), { recursive: true });
+  fs.writeFileSync(path.join(proj, "scripts/test.mjs"), 'process.exit(process.env.GIT_DIR ? 1 : 0);\n');
+  const c = spawnSync(process.execPath, [script("check.mjs")], { cwd: proj, env: sujo, encoding: "utf8" });
+  assert.equal(c.status, 0, c.stderr);
+  // new.mjs cria no projeto onde foi chamado, não no repositório do GIT_DIR
+  const meu = path.join(base, "meu");
+  sh(base, "git", "init", "-q", "-b", "main", meu);
+  const n = spawnSync(process.execPath, [script("new.mjs"), "item", "Aqui"], { cwd: meu, env: sujo, encoding: "utf8" });
+  assert.equal(n.status, 0, n.stderr);
+  assert.equal(foto(), antes);
+  fs.rmSync(base, { recursive: true, force: true });
+});
+
+test("new: repete a reserva quando o remoto falha ao migrar objetos; de subpasta usa a raiz do repositório", () => {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), "new-m-"));
+  const sh = (cwd, c, ...a) => execFileSync(c, a, { cwd, encoding: "utf8", env, stdio: ["ignore", "pipe", "pipe"] });
+  const bare = path.join(base, "r.git"), a = path.join(base, "a");
+  sh(base, "git", "init", "-q", "--bare", "-b", "main", bare);
+  sh(base, "git", "init", "-q", "-b", "main", a);
+  sh(a, "git", "remote", "add", "origin", bare);
+  fs.mkdirSync(path.join(a, "ferramentas"));
+  for (const n of ["new.mjs", "views.mjs", "lib.mjs"]) fs.copyFileSync(script(n), path.join(a, "ferramentas", n));
+  sh(a, "git", "add", "-A"); sh(a, "git", "commit", "-qm", "chore: base"); sh(a, "git", "push", "-q", "origin", "main");
+  fs.writeFileSync(path.join(bare, "hooks/pre-receive"), '#!/bin/sh\n[ -f ja ] && exit 0\n: > ja\necho "unable to migrate objects to permanent storage" >&2\nexit 1\n', { mode: 0o755 });
+  fs.mkdirSync(path.join(a, "docs"), { recursive: true });
+  const r = spawnSync(process.execPath, ["../ferramentas/new.mjs", "item", "Um"], { cwd: path.join(a, "docs"), encoding: "utf8", env });
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(fs.readFileSync(path.join(a, "docs/ROADMAP.md"), "utf8"), /node ferramentas\/views\.mjs/);
+  assert.equal(fs.existsSync(path.join(a, "docs/docs")), false);
+  fs.rmSync(base, { recursive: true, force: true });
+});
+
+test("views: rodar por um atalho de pasta (junção/symlink) não acusa gerado desatualizado", () => {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), "jun-"));
+  const real = path.join(base, "real"), atalho = path.join(base, "atalho");
+  fs.mkdirSync(path.join(real, "seed/scripts"), { recursive: true });
+  for (const n of ["views.mjs", "lib.mjs"]) fs.copyFileSync(script(n), path.join(real, "seed/scripts", n));
+  assert.equal(spawnSync(process.execPath, ["seed/scripts/views.mjs"], { cwd: real, env }).status, 0);
+  fs.symlinkSync(real, atalho, "junction");
+  const r = spawnSync(process.execPath, [path.join(atalho, "seed/scripts/views.mjs"), "--check"], { cwd: atalho, env, encoding: "utf8" });
+  assert.equal(r.status, 0, r.stderr);
+  fs.rmSync(atalho, { force: true, recursive: false });
   fs.rmSync(base, { recursive: true, force: true });
 });

@@ -6,6 +6,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { execSync, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { semGitHerdado } from "./lib.mjs";
+
+semGitHerdado();
 
 const root = process.cwd();
 const ignoreArg = process.argv.indexOf("--ignore");

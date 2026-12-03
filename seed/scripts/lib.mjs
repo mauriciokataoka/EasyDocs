@@ -2,6 +2,17 @@
 // Leitura comum de ADRs e itens do ROADMAP. Sem dependências; Node >= 18.
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
+
+/**
+ * Tira do ambiente as variáveis que apontam o git para um repositório (GIT_DIR e afins). Hooks, aliases e
+ * `rebase -x` as exportam; herdadas, fariam scripts e testes escreverem no repositório errado. @ADR-0019
+ */
+export function semGitHerdado(env = process.env) {
+  let nomes = [];
+  try { nomes = execFileSync("git", ["rev-parse", "--local-env-vars"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).split(/\s+/); } catch { /* sem git: nada a limpar */ }
+  for (const n of nomes) if (n) delete env[n];
+}
 
 export const STATUS = ["proposed", "accepted", "superseded", "deprecated"];
 export const DOMINIOS = { product: "Produto", design: "Design", architecture: "Arquitetura" };

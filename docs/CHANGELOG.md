@@ -12,6 +12,7 @@ Todas as versões significativas documentadas aqui. O formato segue [Keep a Chan
 ### Fixed
 - `git push` a partir de um worktree ligado, com os hooks ativos, fazia os testes escreverem no repositório real (variáveis `GIT_DIR` herdadas pelo `pre-push`).
 - `new.mjs` sem hooks ativos enviava documentos gerados com o caminho errado do script quando ele não está em `scripts/`.
+- Fora de hook (alias do git, `rebase -x`), `check`, `new.mjs` e os testes também deixam de herdar `GIT_DIR`; a reserva repete quando o remoto falha ao migrar objetos e funciona de subpasta; o `check` por atalho de pasta não acusa gerado desatualizado.
 
 ## [1.0.0] - 2026-12-02
 

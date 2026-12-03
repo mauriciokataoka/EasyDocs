@@ -56,7 +56,7 @@ Decisão completa: [ADR-0020](adr/0020-objetivo-do-easydocs.md)
 
 ### ADR-0003 — Camadas de leitura e apresentação
 
-Três camadas de leitura: README para humano, sem jargão; `docs/` densas para o agente, ligadas por links Markdown relativos; ADRs para o porquê das decisões. Doc de agente abre com uma introdução em itálico (nos escritos à mão); nomes em kebab-case; `docs/history/` fica fora da leitura padrão. O chat recebe o essencial; o que muda doc é registrado antes da resposta.
+Três camadas de leitura: README para humano, sem jargão; `docs/` densas para o agente, ligadas por links Markdown relativos; ADRs para o porquê das decisões. Doc de agente abre com uma introdução em itálico; nomes em kebab-case; `docs/history/` fica fora da leitura padrão. O chat recebe o essencial; o que muda doc é registrado antes da resposta.
 
 Decisão completa: [ADR-0003](adr/0003-reading-layers-presentation.md)
 
@@ -82,7 +82,7 @@ Decisão completa: [ADR-0013](adr/0013-links-markdown-relativos.md)
 
 ### ADR-0002 — Estrutura de artefatos do repositório (EasyDocs)
 
-O repositório é o próprio gerador: `seed/` é o entregável que se copia para um projeto novo (não se executa aqui); a raiz usa o mesmo método, com os scripts de `seed/scripts/`. Docs canônicas em `docs/` (PRD e índices gerados, ADRs, um arquivo por item do ROADMAP, CHANGELOG, field-notes, history).
+O repositório é o próprio gerador: `seed/` é o entregável que se copia para um projeto novo (não se executa aqui); a raiz usa o mesmo método, com os scripts de `seed/scripts/`. Docs canônicas em `docs/` (PRD e índices gerados, ADRs, um arquivo por item do ROADMAP, CHANGELOG, field-notes, history). Na raiz, `README.md` é a entrada para humano e `assets/` guarda mídias e referências.
 
 Decisão completa: [ADR-0002](adr/0002-repo-artifact-structure.md)
 

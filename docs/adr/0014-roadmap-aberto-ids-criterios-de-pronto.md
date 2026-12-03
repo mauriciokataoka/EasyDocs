@@ -32,7 +32,7 @@ O ROADMAP do EasyDocs era um checklist que acumulava `[x]`, misturando feito e a
 
 ## Emenda de 2026-12-02
 
-O formato do item, o lugar da versão e a compatibilidade com o viewer descritos nos itens 2 e 4 e nas Consequências foram substituídos pela [ADR 0019](0019-seed-prd-compilado-roadmap-por-item.md): um arquivo por item, versão no campo `Versão`, e o viewer congelado não lê esse formato. Continuam valendo o roadmap só aberto, os IDs permanentes e os critérios de pronto e evidência.
+O formato do item, o lugar da versão e a compatibilidade com o viewer descritos no item 2 e nas Consequências foram substituídos pela [ADR 0019](0019-seed-prd-compilado-roadmap-por-item.md): um arquivo por item, versão no campo `Versão`, e o viewer congelado não lê esse formato. Continuam valendo o roadmap só aberto, os IDs permanentes, os estados (com o acréscimo de `congelado`), os critérios de pronto, a evidência e as regras de teste.
 
 ## Resumo
 

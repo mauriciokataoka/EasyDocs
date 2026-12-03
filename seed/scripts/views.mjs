@@ -8,7 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { STATUS, DOMINIOS, ESTADOS, ENCERRADOS, ler, campo, lerAdrs, lerItens } from "./lib.mjs";
 
-const root = process.cwd();
+const root = fs.realpathSync(process.cwd());
 const so = process.argv.includes("--check");
 const docs = path.join(root, "docs");
 const RESUMO_MAX = 800;
