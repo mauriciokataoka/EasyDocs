@@ -1,24 +1,31 @@
-// Regressão: INDEX de ADR com link na 1ª coluna (`[ADR-0001](x.md)`) é aceito; status divergente é rejeitado.
+// @ADR-0019
+// Regressão do check.mjs: projeto mínimo passa; CRLF não conta como diferença; código sem testes reprova.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 
-const run = (index) => {
+const script = (n) => fileURLToPath(new URL(n, import.meta.url));
+
+test("check: gerados em dia (mesmo em CRLF) e testes obrigatórios quando há src/", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "chk-"));
-  fs.mkdirSync(path.join(dir, "docs/adr"), { recursive: true });
-  fs.writeFileSync(path.join(dir, "docs/adr/0001-x.md"), "# ADR\n\n- Status: accepted\n");
-  fs.writeFileSync(path.join(dir, "docs/adr/INDEX.md"), index);
-  spawnSync("node", [new URL("views.mjs", import.meta.url).pathname], { cwd: dir }); // views em dia
-  const r = spawnSync("node", [new URL("check.mjs", import.meta.url).pathname], { cwd: dir });
+  const put = (f, t) => { fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true }); fs.writeFileSync(path.join(dir, f), t); };
+  const run = (s) => spawnSync(process.execPath, [script(s)], { cwd: dir, encoding: "utf8" }).status;
+  put("docs/adr/0001-x.md", "# 0001 — X\n\n- Status: accepted\n- Domínio: product\n\n## Resumo\nr\n");
+  assert.equal(run("check.mjs"), 1); // gerados ausentes
+  assert.equal(run("views.mjs"), 0);
+  assert.equal(run("check.mjs"), 0);
+  const prd = path.join(dir, "docs/PRD.md");
+  fs.writeFileSync(prd, fs.readFileSync(prd, "utf8").replace(/\n/g, "\r\n"));
+  assert.equal(run("check.mjs"), 0);
+  put("src/a.txt", "x");
+  assert.equal(run("check.mjs"), 1); // código sem scripts/test.mjs
+  put("scripts/test.mjs", "process.exit(0);\n");
+  assert.equal(run("check.mjs"), 0);
+  put("scripts/test.mjs", "process.exit(1);\n");
+  assert.equal(run("check.mjs"), 1);
   fs.rmSync(dir, { recursive: true, force: true });
-  return r.status;
-};
-
-test("check: INDEX com link, número puro e status divergente", () => {
-  assert.equal(run("| [ADR-0001](0001-x.md) | t | protocol | accepted |\n"), 0);
-  assert.equal(run("| 0001 | t | protocol | accepted |\n"), 0);
-  assert.equal(run("| 0001 | t | protocol | proposed |\n"), 1);
 });

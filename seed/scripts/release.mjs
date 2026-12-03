@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// @ADR-0015
+// @ADR-0015 @ADR-0019
 // Release automático SemVer (ADR 0015). Sem dependências; Node >= 18.
 // Uso: node scripts/release.mjs [--bump major|minor|patch] [--no-push]
 // Calcula o bump pelos Conventional Commits desde a última tag vX.Y.Z, move [Unreleased]
@@ -21,8 +21,29 @@ const pkg = path.join(root, "package.json");
 const hasNpmCheck = fs.existsSync(pkg) && JSON.parse(fs.readFileSync(pkg, "utf8")).scripts?.check;
 execFileSync(hasNpmCheck ? "npm" : "node", hasNpmCheck ? ["run", "check"] : ["scripts/check.mjs"], { cwd: root, stdio: "inherit" });
 
-let tag = "";
-try { tag = execFileSync("git", ["describe", "--tags", "--abbrev=0", "--match", "v[0-9]*"], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { /* sem tag: base 0.0.0 */ }
+const push = !process.argv.includes("--no-push");
+const tenta = (cmd, args) => { try { return execFileSync(cmd, args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim(); } catch { return null; } };
+/** Publica a tag de um commit já enviado: pelo git; se recusado (ex.: nuvem), pela API do GitHub. */
+function publicarTag(nome, sha) {
+  if (tenta("git", ["push", "origin", `refs/tags/${nome}`]) !== null) return true;
+  const obj = tenta("gh", ["api", "repos/{owner}/{repo}/git/tags", "-f", `tag=${nome}`, "-f", `message=Release ${nome.slice(1)}`, "-f", `object=${sha}`, "-f", "type=commit", "--jq", ".sha"]);
+  return obj !== null && tenta("gh", ["api", "repos/{owner}/{repo}/git/refs", "-f", `ref=refs/tags/${nome}`, "-f", `sha=${obj}`]) !== null;
+}
+const avisoTag = (nome, sha) => console.log(`⚠ tag ${nome} não publicada (commit ${sha.slice(0, 8)}). O próximo release numa máquina com permissão a publica; ou: git push origin ${nome}`);
+
+// Releases cujo commit existe mas a tag não (ex.: feitos num ambiente que recusa tag): recria a local e publica.
+const remotas = push ? tenta("git", ["ls-remote", "--tags", "origin"]) : null;
+for (const linha of git("log", "--format=%H %s").split("\n")) {
+  const m = /^([0-9a-f]+) chore\(release\): (v\d+\.\d+\.\d+)$/.exec(linha);
+  if (!m) continue;
+  const [, sha, nome] = m;
+  if (tenta("git", ["rev-parse", "-q", "--verify", `refs/tags/${nome}`]) === null) git("tag", "-a", nome, sha, "-m", `Release ${nome.slice(1)}`);
+  if (remotas !== null && !remotas.split("\n").some((l) => l.endsWith(`refs/tags/${nome}`))) {
+    if (publicarTag(nome, sha)) console.log(`✔ tag pendente ${nome} publicada`); else avisoTag(nome, sha);
+  }
+}
+
+const tag = tenta("git", ["describe", "--tags", "--abbrev=0", "--match", "v[0-9]*"]) ?? ""; // sem tag: base 0.0.0
 const [maj, min, pat] = (tag.slice(1) || "0.0.0").split(".").map(Number);
 
 let bump = arg("--bump");
@@ -65,8 +86,11 @@ git("add", "-A");
 git("commit", "-m", `chore(release): v${next}`);
 git("tag", "-a", `v${next}`, "-m", `Release ${next}`);
 console.log(`✔ v${next} (${bump}) commitado e tagueado`);
-if (!process.argv.includes("--no-push")) {
-  git("push", "origin", "HEAD");
-  git("push", "origin", `v${next}`);
-  console.log("✔ push da branch e da tag");
+if (push) {
+  if (tenta("git", ["push", "--atomic", "origin", "HEAD", `refs/tags/v${next}`]) !== null) console.log("✔ push da branch e da tag");
+  else {
+    git("push", "origin", "HEAD"); // se a branch não sobe, o release falha de verdade
+    const sha = git("rev-parse", "HEAD");
+    if (publicarTag(`v${next}`, sha)) console.log("✔ push da branch; tag publicada"); else avisoTag(`v${next}`, sha);
+  }
 }

@@ -22,3 +22,4 @@
 | 0016 | `AGENTS.md` como fonte normativa única, `field-notes/` e status de ADR | protocol | accepted |
 | 0017 | Congelar o visualizador (packages/vscode) | product | accepted |
 | 0018 | ARCHITECTURE e DESIGN geradas por script a partir das ADRs | architecture | accepted |
+| [0019](0019-seed-prd-compilado-roadmap-por-item.md) | Seed: PRD compilado, um arquivo por item, reserva de números | protocol | accepted |

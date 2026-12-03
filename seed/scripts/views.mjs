@@ -1,48 +1,85 @@
 #!/usr/bin/env node
-// @ADR-0018
-// Gera docs/ARCHITECTURE.md e docs/DESIGN.md a partir das ADRs aceitas (ADR 0018). Sem dependências; Node >= 18.
-// Uso: node scripts/views.mjs [--check]   (na raiz do projeto; --check só verifica se estão atualizados)
+// @ADR-0019
+// Gera docs/PRD.md (resumos das ADRs), docs/adr/INDEX.md, docs/ROADMAP.md e docs/history/roadmap/INDEX.md,
+// e arquiva itens encerrados. Sem dependências; Node >= 18.
+// Uso: node scripts/views.mjs [--check]   (na raiz do projeto; --check não escreve, só reprova)
 import fs from "node:fs";
 import path from "node:path";
+import { STATUS, DOMINIOS, ESTADOS, ENCERRADOS, ler, campo, lerAdrs, lerItens } from "./lib.mjs";
 
 const root = process.cwd();
+const so = process.argv.includes("--check");
 const docs = path.join(root, "docs");
-const adrDir = path.join(docs, "adr");
-const VIEWS = { architecture: "ARCHITECTURE.md", design: "DESIGN.md" };
+const RESUMO_MAX = 800;
+const erros = [];
+const rel = (f) => path.relative(root, f).split(path.sep).join("/");
+const hoje = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+// links relativos escritos a partir de `de` passam a valer a partir de `para`
+const rebase = (md, de, para) => md.replace(/\]\(([^)\s#]+)(#[^)\s]*)?\)/g, (m, p, h = "") =>
+  /^([a-z][a-z0-9+.-]*:|\/)/i.test(p) ? m : `](${path.relative(para, path.resolve(de, p)).split(path.sep).join("/")}${h})`);
+const celula = (s) => s.replace(/\|/g, "\\|");
+const aviso = (fonte) => `> Arquivo gerado por \`scripts/views.mjs\` a partir das fontes: ${fonte}. **Não edite**: altere a fonte e rode \`node scripts/views.mjs\`.`;
 
-const section = (text, name) => new RegExp(`^## ${name}\\s*\\n([\\s\\S]*?)(?=^## |(?![\\s\\S]))`, "m").exec(text)?.[1].trim() ?? "";
-// links relativos das ADRs (relativos a docs/adr/) passam a valer a partir de docs/
-const rebase = (md) => md.replace(/\]\(([^)\s#]+)(#[^)\s]*)?\)/g, (m, p, h = "") =>
-  /^([a-z][a-z0-9+.-]*:|\/)/i.test(p) ? m : `](${path.relative(docs, path.resolve(adrDir, p)).split(path.sep).join("/")}${h})`);
-
-const adrs = fs.existsSync(adrDir)
-  ? fs.readdirSync(adrDir).filter((n) => /^\d{4}-.+\.md$/.test(n) && !n.startsWith("0000-")).sort().map((n) => {
-      const text = fs.readFileSync(path.join(adrDir, n), "utf8");
-      return {
-        n, id: n.slice(0, 4),
-        title: (/^# (?:ADR[ -]?\d+\s*[—–-]\s*)?(.+)$/m.exec(text)?.[1] ?? n).trim(),
-        status: /^-\s*Status:\s*([a-z]+)/im.exec(text)?.[1]?.toLowerCase(),
-        domain: /^-\s*Dom[ií]nio:\s*([a-z]+)/im.exec(text)?.[1]?.toLowerCase(),
-        decisao: section(text, "Decisão"), consequencias: section(text, "Consequências"),
-      };
-    })
-  : [];
-
-const render = (domain) => {
-  const items = adrs.filter((a) => a.status === "accepted" && a.domain === domain);
-  const body = items.length
-    ? items.map((a) => `## ADR ${a.id} — ${a.title}\n\nFonte: [ADR ${a.id}](adr/${a.n})\n\n**Decisão**\n\n${rebase(a.decisao)}\n\n**Consequências**\n\n${rebase(a.consequencias)}\n`).join("\n")
-    : "_Nenhuma ADR aceita neste domínio ainda._\n";
-  return `View gerada por \`scripts/views.mjs\` a partir das ADRs aceitas do domínio \`${domain}\`. Não edite: altere a ADR e rode \`node scripts/views.mjs\`.\n\n# ${VIEWS[domain].replace(".md", "")}\n\n${body}`;
-};
-
-let stale = 0;
-for (const [domain, file] of Object.entries(VIEWS)) {
-  const out = path.join(docs, file);
-  const next = render(domain);
-  const cur = fs.existsSync(out) ? fs.readFileSync(out, "utf8") : null;
-  if (cur === next) continue;
-  if (process.argv.includes("--check")) { console.error(`${path.relative(root, out)} desatualizado — rode: node scripts/views.mjs`); stale = 1; }
-  else { fs.mkdirSync(docs, { recursive: true }); fs.writeFileSync(out, next); console.log(`gerado ${path.relative(root, out)}`); }
+function gravar(f, conteudo) {
+  const atual = fs.existsSync(f) ? ler(f) : null;
+  if (atual === conteudo) return;
+  if (so) erros.push(`${rel(f)} desatualizado — rode: node scripts/views.mjs`);
+  else { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, conteudo); console.log(`gerado ${rel(f)}`); }
 }
-process.exit(stale);
+
+// ADRs → PRD e índice
+const adrs = lerAdrs(root);
+for (const a of adrs) {
+  if (!STATUS.includes(a.status)) erros.push(`${rel(a.f)}: Status ausente ou inválido (${STATUS.join(" | ")})`);
+  if (!Object.hasOwn(DOMINIOS, a.dominio)) erros.push(`${rel(a.f)}: Domínio ausente ou inválido (${Object.keys(DOMINIOS).join(" | ")})`);
+  if (a.status === "accepted" && !a.resumo) erros.push(`${rel(a.f)}: ADR aceita sem a seção "## Resumo"`);
+  if (a.resumo.length > RESUMO_MAX) erros.push(`${rel(a.f)}: Resumo com ${a.resumo.length} caracteres (máximo ${RESUMO_MAX})`);
+  if (/^#/m.test(a.resumo)) erros.push(`${rel(a.f)}: o Resumo não pode ter títulos`);
+}
+for (const id of new Set(adrs.map((a) => a.id))) {
+  const iguais = adrs.filter((a) => a.id === id);
+  if (iguais.length > 1) erros.push(`ADR ${id} duplicada (${iguais.map((a) => a.n).join(", ")}) — renumere a mais nova`);
+}
+const bloco = (a) => `### ADR-${a.id} — ${a.titulo}\n\n${rebase(a.resumo, path.dirname(a.f), docs)}\n\nDecisão completa: [ADR-${a.id}](adr/${a.n})\n`;
+const aceitas = Object.entries(DOMINIOS).map(([d, nome]) => {
+  const l = adrs.filter((a) => a.status === "accepted" && a.dominio === d);
+  return `## ${nome}\n\n${l.length ? l.map(bloco).join("\n") : "_Nenhuma decisão aceita ainda._\n"}`;
+}).join("\n");
+const abertas = adrs.filter((a) => a.status === "proposed").map((a) => `- [ADR-${a.id}](adr/${a.n}) — ${a.titulo} (${a.dominio})`).join("\n");
+
+// ROADMAP: valida e arquiva encerrados
+const pAtivos = path.join(docs, "roadmap"), pHist = path.join(docs, "history/roadmap");
+for (const i of lerItens(root, "docs/roadmap")) {
+  if (!ESTADOS.includes(i.estado)) { erros.push(`${rel(i.f)}: Estado "${i.estado}" inválido (${ESTADOS.join(" | ")})`); continue; }
+  if (!ENCERRADOS.includes(i.estado)) continue;
+  if (so) { erros.push(`${rel(i.f)}: item ${i.estado} ainda no ROADMAP — rode: node scripts/views.mjs`); continue; }
+  const destino = path.join(pHist, i.n);
+  if (fs.existsSync(destino)) { erros.push(`${rel(destino)} já existe — ${i.id} não pode ser reutilizado`); continue; }
+  let t = rebase(i.texto, pAtivos, pHist);
+  if (!campo(t, "Data")) t = t.replace(/^- Estado:.*$/m, (m) => `${m}\n- Data: ${hoje()}`);
+  fs.mkdirSync(pHist, { recursive: true });
+  fs.writeFileSync(destino, t);
+  fs.rmSync(i.f);
+  console.log(`arquivado ${i.id} → ${rel(destino)}`);
+}
+const ativos = lerItens(root, "docs/roadmap");
+const arquivados = lerItens(root, "docs/history/roadmap");
+const todos = [...ativos, ...arquivados];
+for (const id of new Set(todos.map((i) => i.id))) {
+  const iguais = todos.filter((i) => i.id === id);
+  if (iguais.length > 1) erros.push(`${id} duplicado (${iguais.map((i) => rel(i.f)).join(", ")}) — IDs nunca são reutilizados`);
+}
+
+// Documentos gerados
+gravar(path.join(docs, "PRD.md"), `# PRD\n\n${aviso("resumos das ADRs aceitas")}\n\n${aceitas}\n## Em aberto\n\n${abertas || "_Nenhuma ADR aguardando decisão._"}\n`);
+gravar(path.join(docs, "adr/INDEX.md"), `# Índice de ADRs\n\n${aviso("cada ADR desta pasta")}\n\n| Nº | Título | Domínio | Status |\n|---|---|---|---|\n${adrs.map((a) => `| [${a.id}](${a.n}) | ${celula(a.titulo)} | ${a.dominio} | ${a.status} |\n`).join("")}`);
+const num = (i) => Number(i.id.slice(2));
+const tabela = (l) => `| ID | Título | Estado | Arquivo |\n|---|---|---|---|\n${l.sort((a, b) => num(a) - num(b)).map((i) => `| ${i.id} | ${celula(i.titulo)} | ${i.estado} | [abrir](roadmap/${i.n}) |\n`).join("")}`;
+const abertos = ativos.filter((i) => !ENCERRADOS.includes(i.estado));
+const vivos = abertos.filter((i) => i.estado !== "congelado"), gelo = abertos.filter((i) => i.estado === "congelado");
+const versoes = [...new Set(vivos.map((i) => i.versao))].sort((a, b) => (!a) - (!b) || a.localeCompare(b, undefined, { numeric: true }));
+const corpo = versoes.map((v) => `## ${v || "Sem versão"}\n\n${tabela(vivos.filter((i) => i.versao === v))}`).join("\n") || "_Nenhum afazer aberto._\n";
+gravar(path.join(docs, "ROADMAP.md"), `# ROADMAP\n\n${aviso("um arquivo por item em `docs/roadmap/`")} Encerrados: [índice do arquivo](history/roadmap/INDEX.md).\n\n${corpo}${gelo.length ? `\n## Congelado\n\n${tabela(gelo)}` : ""}`);
+gravar(path.join(pHist, "INDEX.md"), `# Roadmap arquivado\n\n${aviso("itens encerrados desta pasta")} IDs \`R-NNN\` nunca são reutilizados.\n\n| ID | Título | Estado final | Data | Assunto | Arquivo |\n|---|---|---|---|---|---|\n${arquivados.sort((a, b) => num(a) - num(b)).map((i) => `| ${i.id} | ${celula(i.titulo)} | ${i.estado} | ${i.data} | ${celula(i.assunto)} | [abrir](${i.n}) |\n`).join("")}`);
+
+if (erros.length) { console.error(erros.join("\n")); process.exit(1); }

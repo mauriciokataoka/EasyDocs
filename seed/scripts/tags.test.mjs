@@ -6,15 +6,17 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 
 test("tags: sem tag falha; com tag (acima/cabeçalho) passa; ID inexistente falha", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "tags-"));
   fs.mkdirSync(path.join(dir, "src"), { recursive: true });
   fs.mkdirSync(path.join(dir, "docs/adr"), { recursive: true });
   fs.writeFileSync(path.join(dir, "docs/adr/0001-x.md"), "# ADR\n");
-  fs.writeFileSync(path.join(dir, "docs/ROADMAP.md"), "- **R-004 — x**\n");
+  fs.mkdirSync(path.join(dir, "docs/roadmap"));
+  fs.writeFileSync(path.join(dir, "docs/roadmap/R-004-x.md"), "# R-004 — x\n");
   const put = (name, text) => fs.writeFileSync(path.join(dir, "src", name), text);
-  const run = () => spawnSync("node", [new URL("tags.mjs", import.meta.url).pathname], { cwd: dir, encoding: "utf8" }).status;
+  const run = () => spawnSync("node", [fileURLToPath(new URL("tags.mjs", import.meta.url))], { cwd: dir, encoding: "utf8" }).status;
   put("a.ts", "export function f() {}\n");
   assert.equal(run(), 1); // sem tag
   put("a.ts", "// @ROADMAP R-004\nexport function f() {}\n");

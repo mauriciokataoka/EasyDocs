@@ -19,8 +19,8 @@ const COMMENTISH = /^\s*(?:$|\/\/|\/\*|\*|#|@|"""|''')/;
 const errors = [];
 
 const adrIds = fs.existsSync(path.join(root, "docs/adr")) ? new Set(fs.readdirSync(path.join(root, "docs/adr")).map((n) => /^\d{4}/.exec(n)?.[0]).filter(Boolean)) : null;
-const roadmapText = ["docs/ROADMAP.md", ...(fs.existsSync(path.join(root, "docs/history/roadmap")) ? fs.readdirSync(path.join(root, "docs/history/roadmap")).map((n) => `docs/history/roadmap/${n}`) : [])]
-  .filter((f) => fs.existsSync(path.join(root, f))).map((f) => fs.readFileSync(path.join(root, f), "utf8")).join("\n");
+// um arquivo por item: o ID está no nome do arquivo
+const itens = ["docs/roadmap", "docs/history/roadmap"].flatMap((d) => (fs.existsSync(path.join(root, d)) ? fs.readdirSync(path.join(root, d)) : []));
 
 function files(dir, out = []) {
   if (!fs.existsSync(dir)) return out;
@@ -41,7 +41,7 @@ for (const f of cfg.include.flatMap((d) => files(path.join(root, d)))) {
   // referências inexistentes
   lines.forEach((l, i) => {
     for (const m of l.matchAll(/@ADR-(\d{4})\b/g)) if (adrIds && !adrIds.has(m[1])) errors.push(`${rel}:${i + 1}: @ADR-${m[1]} não existe em docs/adr/`);
-    for (const m of l.matchAll(/@ROADMAP\s+(R-\d+)\b/g)) if (!new RegExp(`(^|[^\\w-])${m[1]}(?!\\d)`).test(roadmapText)) errors.push(`${rel}:${i + 1}: ${m[1]} não existe no ROADMAP nem em docs/history/roadmap/`);
+    for (const m of l.matchAll(/@ROADMAP\s+(R-\d+)\b/g)) if (!itens.some((n) => n.startsWith(`${m[1]}-`))) errors.push(`${rel}:${i + 1}: ${m[1]} não existe no ROADMAP nem em docs/history/roadmap/`);
   });
   if (lines.slice(0, 15).some((l) => TAG.test(l))) continue; // cabeçalho cobre o módulo
   lines.forEach((l, i) => {

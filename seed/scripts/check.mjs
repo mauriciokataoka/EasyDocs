@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// @ADR-0015
+// @ADR-0015 @ADR-0019
 // Verificação genérica das docs (ADR 0015). Sem dependências; Node >= 18.
 // Uso: node scripts/check.mjs [--ignore dir1,dir2]   (executar na raiz do projeto)
 import fs from "node:fs";
@@ -9,9 +9,8 @@ import { fileURLToPath } from "node:url";
 
 const root = process.cwd();
 const ignoreArg = process.argv.indexOf("--ignore");
-const SKIP = new Set(["node_modules", ".git", "dist", "build", ".next", "docs(example)",
+const SKIP = new Set(["node_modules", ".git", "var", "dist", "build", ".next", "docs(example)",
   ...(ignoreArg > 0 ? process.argv[ignoreArg + 1].split(",") : [])]);
-const STATUS = new Set(["proposed", "accepted", "superseded", "deprecated"]);
 const errors = [];
 const warns = [];
 const rel = (p) => path.relative(root, p) || ".";
@@ -67,39 +66,7 @@ for (const f of files) {
   }
 }
 
-// 2. ADRs: status válido e coerente com o INDEX
-const adrDir = path.join(root, "docs/adr");
-if (fs.existsSync(path.join(adrDir, "INDEX.md"))) {
-  const index = fs.readFileSync(path.join(adrDir, "INDEX.md"), "utf8");
-  const rows = new Map([...index.matchAll(/^\|\s*\[?(?:ADR-)?(\d{4})\]?(?:\([^)]*\))?\s*\|.*\|\s*([a-z]+)\s*\|\s*$/gm)].map((m) => [m[1], m[2]]));
-  const adrs = fs.readdirSync(adrDir).filter((n) => /^\d{4}-.+\.md$/.test(n) && !n.startsWith("0000-"));
-  for (const n of adrs) {
-    const f = path.join(adrDir, n);
-    const id = n.slice(0, 4);
-    const st = /^-\s*Status:\s*([a-z]+)/im.exec(fs.readFileSync(f, "utf8"))?.[1]?.toLowerCase();
-    if (!st || !STATUS.has(st)) fail(f, `Status ausente ou inválido (${[...STATUS].join(" | ")})`);
-    else if (!rows.has(id)) fail(f, "ADR não consta no INDEX.md");
-    else if (rows.get(id) !== st) fail(f, `status '${st}' difere do INDEX.md ('${rows.get(id)}')`);
-    rows.delete(id);
-  }
-  for (const id of rows.keys()) fail(path.join(adrDir, "INDEX.md"), `linha ${id} sem arquivo`);
-}
-
-// 3. IDs R-NNN únicos (ROADMAP × docs/history/roadmap)
-const roadmap = path.join(root, "docs/ROADMAP.md");
-const ids = new Map();
-const addId = (id, where) => ids.set(id, [...(ids.get(id) ?? []), where]);
-if (fs.existsSync(roadmap)) {
-  for (const m of stripCode(fs.readFileSync(roadmap, "utf8")).matchAll(/^\s*[-*]\s+\*\*(R-\d+)\b/gm)) addId(m[1], "ROADMAP");
-}
-const hist = path.join(root, "docs/history/roadmap");
-if (fs.existsSync(hist)) {
-  for (const n of fs.readdirSync(hist)) {
-    const m = /^(R-\d+)-.+\.md$/.exec(n);
-    if (m) addId(m[1], `docs/history/roadmap/${n}`);
-  }
-}
-for (const [id, where] of ids) if (where.length > 1) fail(roadmap, `${id} duplicado (${where.join(", ")}) — IDs nunca são reutilizados`);
+// 2 e 3. ADRs, itens do ROADMAP, IDs e documentos gerados: validados por views.mjs (seção 5)
 
 // 4. Versão: package.json × topo do CHANGELOG; tag ausente = aviso
 const changelog = path.join(root, "docs/CHANGELOG.md");
@@ -119,11 +86,16 @@ if (top) {
   } catch { /* sem git: ignora */ }
 }
 
-// 5. Views geradas (ARCHITECTURE/DESIGN) em dia com as ADRs (ADR 0018)
+// 5. Documentos gerados em dia e fontes válidas (ADRs, itens, IDs únicos)
 const views = fileURLToPath(new URL("views.mjs", import.meta.url));
-if (fs.existsSync(views) && fs.existsSync(path.join(root, "docs/adr"))) {
+if (fs.existsSync(path.join(root, "docs"))) {
   const r = spawnSync(process.execPath, [views, "--check"], { cwd: root, encoding: "utf8" });
-  if (r.error || r.status !== 0) fail(path.join(root, "docs"), (r.error?.message ?? r.stderr).trim().split("\n").join("; "));
+  if (r.error || r.status !== 0) for (const l of (r.error?.message ?? r.stderr).trim().split("\n")) fail(path.join(root, "docs"), l);
+}
+const pastaItens = path.join(root, "docs/roadmap");
+if (fs.existsSync(pastaItens)) for (const n of fs.readdirSync(pastaItens)) {
+  const kb = fs.statSync(path.join(pastaItens, n)).size / 1024;
+  if (kb > 20) warns.push(`docs/roadmap/${n} com ${Math.round(kb)} KB: deixe só o que falta; evidência vai para docs/field-notes/`);
 }
 
 // 6. Rastreabilidade código↔docs (ADR 0012)
@@ -132,6 +104,20 @@ if (fs.existsSync(tags)) {
   const r = spawnSync(process.execPath, [tags], { cwd: root, encoding: "utf8" });
   if (r.error || r.status !== 0) for (const l of (r.error?.message ?? r.stderr).trim().split("\n")) fail(root, l);
 }
+
+// 7. Hooks versionados ativos neste clone
+if (fs.existsSync(path.join(root, ".githooks")) && fs.existsSync(path.join(root, ".git"))) {
+  const r = spawnSync("git", ["config", "core.hooksPath"], { cwd: root, encoding: "utf8" });
+  if (r.stdout?.trim() !== ".githooks") warns.push("hooks não ativados neste clone: rode git config core.hooksPath .githooks");
+}
+
+// 8. Testes do projeto: quem tem código em src/ declara scripts/test.mjs
+const temArquivo = (d) => fs.existsSync(d) && fs.readdirSync(d, { withFileTypes: true }).some((e) => (e.isDirectory() ? temArquivo(path.join(d, e.name)) : !e.name.startsWith(".")));
+const teste = path.join(root, "scripts/test.mjs");
+if (fs.existsSync(teste)) {
+  const r = spawnSync(process.execPath, [teste], { cwd: root, stdio: "inherit" });
+  if (r.status !== 0) fail(teste, `testes do projeto falharam (status ${r.status ?? r.signal})`);
+} else if (temArquivo(path.join(root, "src"))) fail(path.join(root, "src"), "há código sem testes declarados: crie scripts/test.mjs (roda os testes da linguagem do projeto)");
 
 for (const w of warns) console.warn(`aviso: ${w}`);
 if (errors.length) {
