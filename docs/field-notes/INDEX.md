@@ -23,3 +23,4 @@ Cada nota (`AAAA-MM-DD-assunto.md`) registra ambiente, comandos, resultados, lim
 | 2026-12-03 | [Última checagem da semente gerada (`b27dbd3`)](2026-12-03-ultima-checagem-semente-gerada.md) | aprovado para merge; 1 observação P3; ADR-0022: ratifica |
 | 2026-12-03 | [Revisão do início simplificado (`80ff5a5`)](2026-12-03-revisao-inicio-simplificado.md) | 2 P2, 5 P3; ADR-0022: diverge (item 5); ADR-0020: complementa |
 | 2026-12-03 | [Reconferência do início simplificado (`0866c8e`)](2026-12-03-reconferencia-inicio-simplificado.md) | 2 P2 corrigidos; 3 P3; ADR-0022 e ADR-0020: ratifica |
+| 2026-12-03 | [Última checagem do início simplificado (`e5a7131`)](2026-12-03-ultima-checagem-inicio-simplificado.md) | aprovado para merge; ADR-0022 e ADR-0020: ratifica |
