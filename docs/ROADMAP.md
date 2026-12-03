@@ -14,7 +14,7 @@
 
 | ID | Prioridade | Título | Estado | Arquivo |
 |---|---|---|---|---|
-| R-021 |  | Entregar a semente já gerada, sem SCAFFOLD | em implementação | [abrir](roadmap/R-021-entregar-a-semente-ja-gerada-sem-scaffold.md) |
+| R-021 |  | Entregar a semente já gerada, sem SCAFFOLD | pronto para revisão | [abrir](roadmap/R-021-entregar-a-semente-ja-gerada-sem-scaffold.md) |
 
 ## Congelado
 

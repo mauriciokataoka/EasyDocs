@@ -1,6 +1,6 @@
 # R-021 — Entregar a semente já gerada, sem SCAFFOLD
 
-- Estado: em implementação
+- Estado: pronto para revisão
 - Versão: v1.2.0
 - Assunto: seed, scaffold, init, determinismo
 
@@ -11,6 +11,10 @@ Agentes de provedores diferentes interpretam cada um a seu modo os passos do `SC
 ## Escopo
 
 Aprovado pelo dono em 2026-12-03 ([ADR 0022](../adr/0022-semente-entregue-ja-gerada-com-init-mjs-no-lugar-do-scaffold.md)): `seed/` traz as docs prontas (ADR do objetivo em `proposed`, itens iniciais, índices); o `SCAFFOLD.md` dá lugar a um `scripts/init.mjs` curto que faz o que não se copia (repositório git, ativação e permissão dos hooks, primeiro commit); o `AGENTS.md` manda rodá-lo quando a pasta não tem git.
+
+## Resultado em 2026-12-03
+
+Windows 11, Node 24, commit `b27dbd3`: `npm run check` aprovado (testes do seed 44/44; visualizador 1 aprovado e 6 não executados por falta de fixture). `init` demonstrado numa cópia descartável de `seed/`. macOS, nuvem e agente real: não executados.
 
 ## Dependências
 
@@ -25,8 +29,10 @@ Teste que copia `seed/` para uma pasta vazia, roda o `init` e o `check`; execuç
 - 2026-12-03 · feat/semente-gerada@c393d6c · agente independente (Claude Sonnet 5.5) · 4 P2, 5 P3; ADR-0022: diverge · [nota](../field-notes/2026-12-03-revisao-semente-gerada.md)
 - 2026-12-03 · feat/semente-gerada@7264288 · mesmo revisor · anteriores resolvidos; 1 P2 novo, 2 P3; ADR-0022: ratifica · [nota](../field-notes/2026-12-03-reconferencia-semente-gerada.md)
 - 2026-12-03 · feat/semente-gerada@90803b6 · mesmo revisor · aprovado, 2 P3; ADR-0022: ratifica · [nota](../field-notes/2026-12-03-conferencia-final-semente-gerada.md)
+- 2026-12-03 · feat/semente-gerada@b27dbd3 · mesmo revisor · aprovado para merge; ADR-0022: ratifica · [nota](../field-notes/2026-12-03-ultima-checagem-semente-gerada.md)
 
 ## Riscos
 
+- P3 aceito: com "dubious ownership" o `init` para, como deve, mas diz que o `.git` é irreconhecível e esconde a orientação do git sobre `safe.directory`.
 - Não executado: macOS, nuvem, agente real seguindo o `AGENTS.md` (`docs/CONFORMANCE.md`), git anterior ao 2.28.
 - O commit `c393d6c` concluiu o merge de `main` com mensagem `feat` em vez de `chore(merge)`; já enviado, não foi reescrito.
