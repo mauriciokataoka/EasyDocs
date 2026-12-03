@@ -16,6 +16,12 @@
 |---|---|---|---|
 | R-021 | Entregar a semente já gerada, sem SCAFFOLD | planejado | [abrir](roadmap/R-021-entregar-a-semente-ja-gerada-sem-scaffold.md) |
 
+## Sem versão
+
+| ID | Título | Estado | Arquivo |
+|---|---|---|---|
+| R-023 | Redesenhar o início de um projeto a partir da semente | planejado | [abrir](roadmap/R-023-redesenhar-o-inicio-de-um-projeto-a-partir-da-semente.md) |
+
 ## Congelado
 
 | ID | Título | Estado | Arquivo |
