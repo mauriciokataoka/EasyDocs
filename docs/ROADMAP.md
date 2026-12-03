@@ -8,14 +8,13 @@
 |---|---|---|---|
 | R-015 | Seed multiambiente (Windows, macOS, nuvem Linux) | aguardando validação | [abrir](roadmap/R-015-seed-multiambiente.md) |
 | R-019 | Ressalvas P3 da revisão do seed | planejado | [abrir](roadmap/R-019-ressalvas-p3-da-revisao-do-seed.md) |
+| R-020 | Melhorias do seed aprovadas em 2026-12-02 | em implementação | [abrir](roadmap/R-020-melhorias-do-seed-aprovadas-em-2026-12-02.md) |
 
-## Sem versão
+## v1.2.0
 
 | ID | Título | Estado | Arquivo |
 |---|---|---|---|
-| R-020 | Melhorias do seed aprovadas em 2026-12-02 | planejado | [abrir](roadmap/R-020-melhorias-do-seed-aprovadas-em-2026-12-02.md) |
 | R-021 | Entregar a semente já gerada, sem SCAFFOLD | planejado | [abrir](roadmap/R-021-entregar-a-semente-ja-gerada-sem-scaffold.md) |
-| R-022 | Levar melhorias aos projetos derivados e rever o que passou entre eles | planejado | [abrir](roadmap/R-022-levar-melhorias-aos-projetos-derivados-e-rever-o-que-passou-.md) |
 
 ## Congelado
 
@@ -27,3 +26,4 @@
 | R-005 | ROADMAP: cards arrastáveis + auto-renumeração de versão | congelado | [abrir](roadmap/R-005-cards-arrastaveis-e-renumeracao.md) |
 | R-006 | Comando/menu de contexto (opcional) | congelado | [abrir](roadmap/R-006-comando-e-menu-de-contexto.md) |
 | R-011 | Módulo BDD opcional no seed | congelado | [abrir](roadmap/R-011-modulo-bdd-opcional.md) |
+| R-022 | Levar melhorias aos projetos derivados e rever o que passou entre eles | congelado | [abrir](roadmap/R-022-levar-melhorias-aos-projetos-derivados-e-rever-o-que-passou-.md) |
