@@ -35,6 +35,12 @@ Como está hoje (R-021, não mesclado): `scripts/init.mjs` permanece no projeto;
 
 Casos a estressar: `CLAUDE.md`, `AGENTS.md` ou `README.md` existentes; `docs/` com outro formato; `scripts/` com nomes iguais (`check.mjs`); hooks próprios (husky); `package.json` com `check`; `.gitignore` e fim de linha; branch principal diferente de `main`; `main` protegida (a reserva de números envia direto); tags de versão em outro esquema; monorepo ou subpasta; árvore suja; sem git; outros agentes trabalhando; segredos no disco; Node ausente ou antigo; agente sem permissão para instalar; pasta não renomeada; início interrompido no meio.
 
+## Decidido até agora (2026-12-03)
+
+- O script de início gera os arquivos (a semente deixa de entregá-los prontos) e, depois do primeiro commit dar certo, apaga a si mesmo, o seu teste e a instrução descartável. Se o início falhar, fica tudo para repetir. Os scripts do dia a dia permanecem. Isso substituirá parte da ADR 0022.
+- Quem roda é o agente, não a pessoa; ele confere o Node e o instala se faltar; o nome do projeto é sugerido pela pasta e sempre confirmado (pedidos do dono).
+- A pergunta "é software?" sai.
+
 ## Importar um projeto existente (rascunho do autor, não decidido)
 
 O dono perguntou em 2026-12-03 como instruir a portar a documentação. A pasta da semente é copiada para dentro do projeto (ex.: `easydocs/`), sem sobrescrever nada, e o agente segue uma instrução descartável:
