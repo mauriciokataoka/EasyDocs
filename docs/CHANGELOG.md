@@ -6,6 +6,9 @@ Todas as versões significativas documentadas aqui. O formato segue [Keep a Chan
 
 ## [Unreleased]
 
+### Changed
+- Seed: testes e `check` não tocam em produção; cópias de dados reais podem ser usadas fora do git para conferir fidelidade, e o `check` passa com o conteúdo versionado.
+
 ## [1.1.0] - 2026-12-03
 
 ### Changed

@@ -6,6 +6,7 @@ Cada nota (`AAAA-MM-DD-assunto.md`) registra ambiente, comandos, resultados, lim
 
 | Data | Nota | Estado |
 |---|---|---|
+| 2026-12-05 | [Revisão da proposta sobre dados em testes](2026-12-05-revisao-regra-dados-teste.md) | complementa; recomenda separar `check` autossuficiente de validação manual com cópias reais |
 | 2026-10-15 | [Conformância do `seed/` em vários modelos](2026-10-15-conformancia-seed.md) | 8 ambiguidades corrigidas; Kimi/DeepSeek (2 arquivos) não executados |
 | 2026-10-22 | [Guarda do SCAFFOLD mal lida pelo ChatGPT](2026-10-22-guarda-scaffold-chatgpt.md) | guarda corrigida; reteste pendente |
 | 2026-12-02 | [Evolução do ROADMAP num projeto derivado](2026-12-02-evolucao-roadmap-derivado.md) | arquivamento parou em 11-09; propostas em R-017 |
