@@ -7,6 +7,7 @@ Todas as versões significativas documentadas aqui. O formato segue [Keep a Chan
 ## [Unreleased]
 
 ### Changed
+- Regra de dados em testes aplicada à raiz e à seed: `check` independente de rede e de cópias locais; totais em docs não podem identificar registros individuais.
 - Seed: testes e `check` não tocam em produção; cópias de dados reais podem ser usadas fora do git para conferir fidelidade, e o `check` passa com o conteúdo versionado.
 
 ## [1.1.0] - 2026-12-03

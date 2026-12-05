@@ -54,7 +54,7 @@ Decisão completa: [ADR-0020](adr/0020-objetivo-do-easydocs.md)
 
 ### ADR-0021 — Prioridade no ROADMAP, revisão de toda ADR, status rejected e regras de operação
 
-O item do ROADMAP tem prioridade numérica que ordena o índice. Toda ADR escrita passa por revisor independente (ratifica, complementa ou diverge) e pela reanálise do autor, que informa o que não acatou, antes de seguir para aprovação; decisão vinda do dono pode nascer aceita, com revisão antes do merge. Recusada fica `rejected`. ADR aceita autoriza implementar, sem alcançar o congelado ou adiado. Automação que falha é relatada; contornar exige perguntar. Preparo para a nuvem é script idempotente. Teste e `check` nunca usam dados reais.
+O item do ROADMAP tem prioridade numérica que ordena o índice. Toda ADR escrita passa por revisor independente (ratifica, complementa ou diverge) e pela reanálise do autor, que informa o que não acatou, antes de seguir para aprovação; decisão vinda do dono pode nascer aceita, com revisão antes do merge. Recusada fica `rejected`. ADR aceita autoriza implementar, sem alcançar o congelado ou adiado. Automação que falha é relatada; contornar exige perguntar. Preparo para a nuvem é script idempotente. Testes podem usar cópias descartáveis de dados reais; não tocam produção nem versionam esses dados, e o `check` independe de rede e cópias locais.
 
 Decisão completa: [ADR-0021](adr/0021-prioridade-revisao-de-adr-e-regras-de-operacao.md)
 
