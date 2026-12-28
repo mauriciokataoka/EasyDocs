@@ -6,6 +6,7 @@ Cada nota (`AAAA-MM-DD-assunto.md`) registra ambiente, comandos, resultados, lim
 
 | Data | Nota | Estado |
 |---|---|---|
+| 2026-12-28 | [Revisão das regras enxutas (ADR-0023, `ca8cfeb`)](2026-12-28-revisao-regras-enxutas.md) | complementa; sem P1; 3 P2 (critério de pronto da ADR-0014, freio de rodadas da ADR-0021, teste Delphi no `check`), 3 P3; check passou |
 | 2026-12-05 | [Revisão da redação aprovada sobre dados em testes](2026-12-05-revisao-redacao-dados-aprovada.md) | ratifica; destaca consistência da ADR-0021 e limites da consulta pública |
 | 2026-12-05 | [Revisão da proposta sobre dados em testes](2026-12-05-revisao-regra-dados-teste.md) | complementa; recomenda separar `check` autossuficiente de validação manual com cópias reais |
 | 2026-10-15 | [Conformância do `seed/` em vários modelos](2026-10-15-conformancia-seed.md) | 8 ambiguidades corrigidas; Kimi/DeepSeek (2 arquivos) não executados |
