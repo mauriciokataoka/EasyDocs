@@ -1,6 +1,6 @@
 # 0023 — Regras enxutas e esqueleto antes da primeira funcionalidade
 
-- Status: proposed
+- Status: accepted
 - Domínio: product
 
 ## Contexto
@@ -25,5 +25,8 @@ O `AGENTS.md` cai de cerca de 3 mil para 1,9 mil palavras nos dois arquivos. O p
 ## Revisões
 
 - 2026-12-28 · agente independente (Claude Opus 5.5) · **complementa** (3 P2, 3 P3) · [parecer](../field-notes/2026-12-28-revisao-regras-enxutas.md). Reanálise do autor: os seis achados foram aceitos e corrigidos no `AGENTS.md` da raiz e do seed (critério de pronto completo de novo, nova rodada e commit da nota de volta, teste do esqueleto onde falta o compilador, construtor fora do formulário, uma só ADR de arquitetura, mudança mista conta como código). Nada discordado.
+- 2026-12-28 · dono do projeto · **aprovou** a proposta inteira, na chamada de voz, junto com o merge do PR #1.
 
 ## Resumo
+
+O `AGENTS.md` da raiz e o do seed têm só o que o agente não descobre sozinho; o que um script valida ou faz é citado em uma linha. Não há formato fixo de resposta no chat. Durante o desenvolvimento, a revisão é leve (funciona, bloqueio real) e a completa fica para a entrega. Em todo projeto com código, antes da primeira funcionalidade o agente monta o esqueleto: camadas (domínio, aplicação, infraestrutura, interface), classes e interfaces base, um caso de uso de exemplo com teste e a ADR `architecture` da stack. Orientação a objeto quando a linguagem permitir, domínio isolado de tela, banco e framework, regra de negócio nunca em tela ou formulário. Índices de código como o CodeGraph ficam fora do seed.
