@@ -17,3 +17,4 @@
 | R-018 | Migrar o próprio EasyDocs para o formato novo do seed | concluído | 2026-12-02 | migração, formato, PRD, roadmap, AGENTS | [abrir](R-018-migrar-easydocs-para-o-formato-do-seed.md) |
 | R-020 | Melhorias do seed aprovadas em 2026-12-02 | concluído | 2026-12-03 | prioridade, revisão de ADR, rejected, automação, nuvem, testes | [abrir](R-020-melhorias-do-seed-aprovadas-em-2026-12-02.md) |
 | R-023 | Redesenhar o início de um projeto a partir da semente | concluído | 2026-12-03 | seed, init, simplificação, entrevista, Node | [abrir](R-023-redesenhar-o-inicio-de-um-projeto-a-partir-da-semente.md) |
+| R-025 | Conferências do check para Delphi e para o esqueleto | concluído | 2026-12-28 | check, tags, Delphi, Pascal, esqueleto, arquitetura | [abrir](R-025-conferencias-do-check-para-delphi-e-para-o-esqueleto.md) |
