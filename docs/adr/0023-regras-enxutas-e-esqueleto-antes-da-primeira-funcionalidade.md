@@ -22,10 +22,15 @@ Os dois `AGENTS.md` (raiz e `seed/`) tinham cerca de 20 KB e 3 mil palavras cada
 ## Consequências
 O `AGENTS.md` cai de cerca de 3 mil para 1,9 mil palavras nos dois arquivos. O primeiro trabalho de código de um projeto novo fica maior (camadas, base, exemplo e teste antes da primeira funcionalidade), em troca de não reorganizar depois. Projetos já criados não mudam; levar a mudança a eles é o R-022, congelado. A revisão leve pode deixar passar problemas de desenho até a entrega; a revisão completa na entrega continua obrigatória. Precisa ser validada num projeto novo real, com mais de um modelo, como pede a ADR 0007.
 
+## Emenda de 2026-12-28 (alinhamento)
+
+Na conferência depois do merge, o texto enxuto dizia que o `check` valida todo o cabeçalho e as seções de ADR e item, o que não é verdade: ele confere Status, Domínio e Resumo da ADR e Estado, Prioridade e as seções Objetivo, Escopo e Validação do item. O `AGENTS.md` volta a dizer, em uma linha cada, quais campos preencher e o que o `check` confere. O resto do item 1 da Decisão continua.
+
 ## Revisões
 
 - 2026-12-28 · agente independente (Claude Opus 5.5) · **complementa** (3 P2, 3 P3) · [parecer](../field-notes/2026-12-28-revisao-regras-enxutas.md). Reanálise do autor: os seis achados foram aceitos e corrigidos no `AGENTS.md` da raiz e do seed (critério de pronto completo de novo, nova rodada e commit da nota de volta, teste do esqueleto onde falta o compilador, construtor fora do formulário, uma só ADR de arquitetura, mudança mista conta como código). Nada discordado.
 - 2026-12-28 · dono do projeto · **aprovou** a proposta inteira, na chamada de voz, junto com o merge do PR #1.
+- 2026-12-28 · agente independente (Claude Opus 5.5) · emenda do alinhamento: **aprovado**, 1 P2 e 1 P3 · [parecer](../field-notes/2026-12-28-revisao-alinhamento-regras-enxutas.md). Reanálise do autor: P2 aceito (esta emenda registra a volta do detalhe; ela entra com o ok do dono no merge); P3 aceito ("exatamente" trocado por "de fato").
 
 ## Resumo
 

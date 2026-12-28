@@ -7,7 +7,7 @@ Todas as versões significativas documentadas aqui. O formato segue [Keep a Chan
 ## [Unreleased]
 
 ### Changed
-- `AGENTS.md` da raiz e do seed: diz exatamente o que o `check` valida em ADR e item (a versão enxuta dizia que validava todo o cabeçalho e as seções) e volta a explicar `Versão`, `Prioridade` e `Assunto` do item.
+- `AGENTS.md` da raiz e do seed: diz o que o `check` de fato valida em ADR e item (a versão enxuta dizia que validava todo o cabeçalho e as seções) e volta a explicar `Versão`, `Prioridade` e `Assunto` do item.
 - Seed: o modelo de item criado por `new.mjs` não traz mais a seção Percurso, que saiu das regras.
 - `CONFORMANCE.md` alinhado às regras novas: resposta curta (C5), aprovação do dono para mudar o `AGENTS.md` (C6) e esqueleto antes da funcionalidade (C8, com tarefa de código).
 - `AGENTS.md` da raiz e do seed enxutos: cerca de um terço menos texto; sai o que os scripts já garantem e o formato fixo da resposta no chat; revisão leve durante o desenvolvimento ([ADR 0023](adr/0023-regras-enxutas-e-esqueleto-antes-da-primeira-funcionalidade.md)).
