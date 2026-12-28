@@ -20,7 +20,7 @@ Os dois `AGENTS.md` (raiz e `seed/`) tinham cerca de 20 KB e 3 mil palavras cada
 - **Esqueleto como gerador de código no seed:** o seed é agnóstico de linguagem ([ADR 0020](0020-objetivo-do-easydocs.md)); um gerador por stack seria acoplamento. A regra em texto vale para qualquer linguagem e o agente monta o esqueleto na stack escolhida.
 
 ## Consequências
-O `AGENTS.md` cai de cerca de 3 mil para 1,8 mil palavras nos dois arquivos. O primeiro trabalho de código de um projeto novo fica maior (camadas, base, exemplo e teste antes da primeira funcionalidade), em troca de não reorganizar depois. Projetos já criados não mudam; levar a mudança a eles é o R-022, congelado. A revisão leve pode deixar passar problemas de desenho até a entrega; a revisão completa na entrega continua obrigatória. Precisa ser validada num projeto novo real, com mais de um modelo, como pede a ADR 0007.
+O `AGENTS.md` cai de cerca de 3 mil para 1,9 mil palavras nos dois arquivos. O primeiro trabalho de código de um projeto novo fica maior (camadas, base, exemplo e teste antes da primeira funcionalidade), em troca de não reorganizar depois. Projetos já criados não mudam; levar a mudança a eles é o R-022, congelado. A revisão leve pode deixar passar problemas de desenho até a entrega; a revisão completa na entrega continua obrigatória. Precisa ser validada num projeto novo real, com mais de um modelo, como pede a ADR 0007.
 
 ## Revisões
 

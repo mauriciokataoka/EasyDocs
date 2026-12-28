@@ -7,7 +7,7 @@ Todas as versões significativas documentadas aqui. O formato segue [Keep a Chan
 ## [Unreleased]
 
 ### Changed
-- `AGENTS.md` da raiz e do seed enxutos: cerca de 40% menos texto; sai o que os scripts já garantem e o formato fixo da resposta no chat; revisão leve durante o desenvolvimento ([ADR 0023](adr/0023-regras-enxutas-e-esqueleto-antes-da-primeira-funcionalidade.md), proposta).
+- `AGENTS.md` da raiz e do seed enxutos: cerca de um terço menos texto; sai o que os scripts já garantem e o formato fixo da resposta no chat; revisão leve durante o desenvolvimento ([ADR 0023](adr/0023-regras-enxutas-e-esqueleto-antes-da-primeira-funcionalidade.md), proposta).
 - Seed: todo projeto com código monta o esqueleto (camadas, classes base, caso de uso de exemplo com teste, ADR de arquitetura) antes da primeira funcionalidade, orientado a objeto quando a linguagem permitir.
 - Regra de dados em testes aplicada à raiz e à seed: `check` independente de rede e de cópias locais; totais em docs não podem identificar registros individuais.
 - Seed: testes e `check` não tocam em produção; cópias de dados reais podem ser usadas fora do git para conferir fidelidade, e o `check` passa com o conteúdo versionado.
