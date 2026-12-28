@@ -39,14 +39,14 @@ O projeto DEVE nascer estruturado, para não precisar ser reorganizado depois. A
 1. **Camadas**, cada uma em sua pasta: domínio (entidades e regras), aplicação (casos de uso), infraestrutura (banco, rede, arquivos, serviços externos) e interface (telas, CLI ou API). Os nomes podem seguir a convenção da linguagem.
 2. **Classes e interfaces base** de cada camada. Exemplo: o repositório é uma interface no domínio e uma classe na infraestrutura.
 3. **Um caso de uso de exemplo** que atravessa todas as camadas, com teste. Ele é o modelo que as próximas funcionalidades copiam.
-4. **Uma ADR `architecture`** com as camadas, a regra de dependência e onde cada tipo de código mora.
+4. **A ADR `architecture` da stack** (uma só ADR) com as camadas, a regra de dependência e onde cada tipo de código mora. Se a stack só compila em certas máquinas (ex.: Delphi no Windows), ela diz o que `scripts/test.mjs` faz onde falta o compilador, para o `check` não reprovar ali; o teste não rodado é registrado como `não executado`.
 
 Regras do código:
 - Orientação a objeto sempre que a linguagem permitir: regra de negócio mora em classes do domínio.
-- Dependência num só sentido: interface chama aplicação, aplicação usa o domínio, infraestrutura implementa as interfaces do domínio. O domínio não conhece tela, banco nem framework; as dependências chegam pelo construtor.
+- Dependência num só sentido: interface chama aplicação, aplicação usa o domínio, infraestrutura implementa as interfaces do domínio. O domínio não conhece tela, banco nem framework. Nas classes das camadas, as dependências chegam pelo construtor; o formulário criado pelo framework recebe o caso de uso por propriedade ou método.
 - Regra de negócio NUNCA fica em tela, formulário, evento, handler ou controller. Exemplo: no Delphi, o evento do botão só chama o caso de uso.
 - Cada funcionalidade nova segue o padrão do exemplo. Para mudar o padrão, mude antes a ADR de arquitetura.
-- Script pequeno de um arquivo, ou projeto sem código: o dono pode dispensar o esqueleto; registre a dispensa na ADR da stack.
+- Script pequeno de um arquivo, ou projeto sem código: o dono pode dispensar o esqueleto; registre a dispensa na ADR `architecture` da stack.
 
 ## ADRs (decisões do produto)
 - ADR registra SOMENTE decisão do produto: o que ele é e faz, design e arquitetura. A ADR 0001 define objetivo, público e não-objetivos. Regra de como trabalhar mora neste arquivo, nunca em ADR.
@@ -54,7 +54,7 @@ Regras do código:
 - O **Resumo** (até 800 caracteres, sem títulos) é o que aparece no PRD: o estado vigente da decisão. É obrigatório em ADR `accepted`. Mudou a decisão, mesmo em parte? Atualize o Resumo.
 - Status: `proposed` (não orienta implementação importante), `accepted` (vigente), `rejected` (recusada pelo dono, com o motivo), `superseded` (aponte a substituta) e `deprecated`. Nunca apague uma ADR.
 - ADR `accepted`, ou ordem explícita do dono, já autoriza implementar o que ela exige, sem nova permissão. Não alcança item congelado, trabalho que a decisão adia, mudança neste arquivo que o texto não descreve, nem publicação.
-- **Revisão:** toda ADR nova, ou com a decisão alterada, passa por ao menos um revisor independente (outro agente ou modelo) antes de ir ao dono. O revisor declara se **ratifica**, **complementa** ou **diverge** (complemento que muda comportamento, escopo ou critério de pronto é divergência) e grava o parecer em `docs/field-notes/`. O autor corrige o que concorda e registra em `## Revisões` uma linha por parecer e o que não acatou, com o motivo; o dono recebe essas discordâncias. Decisão que veio do dono pode nascer `accepted`, com a revisão antes do merge. Sem revisor disponível: registre `revisão não executada` e o dono decide.
+- **Revisão:** toda ADR nova, ou com a decisão alterada, passa por ao menos um revisor independente (outro agente ou modelo) antes de ir ao dono. O revisor declara se **ratifica**, **complementa** ou **diverge** (complemento que muda comportamento, escopo ou critério de pronto é divergência) e grava o parecer em `docs/field-notes/`. O autor corrige o que concorda e registra em `## Revisões` uma linha por parecer e o que não acatou, com o motivo; o dono recebe essas discordâncias. Decisão que veio do dono pode nascer `accepted`, com a revisão antes do merge. Nova rodada só quando a decisão mudar além do que o revisor propôs. O revisor commita a própria nota; se não puder, o autor a commita sem editar. Sem revisor disponível: registre `revisão não executada` e o dono decide.
 
 ## ROADMAP (o que falta fazer)
 - Crie com `node scripts/new.mjs item "Título"`. O `check` valida cabeçalho (`Estado`, `Versão`, `Prioridade`, `Assunto`) e seções (`Objetivo`, `Escopo`, `Validação`). Prioridade menor vem primeiro.
@@ -65,7 +65,7 @@ Regras do código:
 - Numa branch, traga números novos com `git merge origin/main -m "chore(merge): main"`. Conflito em documento gerado: resolva as fontes e rode `node scripts/views.mjs`.
 
 ## Pronto, revisão e testes
-- **Pronto para revisão:** escopo cumprido, testes passando, ADRs afetadas atualizadas, limitações registradas.
+- **Pronto para revisão:** escopo cumprido, testes passando, validação manual prevista feita, ADRs afetadas atualizadas, limitações registradas e nenhuma regressão conhecida sem decisão explícita. Em tela ou integração difícil de testar, a validação manual fica registrada.
 - **Concluído:** o `check` passou, o funcionamento foi demonstrado (saída de comando, teste ou execução real) e houve revisão independente por agente. Só mudança sem comportamento novo (release, renomear, formatação) dispensa revisor; registre a dispensa.
 - Durante o desenvolvimento, a revisão é leve: funciona? há bloqueio real? A revisão completa fica para a entrega, com a funcionalidade pronta e testada.
 - O revisor só revisa: tenta provar que não funciona, grava o parecer em `docs/field-notes/` e deixa ensaios em `var/` (fora do git). Quem trabalha corrige o que concorda, com teste que falha sem a correção, e leva ao dono cada discordância.
@@ -74,7 +74,7 @@ Regras do código:
 - Testes e `check` NUNCA tocam em produção (arquivos, bancos, perfis ou serviços em uso). Cópias de dados reais podem ser usadas em ambiente descartável, mas NÃO entram no git (código, testes, commits, docs, logs ou capturas); nas docs, só totais que não identifiquem registros. Fontes públicas podem ser consultadas, respeitados termos e limites. O `check` passa só com os arquivos versionados, sem rede.
 
 ## Git, verificação e versão
-- Docs vão direto na `main`. Código vai SEMPRE numa branch `type/descricao` (ex.: `feat/busca`) e entra na `main` depois do `check`, da demonstração e da revisão; apague a branch depois.
+- Docs vão direto na `main`. Código vai SEMPRE numa branch `type/descricao` (ex.: `feat/busca`) (mudança mista de código e docs conta como código) e entra na `main` depois do `check`, da demonstração e da revisão; apague a branch depois.
 - Commits em Conventional Commits: `type(scope): descrição`, com `feat`, `fix`, `docs`, `refactor`, `test` ou `chore`; `!` ou `BREAKING CHANGE:` para quebra; `Refs: ADR-0008` quando couber. Merge com `git merge --ff-only` ou mensagem `chore(merge): ...`.
 - Push automático, sem pedir aprovação. NUNCA use `--force` nem reescreva histórico publicado. Cada agente commita só a própria edição, com `git add` explícito.
 - **Verificação:** `node scripts/check.mjs` (ou `npm run check`) DEVE passar antes de concluir qualquer mudança. Os hooks em `.githooks/` regeneram os documentos no commit e rodam o `check` no push.
