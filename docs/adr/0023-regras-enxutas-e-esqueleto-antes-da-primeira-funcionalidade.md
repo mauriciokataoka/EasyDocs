@@ -22,11 +22,21 @@ Os dois `AGENTS.md` (raiz e `seed/`) tinham cerca de 20 KB e 3 mil palavras cada
 ## Consequências
 O `AGENTS.md` cai de cerca de 3 mil para 1,9 mil palavras nos dois arquivos. O primeiro trabalho de código de um projeto novo fica maior (camadas, base, exemplo e teste antes da primeira funcionalidade), em troca de não reorganizar depois. Projetos já criados não mudam; levar a mudança a eles é o R-022, congelado. A revisão leve pode deixar passar problemas de desenho até a entrega; a revisão completa na entrega continua obrigatória. Precisa ser validada num projeto novo real, com mais de um modelo, como pede a ADR 0007.
 
+## Emenda de 2026-12-28 (alinhamento)
+
+Na conferência depois do merge, o texto enxuto dizia que o `check` valida todo o cabeçalho e as seções de ADR e item, o que não é verdade: ele confere Status, Domínio e Resumo da ADR e Estado, Prioridade e as seções Objetivo, Escopo e Validação do item. O `AGENTS.md` volta a dizer, em uma linha cada, quais campos preencher e o que o `check` confere. O resto do item 1 da Decisão continua.
+
+## Emenda de 2026-12-28 (conferência do esqueleto)
+
+Decisão do dono: o `check` passa a reprovar código em `src/` quando não há ADR `accepted` com `Domínio: architecture`. Não confere as camadas em si, que variam por linguagem; confere que a estrutura foi decidida antes do código crescer. A dispensa do esqueleto também é registrada nessa ADR, então vale a mesma conferência.
+
 ## Revisões
 
 - 2026-12-28 · agente independente (Claude Opus 5.5) · **complementa** (3 P2, 3 P3) · [parecer](../field-notes/2026-12-28-revisao-regras-enxutas.md). Reanálise do autor: os seis achados foram aceitos e corrigidos no `AGENTS.md` da raiz e do seed (critério de pronto completo de novo, nova rodada e commit da nota de volta, teste do esqueleto onde falta o compilador, construtor fora do formulário, uma só ADR de arquitetura, mudança mista conta como código). Nada discordado.
 - 2026-12-28 · dono do projeto · **aprovou** a proposta inteira, na chamada de voz, junto com o merge do PR #1.
+- 2026-12-28 · agente independente (Claude Opus 5.5) · emenda do alinhamento: **aprovado**, 1 P2 e 1 P3 · [parecer](../field-notes/2026-12-28-revisao-alinhamento-regras-enxutas.md). Reanálise do autor: P2 aceito (esta emenda registra a volta do detalhe; ela entra com o ok do dono no merge); P3 aceito ("exatamente" trocado por "de fato").
+- 2026-12-28 · agente independente (Claude Opus 5.5) · emenda da conferência do esqueleto: **ratifica** · [parecer](../field-notes/2026-12-28-revisao-delphi-e-adr-de-arquitetura.md). Reanálise do autor: o P3 de que projetos já gerados podem passar a reprovar ao receber o `check` novo fica registrado; levar mudanças a eles é o R-022, congelado.
 
 ## Resumo
 
-O `AGENTS.md` da raiz e o do seed têm só o que o agente não descobre sozinho; o que um script valida ou faz é citado em uma linha. Não há formato fixo de resposta no chat. Durante o desenvolvimento, a revisão é leve (funciona, bloqueio real) e a completa fica para a entrega. Em todo projeto com código, antes da primeira funcionalidade o agente monta o esqueleto: camadas (domínio, aplicação, infraestrutura, interface), classes e interfaces base, um caso de uso de exemplo com teste e a ADR `architecture` da stack. Orientação a objeto quando a linguagem permitir, domínio isolado de tela, banco e framework, regra de negócio nunca em tela ou formulário. Índices de código como o CodeGraph ficam fora do seed.
+O `AGENTS.md` da raiz e o do seed têm só o que o agente não descobre sozinho; o que um script valida ou faz é citado em uma linha. Não há formato fixo de resposta no chat. Durante o desenvolvimento, a revisão é leve (funciona, bloqueio real) e a completa fica para a entrega. Em todo projeto com código, antes da primeira funcionalidade o agente monta o esqueleto: camadas (domínio, aplicação, infraestrutura, interface), classes e interfaces base, um caso de uso de exemplo com teste e a ADR `architecture` da stack. Orientação a objeto quando a linguagem permitir, domínio isolado de tela, banco e framework, regra de negócio nunca em tela ou formulário. O `check` reprova código em `src/` sem essa ADR aceita. Índices de código como o CodeGraph ficam fora do seed.

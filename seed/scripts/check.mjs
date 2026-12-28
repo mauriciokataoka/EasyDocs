@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// @ADR-0015 @ADR-0019
+// @ADR-0015 @ADR-0019 @ADR-0023
 // Verificação genérica das docs (ADR 0015). Sem dependências; Node >= 18.
 // Uso: node scripts/check.mjs [--ignore dir1,dir2]   (executar na raiz do projeto)
 import fs from "node:fs";
 import path from "node:path";
 import { execSync, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { semGitHerdado } from "./lib.mjs";
+import { semGitHerdado, lerAdrs } from "./lib.mjs";
 
 semGitHerdado();
 
@@ -125,6 +125,11 @@ if (fs.existsSync(teste)) {
   const r = spawnSync(process.execPath, [teste], { cwd: root, stdio: "inherit" });
   if (r.status !== 0) fail(teste, `testes do projeto falharam (status ${r.status ?? r.signal})`);
 } else if (temArquivo(path.join(root, "src"))) fail(path.join(root, "src"), "há código sem testes declarados: crie scripts/test.mjs (roda os testes da linguagem do projeto)");
+
+// 9. Código nasce estruturado (ADR 0023): com código em src/, a stack e as camadas estão numa ADR de arquitetura aceita
+if (temArquivo(path.join(root, "src")) && !lerAdrs(root).some((a) => a.status === "accepted" && a.dominio === "architecture")) {
+  fail(path.join(root, "src"), "há código sem ADR de arquitetura aceita: registre a stack, as camadas e a regra de dependência numa ADR `architecture` (seção Código do AGENTS.md)");
+}
 
 for (const w of warns) console.warn(`aviso: ${w}`);
 if (errors.length) {

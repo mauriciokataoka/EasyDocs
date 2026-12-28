@@ -66,7 +66,7 @@ Decisão completa: [ADR-0022](adr/0022-semente-entregue-ja-gerada-com-init-mjs-n
 
 ### ADR-0023 — Regras enxutas e esqueleto antes da primeira funcionalidade
 
-O `AGENTS.md` da raiz e o do seed têm só o que o agente não descobre sozinho; o que um script valida ou faz é citado em uma linha. Não há formato fixo de resposta no chat. Durante o desenvolvimento, a revisão é leve (funciona, bloqueio real) e a completa fica para a entrega. Em todo projeto com código, antes da primeira funcionalidade o agente monta o esqueleto: camadas (domínio, aplicação, infraestrutura, interface), classes e interfaces base, um caso de uso de exemplo com teste e a ADR `architecture` da stack. Orientação a objeto quando a linguagem permitir, domínio isolado de tela, banco e framework, regra de negócio nunca em tela ou formulário. Índices de código como o CodeGraph ficam fora do seed.
+O `AGENTS.md` da raiz e o do seed têm só o que o agente não descobre sozinho; o que um script valida ou faz é citado em uma linha. Não há formato fixo de resposta no chat. Durante o desenvolvimento, a revisão é leve (funciona, bloqueio real) e a completa fica para a entrega. Em todo projeto com código, antes da primeira funcionalidade o agente monta o esqueleto: camadas (domínio, aplicação, infraestrutura, interface), classes e interfaces base, um caso de uso de exemplo com teste e a ADR `architecture` da stack. Orientação a objeto quando a linguagem permitir, domínio isolado de tela, banco e framework, regra de negócio nunca em tela ou formulário. O `check` reprova código em `src/` sem essa ADR aceita. Índices de código como o CodeGraph ficam fora do seed.
 
 Decisão completa: [ADR-0023](adr/0023-regras-enxutas-e-esqueleto-antes-da-primeira-funcionalidade.md)
 
@@ -124,7 +124,7 @@ Decisão completa: [ADR-0010](adr/0010-writer-roundtrip-ast.md)
 
 ### ADR-0012 — Validação automática de tags de rastreabilidade
 
-O `check` valida a rastreabilidade código↔docs: toda entidade pública tem uma tag `@ADR`, `@PRD` ou `@ROADMAP` (no cabeçalho do arquivo ou acima dela) e a referência tem de existir. Escopo padrão `src/`, ajustável em `.taglintrc`.
+O `check` valida a rastreabilidade código↔docs: toda entidade pública tem uma tag `@ADR`, `@PRD` ou `@ROADMAP` (no cabeçalho do arquivo ou acima dela) e a referência tem de existir. Escopo padrão `src/`, ajustável em `.taglintrc`. Linguagens conferidas: JavaScript e TypeScript, Python, Go, Rust e Delphi (seção `interface` da unit).
 
 Decisão completa: [ADR-0012](adr/0012-validacao-automatica-tags.md)
 

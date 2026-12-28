@@ -95,6 +95,8 @@ test("new: dois clones reservam números diferentes, inclusive a partir de uma b
   assert.match(arvore, /docs\/roadmap\/R-001-primeiro\.md/);
   assert.match(arvore, /docs\/roadmap\/R-002-segundo\.md/);
   assert.match(arvore, /docs\/adr\/0001-objetivo\.md/);
+  // o modelo do item segue o AGENTS.md: sem a seção Percurso, que saiu das regras (ADR 0023)
+  assert.doesNotMatch(sh(b, "git", "show", "origin/main:docs/roadmap/R-002-segundo.md"), /## Percurso/);
   fs.rmSync(base, { recursive: true, force: true });
 });
 

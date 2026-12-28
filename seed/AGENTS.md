@@ -39,7 +39,7 @@ O projeto DEVE nascer estruturado, para não precisar ser reorganizado depois. A
 1. **Camadas**, cada uma em sua pasta: domínio (entidades e regras), aplicação (casos de uso), infraestrutura (banco, rede, arquivos, serviços externos) e interface (telas, CLI ou API). Os nomes podem seguir a convenção da linguagem.
 2. **Classes e interfaces base** de cada camada. Exemplo: o repositório é uma interface no domínio e uma classe na infraestrutura.
 3. **Um caso de uso de exemplo** que atravessa todas as camadas, com teste. Ele é o modelo que as próximas funcionalidades copiam.
-4. **A ADR `architecture` da stack** (uma só ADR) com as camadas, a regra de dependência e onde cada tipo de código mora. Se a stack só compila em certas máquinas (ex.: Delphi no Windows), ela diz o que `scripts/test.mjs` faz onde falta o compilador, para o `check` não reprovar ali; o teste não rodado é registrado como `não executado`.
+4. **A ADR `architecture` da stack** (uma só ADR) com as camadas, a regra de dependência e onde cada tipo de código mora. Se a stack só compila em certas máquinas (ex.: Delphi no Windows), ela diz o que `scripts/test.mjs` faz onde falta o compilador, para o `check` não reprovar ali; o teste não rodado é registrado como `não executado`. O `check` reprova código em `src/` enquanto não houver essa ADR `accepted`.
 
 Regras do código:
 - Orientação a objeto sempre que a linguagem permitir: regra de negócio mora em classes do domínio.
@@ -50,14 +50,14 @@ Regras do código:
 
 ## ADRs (decisões do produto)
 - ADR registra SOMENTE decisão do produto: o que ele é e faz, design e arquitetura. A ADR 0001 define objetivo, público e não-objetivos. Regra de como trabalhar mora neste arquivo, nunca em ADR.
-- Crie com `node scripts/new.mjs adr "Título"`, que reserva o número no remoto. O `check` valida cabeçalho e seções.
+- Crie com `node scripts/new.mjs adr "Título"`, que reserva o número no remoto e já traz o cabeçalho (`- Status:`, `- Domínio:` com `product`, `design` ou `architecture`) e as seções Contexto, Decisão, Alternativas, Consequências, Revisões e Resumo. O `check` valida Status, Domínio e Resumo.
 - O **Resumo** (até 800 caracteres, sem títulos) é o que aparece no PRD: o estado vigente da decisão. É obrigatório em ADR `accepted`. Mudou a decisão, mesmo em parte? Atualize o Resumo.
 - Status: `proposed` (não orienta implementação importante), `accepted` (vigente), `rejected` (recusada pelo dono, com o motivo), `superseded` (aponte a substituta) e `deprecated`. Nunca apague uma ADR.
 - ADR `accepted`, ou ordem explícita do dono, já autoriza implementar o que ela exige, sem nova permissão. Não alcança item congelado, trabalho que a decisão adia, mudança neste arquivo que o texto não descreve, nem publicação.
 - **Revisão:** toda ADR nova, ou com a decisão alterada, passa por ao menos um revisor independente (outro agente ou modelo) antes de ir ao dono. O revisor declara se **ratifica**, **complementa** ou **diverge** (complemento que muda comportamento, escopo ou critério de pronto é divergência) e grava o parecer em `docs/field-notes/`. O autor corrige o que concorda e registra em `## Revisões` uma linha por parecer e o que não acatou, com o motivo; o dono recebe essas discordâncias. Decisão que veio do dono pode nascer `accepted`, com a revisão antes do merge. Nova rodada só quando a decisão mudar além do que o revisor propôs. O revisor commita a própria nota; se não puder, o autor a commita sem editar. Sem revisor disponível: registre `revisão não executada` e o dono decide.
 
 ## ROADMAP (o que falta fazer)
-- Crie com `node scripts/new.mjs item "Título"`. O `check` valida cabeçalho (`Estado`, `Versão`, `Prioridade`, `Assunto`) e seções (`Objetivo`, `Escopo`, `Validação`). Prioridade menor vem primeiro.
+- Crie com `node scripts/new.mjs item "Título"`. Preencha o cabeçalho: `Versão` (a planejada, ex.: `v0.2.0`; agrupa o índice), `Prioridade` (inteiro a partir de 1; menor vem primeiro; vazio vai para o fim) e `Assunto` (palavras-chave para achar o item). O `check` valida `Estado`, `Prioridade` e as seções `Objetivo`, `Escopo` e `Validação`.
 - Escreva o item sem lacunas: contexto, motivo, critérios e exemplos, para o próximo agente não precisar supor nada.
 - Estados, escritos exatamente assim: planejado, em implementação, aguardando validação, pronto para revisão, congelado, concluído, cancelado, substituído. Congelado, cancelado e substituído levam o motivo no texto.
 - O item descreve o que falta e o estado atual; não é diário. Evidências e pareceres vão para `docs/field-notes/AAAA-MM-DD-assunto.md` (imutáveis e indexados); o item aponta para eles.
@@ -79,7 +79,7 @@ Regras do código:
 - Push automático, sem pedir aprovação. NUNCA use `--force` nem reescreva histórico publicado. Cada agente commita só a própria edição, com `git add` explícito.
 - **Verificação:** `node scripts/check.mjs` (ou `npm run check`) DEVE passar antes de concluir qualquer mudança. Os hooks em `.githooks/` regeneram os documentos no commit e rodam o `check` no push.
 - **Versão:** ao concluir trabalho com commits `feat`, `fix` ou quebra, rode `node scripts/release.mjs` na `main`, sem pedir aprovação. O script calcula a versão SemVer, atualiza o CHANGELOG e publica a tag. Se ele ainda não existir, registre a pendência no ROADMAP.
-- **Tags no código:** toda entidade pública tem uma referência a doc, `// @ADR-0008`, `// @PRD` ou `// @ROADMAP R-004`; uma tag nas 15 primeiras linhas cobre o arquivo. `@since` e `@deprecated` são opcionais. O `check` valida (`.taglintrc` define as pastas; padrão `src/`).
+- **Tags no código:** toda entidade pública tem uma referência a doc, `// @ADR-0008`, `// @PRD` ou `// @ROADMAP R-004`; uma tag nas 15 primeiras linhas cobre o arquivo. `@since` e `@deprecated` são opcionais. Em Delphi, o comentário pode ser `//`, `{ }` ou `(* *)`. O `check` confere JavaScript e TypeScript, Python, Go, Rust e Delphi, e valida (`.taglintrc` define as pastas; padrão `src/`).
 - **CI:** NÃO crie workflow para rodar o `check`. Workflow só com aprovação do dono, para o que não roda no ambiente do agente, e mínimo: só `pull_request` e `main`, `ubuntu-latest`, `concurrency` com cancelamento, `timeout-minutes`, docs ignoradas e `workflow_dispatch`.
 
 ## Segurança e operação

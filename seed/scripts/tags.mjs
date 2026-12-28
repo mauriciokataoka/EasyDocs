@@ -13,6 +13,8 @@ const PUBLIC = [
   [/\.py$/, /^(?:async\s+def|def|class)\s+[A-Za-z]/],
   [/\.go$/, /^(?:func\s+(?:\([^)]*\)\s*)?[A-Z]|type\s+[A-Z])/],
   [/\.rs$/, /^\s*pub(?:\([^)]*\))?\s+(?:async\s+)?(?:fn|struct|enum|trait|mod|const|type)\b/],
+  // Delphi: só a seção interface da unit é pública (ver seçãoPublica); declaração antecipada e `class of` não contam
+  [/\.(?:pas|dpr)$/i, /^(?:(?:procedure|function)\s+[A-Za-z_]|\s*(?:type\s+)?[A-Za-z_]\w*(?:<[^>]*>)?\s*=\s*(?:(?:packed\s+)?(?:class|record|object)\b(?!\s*(?:;|of\b))|(?:interface|dispinterface)\b(?!\s*;)|\())/i],
 ];
 const TAG = /@(?:ADR-\d{4}|PRD|ROADMAP\s+R-\d+)\b/;
 const COMMENTISH = /^\s*(?:$|\/\/|\/\*|\*|#|@|"""|''')/;
@@ -23,11 +25,15 @@ const errors = [];
 // valem apenas o bloco /* */ e as aspas triplas do Python.
 function comentarios(lines, ext) {
   const py = ext === ".py";
+  const pas = /^\.(?:pas|dpr)$/i.test(ext);
+  const codigo = []; // a linha tem algo fora de comentário (Delphi: decide se a linha acima é só comentário)
   // em Rust o apóstrofo também marca lifetime: só vale como literal de um caractere
-  const texto1 = ext === ".rs" ? /^(?:"(?:\\.|[^"\\])*"|'(?:\\[^']+|[^'\\])')/ : /^(["'`])(?:\\.|(?!\1)[^\\])*\1/;
+  // em Delphi a string é só entre apóstrofos, com '' dentro, e a barra invertida não escapa nada
+  const texto1 = pas ? /^'(?:[^']|'')*'/ : ext === ".rs" ? /^(?:"(?:\\.|[^"\\])*"|'(?:\\[^']+|[^'\\])')/ : /^(["'`])(?:\\.|(?!\1)[^\\])*\1/;
   let aberto = null; // { fim, conta }: bloco ou aspas triplas ainda abertos
-  return lines.map((l) => {
+  const textos = lines.map((l, n) => {
     let texto = "", i = 0;
+    codigo[n] = false;
     while (i < l.length) {
       if (aberto) {
         const k = l.indexOf(aberto.fim, i);
@@ -39,16 +45,32 @@ function comentarios(lines, ext) {
       }
       const resto = l.slice(i), antes = l.slice(0, i);
       if (py ? l[i] === "#" : resto.startsWith("//")) return `${texto} ${resto}`;
+      if (pas && (resto.startsWith("{") || resto.startsWith("(*"))) {
+        const fim = resto.startsWith("{") ? "}" : "*)";
+        // {$...} e (*$...*) são diretivas do compilador, não comentário
+        aberto = { fim, conta: resto[fim === "}" ? 1 : 2] !== "$" }; i += fim === "}" ? 1 : 2; continue;
+      }
       const triplo = py ? /^("""|''')/.exec(resto)?.[1] : undefined;
       // docstring: antes, na linha, só um prefixo de string (ou o ":" do def)
       if (triplo) { aberto = { fim: triplo, conta: /(?:^|:)\s*[rRuUbBfF]{0,2}$/.test(antes) }; i += 3; continue; }
-      if (!py && resto.startsWith("/*")) { aberto = { fim: "*/", conta: true }; i += 2; continue; }
+      if (!py && !pas && resto.startsWith("/*")) { aberto = { fim: "*/", conta: true }; i += 2; continue; }
       const literal = texto1.exec(resto)
-        ?? (!py && /(?:^|[(,=:[!&|?{};]|=>|\breturn)\s*$/.test(antes) ? /^\/(?:\\.|\[(?:\\.|[^\]\\])*\]|[^/\\[])+\//.exec(resto) : null);
+        ?? (!py && !pas && /(?:^|[(,=:[!&|?{};]|=>|\breturn)\s*$/.test(antes) ? /^\/(?:\\.|\[(?:\\.|[^\]\\])*\]|[^/\\[])+\//.exec(resto) : null);
+      if (literal || /\S/.test(l[i])) codigo[n] = true;
       i += literal ? literal[0].length : 1;
     }
     return texto;
   });
+  return { textos, codigo };
+}
+
+// Delphi: as declarações públicas da unit ficam entre `interface` e `implementation`
+function secaoPublica(lines, ext) {
+  if (!/^\.(?:pas|dpr)$/i.test(ext)) return () => true;
+  const ini = lines.findIndex((l) => /^\s*interface\s*(?:\/\/.*|\{[^}]*\}|\(\*.*?\*\))?\s*$/i.test(l));
+  if (ini < 0) return () => false;
+  const fim = lines.findIndex((l, i) => i > ini && /^\s*implementation\b/i.test(l));
+  return (i) => i > ini && (fim < 0 || i < fim);
 }
 
 const adrIds = fs.existsSync(path.join(root, "docs/adr")) ? new Set(fs.readdirSync(path.join(root, "docs/adr")).map((n) => /^\d{4}/.exec(n)?.[0]).filter(Boolean)) : null;
@@ -69,20 +91,25 @@ function files(dir, out = []) {
 for (const f of cfg.include.flatMap((d) => files(path.join(root, d)))) {
   const rule = PUBLIC.find(([ext]) => ext.test(f));
   if (!rule) continue;
-  const lines = fs.readFileSync(f, "utf8").split("\n");
+  const lines = fs.readFileSync(f, "utf8").split(/\r?\n/);
   const rel = path.relative(root, f);
   // referências inexistentes
   lines.forEach((l, i) => {
     for (const m of l.matchAll(/@ADR-(\d{4})\b/g)) if (adrIds && !adrIds.has(m[1])) errors.push(`${rel}:${i + 1}: @ADR-${m[1]} não existe em docs/adr/`);
     for (const m of l.matchAll(/@ROADMAP\s+(R-\d+)\b/g)) if (!itens.some((n) => n.startsWith(`${m[1]}-`))) errors.push(`${rel}:${i + 1}: ${m[1]} não existe no ROADMAP nem em docs/history/roadmap/`);
   });
-  const nota = comentarios(lines, path.extname(f));
+  const ext = path.extname(f), pas = /^\.(?:pas|dpr)$/i.test(ext);
+  const { textos: nota, codigo } = comentarios(lines, ext);
+  const publica = secaoPublica(lines, ext);
+  // linha que pode estar entre a tag e a entidade: comentário, linha vazia e, no Delphi, atributo [Assim]
+  const soComentario = (j) => (pas ? !codigo[j] || /^\s*\[/.test(lines[j]) : COMMENTISH.test(lines[j]));
   if (nota.slice(0, 15).some((l) => TAG.test(l))) continue; // cabeçalho cobre o módulo
   lines.forEach((l, i) => {
-    if (!rule[1].test(l)) return;
+    // no Delphi, código comentado dentro de { } ou (* *) não é declaração
+    if (!rule[1].test(l) || !publica(i) || (pas && !codigo[i])) return;
     let j = i - 1;
     const above = [];
-    while (j >= 0 && i - j <= 8 && COMMENTISH.test(lines[j])) above.push(nota[j--]);
+    while (j >= 0 && i - j <= 8 && soComentario(j)) above.push(nota[j--]);
     const below = f.endsWith(".py") ? nota.slice(i + 1, i + 5) : [];
     if (![...above, ...below].some((x) => TAG.test(x))) errors.push(`${rel}:${i + 1}: entidade pública sem @ADR-NNNN, @PRD ou @ROADMAP R-NNN em comentário: ${l.trim().slice(0, 60)}`);
   });
