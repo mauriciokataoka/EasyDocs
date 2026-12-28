@@ -14,7 +14,7 @@ const PUBLIC = [
   [/\.go$/, /^(?:func\s+(?:\([^)]*\)\s*)?[A-Z]|type\s+[A-Z])/],
   [/\.rs$/, /^\s*pub(?:\([^)]*\))?\s+(?:async\s+)?(?:fn|struct|enum|trait|mod|const|type)\b/],
   // Delphi: só a seção interface da unit é pública (ver seçãoPublica); declaração antecipada e `class of` não contam
-  [/\.(?:pas|dpr)$/i, /^(?:(?:procedure|function)\s+[A-Za-z_]|\s*[A-Za-z_]\w*(?:<[^>]*>)?\s*=\s*(?:(?:packed\s+)?(?:class|record|object)\b(?!\s*(?:;|of\b))|(?:interface|dispinterface)\b(?!\s*;)|\())/i],
+  [/\.(?:pas|dpr)$/i, /^(?:(?:procedure|function)\s+[A-Za-z_]|\s*(?:type\s+)?[A-Za-z_]\w*(?:<[^>]*>)?\s*=\s*(?:(?:packed\s+)?(?:class|record|object)\b(?!\s*(?:;|of\b))|(?:interface|dispinterface)\b(?!\s*;)|\())/i],
 ];
 const TAG = /@(?:ADR-\d{4}|PRD|ROADMAP\s+R-\d+)\b/;
 const COMMENTISH = /^\s*(?:$|\/\/|\/\*|\*|#|@|"""|''')/;
@@ -67,7 +67,7 @@ function comentarios(lines, ext) {
 // Delphi: as declarações públicas da unit ficam entre `interface` e `implementation`
 function secaoPublica(lines, ext) {
   if (!/^\.(?:pas|dpr)$/i.test(ext)) return () => true;
-  const ini = lines.findIndex((l) => /^\s*interface\s*$/i.test(l));
+  const ini = lines.findIndex((l) => /^\s*interface\s*(?:\/\/.*|\{[^}]*\}|\(\*.*?\*\))?\s*$/i.test(l));
   if (ini < 0) return () => false;
   const fim = lines.findIndex((l, i) => i > ini && /^\s*implementation\b/i.test(l));
   return (i) => i > ini && (fim < 0 || i < fim);
@@ -105,7 +105,8 @@ for (const f of cfg.include.flatMap((d) => files(path.join(root, d)))) {
   const soComentario = (j) => (pas ? !codigo[j] || /^\s*\[/.test(lines[j]) : COMMENTISH.test(lines[j]));
   if (nota.slice(0, 15).some((l) => TAG.test(l))) continue; // cabeçalho cobre o módulo
   lines.forEach((l, i) => {
-    if (!rule[1].test(l) || !publica(i)) return;
+    // no Delphi, código comentado dentro de { } ou (* *) não é declaração
+    if (!rule[1].test(l) || !publica(i) || (pas && !codigo[i])) return;
     let j = i - 1;
     const above = [];
     while (j >= 0 && i - j <= 8 && soComentario(j)) above.push(nota[j--]);

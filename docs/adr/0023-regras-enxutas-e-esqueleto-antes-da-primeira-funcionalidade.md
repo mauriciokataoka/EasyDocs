@@ -35,6 +35,7 @@ Decisão do dono: o `check` passa a reprovar código em `src/` quando não há A
 - 2026-12-28 · agente independente (Claude Opus 5.5) · **complementa** (3 P2, 3 P3) · [parecer](../field-notes/2026-12-28-revisao-regras-enxutas.md). Reanálise do autor: os seis achados foram aceitos e corrigidos no `AGENTS.md` da raiz e do seed (critério de pronto completo de novo, nova rodada e commit da nota de volta, teste do esqueleto onde falta o compilador, construtor fora do formulário, uma só ADR de arquitetura, mudança mista conta como código). Nada discordado.
 - 2026-12-28 · dono do projeto · **aprovou** a proposta inteira, na chamada de voz, junto com o merge do PR #1.
 - 2026-12-28 · agente independente (Claude Opus 5.5) · emenda do alinhamento: **aprovado**, 1 P2 e 1 P3 · [parecer](../field-notes/2026-12-28-revisao-alinhamento-regras-enxutas.md). Reanálise do autor: P2 aceito (esta emenda registra a volta do detalhe; ela entra com o ok do dono no merge); P3 aceito ("exatamente" trocado por "de fato").
+- 2026-12-28 · agente independente (Claude Opus 5.5) · emenda da conferência do esqueleto: **ratifica** · [parecer](../field-notes/2026-12-28-revisao-delphi-e-adr-de-arquitetura.md). Reanálise do autor: o P3 de que projetos já gerados podem passar a reprovar ao receber o `check` novo fica registrado; levar mudanças a eles é o R-022, congelado.
 
 ## Resumo
 

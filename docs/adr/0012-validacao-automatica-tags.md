@@ -39,6 +39,8 @@ Decisão do dono: o `tags.mjs` passa a conferir Delphi. Numa unit `.pas`, é pú
 
 ## Revisões
 
+- 2026-12-28 · agente independente (Claude Opus 5.5) · emenda Delphi: **ratifica**, 2 P2 e 4 P3 · [parecer](../field-notes/2026-12-28-revisao-delphi-e-adr-de-arquitetura.md). Reanálise do autor: os dois P2 (código comentado em bloco cobrado; `type` e declaração na mesma linha) e o P3 de `interface` com comentário foram corrigidos, com teste. Mantidos, por serem raros: constante entre parênteses cobrada como enumeração e genérico aninhado não reconhecido.
+
 - 2026-12-03 · revisor externo (Codex Desktop, GPT-6) · **complementa** · [parecer](../field-notes/2026-12-03-revisao-geral-codex-desktop-gpt-6.md)
 - 2026-12-03 · revisor externo (OpenCode, Muse Wonder) · **complementa** · [parecer](../field-notes/2026-12-03-revisao-geral-opencode-muse-wonder.md)
 - Reanálise do autor: aceito; o `tags.mjs` só aceita a tag completa e em comentário, sem mudar a decisão · [reconferência](../field-notes/2026-12-03-ultima-checagem-achados-externos.md).

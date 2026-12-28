@@ -109,6 +109,8 @@ test("tags: Delphi (unit .pas) confere a seção interface", () => {
       "enumeração sem tag": unit("type", "  TCor = (cAzul, cVerde);"),
       "tag dentro de string": unit("const S = '@PRD';", ...classe),
       "tag em diretiva não é comentário": unit("{$I @PRD.inc}", ...longe, ...classe),
+      "type e classe na mesma linha": unit("type TFoo = class", "  end;"),
+      "comentário depois de interface": ["unit U;", "interface // pública", ...classe, "implementation", "end."],
     },
     aprova: {
       "cabeçalho com //": ["// @ADR-0001", ...unit(...classe)],
@@ -120,6 +122,7 @@ test("tags: Delphi (unit .pas) confere a seção interface", () => {
       "declaração antecipada sem tag": unit(...longe, "type", "  TFoo = class;", "  TMeta = class of TObject;", "  // @PRD", "  TFoo = class", "  end;"),
       "classe só na implementation": ["unit U;", "interface", ...longe, "implementation", "type", "  TPrivada = class", "  end;", "end."],
       "programa .dpr não tem entidade pública": ["program P;", "uses U;", "begin", "end."],
+      "código comentado em bloco não é declaração": unit(...longe, "{", "  TFalsa = class", "  end;", "}", "// @PRD", "function Soma(A, B: Integer): Integer;"),
     },
   };
   for (const [esperado, lista] of Object.entries(casos)) for (const [caso, linhas] of Object.entries(lista)) {
