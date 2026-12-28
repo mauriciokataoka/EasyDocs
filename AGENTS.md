@@ -42,7 +42,7 @@ Esta seção é o que o seed manda fazer em todo projeto novo ([ADR-0023](docs/a
 1. **Camadas**, cada uma em sua pasta: domínio (entidades e regras), aplicação (casos de uso), infraestrutura (banco, rede, arquivos, serviços externos) e interface (telas, CLI ou API). Os nomes podem seguir a convenção da linguagem.
 2. **Classes e interfaces base** de cada camada. Exemplo: o repositório é uma interface no domínio e uma classe na infraestrutura.
 3. **Um caso de uso de exemplo** que atravessa todas as camadas, com teste. Ele é o modelo que as próximas funcionalidades copiam.
-4. **A ADR `architecture` da stack** (uma só ADR) com as camadas, a regra de dependência e onde cada tipo de código mora. Se a stack só compila em certas máquinas (ex.: Delphi no Windows), ela diz o que `scripts/test.mjs` faz onde falta o compilador, para o `check` não reprovar ali; o teste não rodado é registrado como `não executado`.
+4. **A ADR `architecture` da stack** (uma só ADR) com as camadas, a regra de dependência e onde cada tipo de código mora. Se a stack só compila em certas máquinas (ex.: Delphi no Windows), ela diz o que `scripts/test.mjs` faz onde falta o compilador, para o `check` não reprovar ali; o teste não rodado é registrado como `não executado`. O `check` reprova código em `src/` enquanto não houver essa ADR `accepted`.
 
 Regras do código:
 - Orientação a objeto sempre que a linguagem permitir: regra de negócio mora em classes do domínio.

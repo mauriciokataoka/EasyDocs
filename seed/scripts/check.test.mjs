@@ -22,6 +22,8 @@ test("check: gerados em dia (mesmo em CRLF) e testes obrigatórios quando há sr
   fs.writeFileSync(prd, fs.readFileSync(prd, "utf8").replace(/\n/g, "\r\n"));
   assert.equal(run("check.mjs"), 0);
   put("src/a.txt", "x");
+  put("docs/adr/0002-stack.md", "# 0002 — Stack\n\n- Status: accepted\n- Domínio: architecture\n\n## Resumo\nr\n");
+  assert.equal(run("views.mjs"), 0);
   assert.equal(run("check.mjs"), 1); // código sem scripts/test.mjs
   put("scripts/test.mjs", "process.exit(0);\n");
   assert.equal(run("check.mjs"), 0);
@@ -57,5 +59,27 @@ test("check: âncoras com sublinhado nas pontas, link em código e emoji no come
   ].join("\n\n"));
   const r = spawnSync(process.execPath, [script("check.mjs")], { cwd: dir, encoding: "utf8" });
   assert.equal(r.status, 0, r.stderr);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("check: código em src/ exige ADR de arquitetura aceita (ADR 0023)", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "chk-"));
+  const put = (f, t) => { fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true }); fs.writeFileSync(path.join(dir, f), t); };
+  const run = (s) => spawnSync(process.execPath, [script(s)], { cwd: dir, encoding: "utf8" });
+  const adr = (status) => put("docs/adr/0002-stack.md", `# 0002 — Stack\n\n- Status: ${status}\n- Domínio: architecture\n\n## Resumo\nr\n`);
+  put("docs/adr/0001-x.md", "# 0001 — X\n\n- Status: accepted\n- Domínio: product\n\n## Resumo\nr\n");
+  put("scripts/test.mjs", "process.exit(0);\n");
+  assert.equal(run("views.mjs").status, 0);
+  assert.equal(run("check.mjs").status, 0); // sem código: não exige
+  put("src/a.txt", "x");
+  const sem = run("check.mjs");
+  assert.equal(sem.status, 1);
+  assert.match(sem.stderr, /ADR de arquitetura/);
+  adr("proposed");
+  assert.equal(run("views.mjs").status, 0);
+  assert.equal(run("check.mjs").status, 1); // proposta ainda não vale
+  adr("accepted");
+  assert.equal(run("views.mjs").status, 0);
+  assert.equal(run("check.mjs").status, 0);
   fs.rmSync(dir, { recursive: true, force: true });
 });

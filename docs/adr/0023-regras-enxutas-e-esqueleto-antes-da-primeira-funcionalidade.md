@@ -26,6 +26,10 @@ O `AGENTS.md` cai de cerca de 3 mil para 1,9 mil palavras nos dois arquivos. O p
 
 Na conferência depois do merge, o texto enxuto dizia que o `check` valida todo o cabeçalho e as seções de ADR e item, o que não é verdade: ele confere Status, Domínio e Resumo da ADR e Estado, Prioridade e as seções Objetivo, Escopo e Validação do item. O `AGENTS.md` volta a dizer, em uma linha cada, quais campos preencher e o que o `check` confere. O resto do item 1 da Decisão continua.
 
+## Emenda de 2026-12-28 (conferência do esqueleto)
+
+Decisão do dono: o `check` passa a reprovar código em `src/` quando não há ADR `accepted` com `Domínio: architecture`. Não confere as camadas em si, que variam por linguagem; confere que a estrutura foi decidida antes do código crescer. A dispensa do esqueleto também é registrada nessa ADR, então vale a mesma conferência.
+
 ## Revisões
 
 - 2026-12-28 · agente independente (Claude Opus 5.5) · **complementa** (3 P2, 3 P3) · [parecer](../field-notes/2026-12-28-revisao-regras-enxutas.md). Reanálise do autor: os seis achados foram aceitos e corrigidos no `AGENTS.md` da raiz e do seed (critério de pronto completo de novo, nova rodada e commit da nota de volta, teste do esqueleto onde falta o compilador, construtor fora do formulário, uma só ADR de arquitetura, mudança mista conta como código). Nada discordado.
@@ -34,4 +38,4 @@ Na conferência depois do merge, o texto enxuto dizia que o `check` valida todo 
 
 ## Resumo
 
-O `AGENTS.md` da raiz e o do seed têm só o que o agente não descobre sozinho; o que um script valida ou faz é citado em uma linha. Não há formato fixo de resposta no chat. Durante o desenvolvimento, a revisão é leve (funciona, bloqueio real) e a completa fica para a entrega. Em todo projeto com código, antes da primeira funcionalidade o agente monta o esqueleto: camadas (domínio, aplicação, infraestrutura, interface), classes e interfaces base, um caso de uso de exemplo com teste e a ADR `architecture` da stack. Orientação a objeto quando a linguagem permitir, domínio isolado de tela, banco e framework, regra de negócio nunca em tela ou formulário. Índices de código como o CodeGraph ficam fora do seed.
+O `AGENTS.md` da raiz e o do seed têm só o que o agente não descobre sozinho; o que um script valida ou faz é citado em uma linha. Não há formato fixo de resposta no chat. Durante o desenvolvimento, a revisão é leve (funciona, bloqueio real) e a completa fica para a entrega. Em todo projeto com código, antes da primeira funcionalidade o agente monta o esqueleto: camadas (domínio, aplicação, infraestrutura, interface), classes e interfaces base, um caso de uso de exemplo com teste e a ADR `architecture` da stack. Orientação a objeto quando a linguagem permitir, domínio isolado de tela, banco e framework, regra de negócio nunca em tela ou formulário. O `check` reprova código em `src/` sem essa ADR aceita. Índices de código como o CodeGraph ficam fora do seed.
