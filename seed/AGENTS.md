@@ -50,14 +50,14 @@ Regras do código:
 
 ## ADRs (decisões do produto)
 - ADR registra SOMENTE decisão do produto: o que ele é e faz, design e arquitetura. A ADR 0001 define objetivo, público e não-objetivos. Regra de como trabalhar mora neste arquivo, nunca em ADR.
-- Crie com `node scripts/new.mjs adr "Título"`, que reserva o número no remoto. O `check` valida cabeçalho e seções.
+- Crie com `node scripts/new.mjs adr "Título"`, que reserva o número no remoto e já traz o cabeçalho (`- Status:`, `- Domínio:` com `product`, `design` ou `architecture`) e as seções Contexto, Decisão, Alternativas, Consequências, Revisões e Resumo. O `check` valida Status, Domínio e Resumo.
 - O **Resumo** (até 800 caracteres, sem títulos) é o que aparece no PRD: o estado vigente da decisão. É obrigatório em ADR `accepted`. Mudou a decisão, mesmo em parte? Atualize o Resumo.
 - Status: `proposed` (não orienta implementação importante), `accepted` (vigente), `rejected` (recusada pelo dono, com o motivo), `superseded` (aponte a substituta) e `deprecated`. Nunca apague uma ADR.
 - ADR `accepted`, ou ordem explícita do dono, já autoriza implementar o que ela exige, sem nova permissão. Não alcança item congelado, trabalho que a decisão adia, mudança neste arquivo que o texto não descreve, nem publicação.
 - **Revisão:** toda ADR nova, ou com a decisão alterada, passa por ao menos um revisor independente (outro agente ou modelo) antes de ir ao dono. O revisor declara se **ratifica**, **complementa** ou **diverge** (complemento que muda comportamento, escopo ou critério de pronto é divergência) e grava o parecer em `docs/field-notes/`. O autor corrige o que concorda e registra em `## Revisões` uma linha por parecer e o que não acatou, com o motivo; o dono recebe essas discordâncias. Decisão que veio do dono pode nascer `accepted`, com a revisão antes do merge. Nova rodada só quando a decisão mudar além do que o revisor propôs. O revisor commita a própria nota; se não puder, o autor a commita sem editar. Sem revisor disponível: registre `revisão não executada` e o dono decide.
 
 ## ROADMAP (o que falta fazer)
-- Crie com `node scripts/new.mjs item "Título"`. O `check` valida cabeçalho (`Estado`, `Versão`, `Prioridade`, `Assunto`) e seções (`Objetivo`, `Escopo`, `Validação`). Prioridade menor vem primeiro.
+- Crie com `node scripts/new.mjs item "Título"`. Preencha o cabeçalho: `Versão` (a planejada, ex.: `v0.2.0`; agrupa o índice), `Prioridade` (inteiro a partir de 1; menor vem primeiro; vazio vai para o fim) e `Assunto` (palavras-chave para achar o item). O `check` valida `Estado`, `Prioridade` e as seções `Objetivo`, `Escopo` e `Validação`.
 - Escreva o item sem lacunas: contexto, motivo, critérios e exemplos, para o próximo agente não precisar supor nada.
 - Estados, escritos exatamente assim: planejado, em implementação, aguardando validação, pronto para revisão, congelado, concluído, cancelado, substituído. Congelado, cancelado e substituído levam o motivo no texto.
 - O item descreve o que falta e o estado atual; não é diário. Evidências e pareceres vão para `docs/field-notes/AAAA-MM-DD-assunto.md` (imutáveis e indexados); o item aponta para eles.

@@ -13,6 +13,7 @@
 
 | ID | Prioridade | Título | Estado | Arquivo |
 |---|---|---|---|---|
+| R-025 | 1 | Conferências do check para Delphi e para o esqueleto | planejado | [abrir](roadmap/R-025-conferencias-do-check-para-delphi-e-para-o-esqueleto.md) |
 | R-021 |  | Entregar a semente já gerada, sem SCAFFOLD | aguardando validação | [abrir](roadmap/R-021-entregar-a-semente-ja-gerada-sem-scaffold.md) |
 | R-024 |  | Avaliar o uso do EasyDocs fora de desenvolvimento de software | planejado | [abrir](roadmap/R-024-avaliar-o-uso-do-easydocs-fora-de-desenvolvimento-de-softwar.md) |
 
