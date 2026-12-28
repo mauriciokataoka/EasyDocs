@@ -82,7 +82,7 @@ Regras do código:
 - Push automático, sem pedir aprovação. NUNCA use `--force` nem reescreva histórico publicado. Cada agente commita só a própria edição, com `git add` explícito.
 - **Verificação:** `npm run check` DEVE passar antes de concluir qualquer mudança. Os hooks em `.githooks/` regeneram os documentos no commit e rodam o `check` no push.
 - **Versão:** ao concluir trabalho com commits `feat`, `fix` ou quebra, rode `npm run release` na `main`, sem pedir aprovação. O script calcula a versão SemVer, atualiza o CHANGELOG e publica a tag.
-- **Tags no código:** toda entidade pública tem uma referência a doc, `// @ADR-0008`, `// @PRD` ou `// @ROADMAP R-004`; uma tag nas 15 primeiras linhas cobre o arquivo. `@since` e `@deprecated` são opcionais. O `check` valida; aqui o `.taglintrc` verifica `seed/scripts`.
+- **Tags no código:** toda entidade pública tem uma referência a doc, `// @ADR-0008`, `// @PRD` ou `// @ROADMAP R-004`; uma tag nas 15 primeiras linhas cobre o arquivo. `@since` e `@deprecated` são opcionais. Em Delphi, o comentário pode ser `//`, `{ }` ou `(* *)`. O `check` confere JavaScript e TypeScript, Python, Go, Rust e Delphi, e valida; aqui o `.taglintrc` verifica `seed/scripts`.
 - **CI:** NÃO crie workflow para rodar o `check`. Workflow só com aprovação do dono, para o que não roda no ambiente do agente, e mínimo: só `pull_request` e `main`, `ubuntu-latest`, `concurrency` com cancelamento, `timeout-minutes`, docs ignoradas e `workflow_dispatch`.
 
 ## Segurança e operação

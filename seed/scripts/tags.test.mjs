@@ -93,3 +93,42 @@ test("tags: sintaxe difícil não esconde comentário válido", () => {
   }
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+test("tags: Delphi (unit .pas) confere a seção interface", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "tags-"));
+  fs.mkdirSync(path.join(dir, "src"), { recursive: true });
+  const longe = Array(20).fill("  // texto sem tag");
+  const unit = (...corpo) => ["unit U;", "", "interface", "", ...corpo, "", "implementation", "", "end."];
+  const classe = ["type", "  TFoo = class", "  public", "    procedure Run;", "  end;"];
+  const casos = {
+    reprova: {
+      "classe sem tag": unit(...classe),
+      "function pública sem tag": unit("function Soma(A, B: Integer): Integer;"),
+      "record sem tag": unit("type", "  TPonto = record", "    X, Y: Integer;", "  end;"),
+      "interface sem tag": unit("type", "  IRepo = interface", "  end;"),
+      "enumeração sem tag": unit("type", "  TCor = (cAzul, cVerde);"),
+      "tag dentro de string": unit("const S = '@PRD';", ...classe),
+      "tag em diretiva não é comentário": unit("{$I @PRD.inc}", ...longe, ...classe),
+    },
+    aprova: {
+      "cabeçalho com //": ["// @ADR-0001", ...unit(...classe)],
+      "cabeçalho com chaves": ["{ @PRD }", ...unit(...classe)],
+      "cabeçalho com (* *)": ["(* @PRD *)", ...unit(...classe)],
+      "bloco de chaves acima, com atributo": unit(...longe, "type", "  { Entidade base", "    do domínio. @PRD }", "  [TestFixture]", "  TFoo = class", "  end;"),
+      "function com // acima": unit(...longe, "// @PRD", "function Soma(A, B: Integer): Integer;"),
+      "barra invertida na string não esconde o comentário": unit("const P = 'C:\\';", ...longe, "// @PRD", "function Soma(A, B: Integer): Integer;"),
+      "declaração antecipada sem tag": unit(...longe, "type", "  TFoo = class;", "  TMeta = class of TObject;", "  // @PRD", "  TFoo = class", "  end;"),
+      "classe só na implementation": ["unit U;", "interface", ...longe, "implementation", "type", "  TPrivada = class", "  end;", "end."],
+      "programa .dpr não tem entidade pública": ["program P;", "uses U;", "begin", "end."],
+    },
+  };
+  for (const [esperado, lista] of Object.entries(casos)) for (const [caso, linhas] of Object.entries(lista)) {
+    const nome = caso.includes(".dpr") ? "p.dpr" : "u.pas";
+    const f = path.join(dir, "src", nome);
+    fs.writeFileSync(f, linhas.join("\r\n") + "\r\n"); // Delphi grava CRLF no Windows
+    const r = spawnSync(process.execPath, [fileURLToPath(new URL("tags.mjs", import.meta.url))], { cwd: dir, encoding: "utf8" });
+    fs.rmSync(f);
+    assert.equal(r.status, esperado === "aprova" ? 0 : 1, `${caso}: ${r.stderr}`);
+  }
+  fs.rmSync(dir, { recursive: true, force: true });
+});

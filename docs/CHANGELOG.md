@@ -6,6 +6,9 @@ Todas as versões significativas documentadas aqui. O formato segue [Keep a Chan
 
 ## [Unreleased]
 
+### Added
+- O `check` confere as tags no código Delphi: declarações da seção `interface` das units `.pas`, com comentário `//`, `{ }` ou `(* *)` ([ADR 0012](adr/0012-validacao-automatica-tags.md)).
+
 ### Changed
 - `AGENTS.md` da raiz e do seed: diz o que o `check` de fato valida em ADR e item (a versão enxuta dizia que validava todo o cabeçalho e as seções) e volta a explicar `Versão`, `Prioridade` e `Assunto` do item.
 - Seed: o modelo de item criado por `new.mjs` não traz mais a seção Percurso, que saiu das regras.

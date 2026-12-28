@@ -124,7 +124,7 @@ Decisão completa: [ADR-0010](adr/0010-writer-roundtrip-ast.md)
 
 ### ADR-0012 — Validação automática de tags de rastreabilidade
 
-O `check` valida a rastreabilidade código↔docs: toda entidade pública tem uma tag `@ADR`, `@PRD` ou `@ROADMAP` (no cabeçalho do arquivo ou acima dela) e a referência tem de existir. Escopo padrão `src/`, ajustável em `.taglintrc`.
+O `check` valida a rastreabilidade código↔docs: toda entidade pública tem uma tag `@ADR`, `@PRD` ou `@ROADMAP` (no cabeçalho do arquivo ou acima dela) e a referência tem de existir. Escopo padrão `src/`, ajustável em `.taglintrc`. Linguagens conferidas: JavaScript e TypeScript, Python, Go, Rust e Delphi (seção `interface` da unit).
 
 Decisão completa: [ADR-0012](adr/0012-validacao-automatica-tags.md)
 

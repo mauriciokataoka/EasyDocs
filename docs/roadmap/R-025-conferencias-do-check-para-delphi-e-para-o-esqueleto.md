@@ -7,11 +7,11 @@
 
 ## Objetivo
 
-Duas lacunas achadas em 2026-12-28, ao conferir o repositório contra a [ADR 0023](../adr/0023-regras-enxutas-e-esqueleto-antes-da-primeira-funcionalidade.md). Cada uma muda o que o `check` reprova, então cada uma é decisão do dono antes de implementar. Prioridade 1 porque a stack principal do dono é Delphi.
+Duas lacunas achadas em 2026-12-28, ao conferir o repositório contra a [ADR 0023](../adr/0023-regras-enxutas-e-esqueleto-antes-da-primeira-funcionalidade.md). Cada uma muda o que o `check` reprova, então cada uma é decisão do dono antes de implementar. A parte 1 foi aprovada; a parte 2 aguarda a decisão. Prioridade 1 porque a stack principal do dono é Delphi.
 
 ## Escopo
 
-1. **Tags no código em Delphi.** O `AGENTS.md` diz que toda entidade pública tem `@ADR`, `@PRD` ou `@ROADMAP` e que o `check` valida. Mas `seed/scripts/tags.mjs` só reconhece JavaScript e TypeScript, Python, Go e Rust. Num projeto Delphi (`.pas`, `.dpr`), e também em C#, Java, Kotlin, Dart e Swift, a regra fica sem conferência e o `check` passa calado. Proposta: reconhecer Pascal (classe, record e interface declarados em `type` e rotinas na seção `interface` da unit), com os comentários `//`, `{ }` e `(* *)`, e testes. Alternativa: escrever no `AGENTS.md` quais linguagens o `check` confere.
+1. **Tags no código em Delphi.** O `AGENTS.md` diz que toda entidade pública tem `@ADR`, `@PRD` ou `@ROADMAP` e que o `check` valida. Mas `seed/scripts/tags.mjs` só reconhece JavaScript e TypeScript, Python, Go e Rust. Num projeto Delphi (`.pas`, `.dpr`), e também em C#, Java, Kotlin, Dart e Swift, a regra fica sem conferência e o `check` passa calado. Proposta: reconhecer Pascal (classe, record e interface declarados em `type` e rotinas na seção `interface` da unit), com os comentários `//`, `{ }` e `(* *)`, e testes. Alternativa: escrever no `AGENTS.md` quais linguagens o `check` confere. **Aprovado pelo dono em 2026-12-28 e implementado** na mesma branch do PR #2 (unit `.pas`, seção `interface`, com teste); falta só o merge. Emenda na [ADR 0012](../adr/0012-validacao-automatica-tags.md).
 2. **Esqueleto sem ADR de arquitetura.** Hoje nada confere a seção Código do `AGENTS.md`. Uma conferência leve, igual para qualquer linguagem: quando `src/` tem arquivos, o `check` exige uma ADR `accepted` com `Domínio: architecture`. Não confere as camadas em si, que variam por linguagem. Alternativa: não conferir e confiar na regra escrita.
 
 ## Fora de escopo

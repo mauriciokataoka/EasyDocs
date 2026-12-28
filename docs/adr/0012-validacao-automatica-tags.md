@@ -33,6 +33,10 @@ Alternativas rejeitadas:
 - Linter leve e universal (regex)
 - Requer configuração de pre-commit hook nos projetos
 
+## Emenda de 2026-12-28 (Delphi)
+
+Decisão do dono: o `tags.mjs` passa a conferir Delphi. Numa unit `.pas`, é pública a declaração da seção `interface` (classe, record, interface, enumeração e rotina no início da linha); declaração antecipada e `class of` não contam. Valem como comentário `//`, `{ }` e `(* *)`, menos as diretivas `{$...}`; atributo `[Assim]` pode ficar entre a tag e a declaração. Arquivo `.dpr` não tem seção `interface`, então não tem entidade pública.
+
 ## Revisões
 
 - 2026-12-03 · revisor externo (Codex Desktop, GPT-6) · **complementa** · [parecer](../field-notes/2026-12-03-revisao-geral-codex-desktop-gpt-6.md)
@@ -41,4 +45,4 @@ Alternativas rejeitadas:
 
 ## Resumo
 
-O `check` valida a rastreabilidade código↔docs: toda entidade pública tem uma tag `@ADR`, `@PRD` ou `@ROADMAP` (no cabeçalho do arquivo ou acima dela) e a referência tem de existir. Escopo padrão `src/`, ajustável em `.taglintrc`.
+O `check` valida a rastreabilidade código↔docs: toda entidade pública tem uma tag `@ADR`, `@PRD` ou `@ROADMAP` (no cabeçalho do arquivo ou acima dela) e a referência tem de existir. Escopo padrão `src/`, ajustável em `.taglintrc`. Linguagens conferidas: JavaScript e TypeScript, Python, Go, Rust e Delphi (seção `interface` da unit).
