@@ -26,3 +26,4 @@
 | [0020](0020-objetivo-do-easydocs.md) | Objetivo, público e não-objetivos do EasyDocs | product | accepted |
 | [0021](0021-prioridade-revisao-de-adr-e-regras-de-operacao.md) | Prioridade no ROADMAP, revisão de toda ADR, status rejected e regras de operação | product | accepted |
 | [0022](0022-semente-entregue-ja-gerada-com-init-mjs-no-lugar-do-scaffold.md) | Semente entregue já gerada, com init.mjs no lugar do SCAFFOLD | product | accepted |
+| [0023](0023-regras-enxutas-e-esqueleto-antes-da-primeira-funcionalidade.md) | Regras enxutas e esqueleto antes da primeira funcionalidade | product | proposed |

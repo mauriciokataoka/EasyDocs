@@ -124,4 +124,4 @@ Decisão completa: [ADR-0012](adr/0012-validacao-automatica-tags.md)
 
 ## Em aberto
 
-_Nenhuma ADR aguardando decisão._
+- [ADR-0023](adr/0023-regras-enxutas-e-esqueleto-antes-da-primeira-funcionalidade.md) — Regras enxutas e esqueleto antes da primeira funcionalidade (product)
