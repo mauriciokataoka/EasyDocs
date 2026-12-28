@@ -6,6 +6,8 @@ Todas as versões significativas documentadas aqui. O formato segue [Keep a Chan
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-28
+
 ### Added
 - O `check` reprova código em `src/` sem ADR de arquitetura aceita ([ADR 0023](adr/0023-regras-enxutas-e-esqueleto-antes-da-primeira-funcionalidade.md)).
 - O `check` confere as tags no código Delphi: declarações da seção `interface` das units `.pas`, com comentário `//`, `{ }` ou `(* *)` ([ADR 0012](adr/0012-validacao-automatica-tags.md)).
